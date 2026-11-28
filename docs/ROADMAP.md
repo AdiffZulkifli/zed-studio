@@ -50,7 +50,7 @@ Status: `todo` · `blocked` · `in-progress` · `done`.
 | D4 | One-click demo admin trial + nightly data reset | **done** | ADR-007 (2026-07-17); pg_cron schedule = founder one-liner in README |
 | D5 | Project Wizard lead capture (`start.html`) + `zs_leads` | **done** | ADR-008 (2026-07-17); pricing CTAs + demo ribbons feed it |
 | D9 | Founder trust section (#about) | **done** | Real name + AI credential + direct-service promise, EN+BM (2026-07-20) |
-| D1 | Testimonials / case-study section (needs first real clients) | blocked | Business input required |
+| D1 | Testimonials / case-study section (needs first real clients) | in-progress | Section built (ADR-009); add client entries to `js/work.js` |
 | D2 | Privacy-friendly analytics | **done** | Vercel Web Analytics on home + wizard (2026-07-20); founder must toggle "Web Analytics" ON in Vercel dashboard |
 | D3 | WhatsApp link tracking (per-package UTM-style params) | todo | Partially covered by wizard `package_hint` |
 | D6 | Netflix-style industry demo grid with categories/search | todo | Becomes worthwhile at ~6+ demos; until then the wizard's industry picker covers all industries (founder vision, 2026-07-17) |

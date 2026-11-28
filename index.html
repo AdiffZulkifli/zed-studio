@@ -34,7 +34,7 @@
     <div class="container nav__inner">
       <a href="#top" class="logo">ZED<em>STUDIO</em></a>
       <div class="nav__links" id="navLinks">
-        <a href="#demos" data-i18n="nav.demos">Demos</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
         <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
         <a href="#about" data-i18n="nav.about">About</a>
@@ -52,147 +52,81 @@
   <!-- HERO -->
   <header class="hero" id="top">
     <div class="container">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Websites for Malaysian businesses</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Websites &amp; business systems · Malaysia</p>
       <h1 class="hero__title">
-        <span data-i18n="hero.title1">Your business deserves better</span><br/>
-        <em data-i18n="hero.title2">than a template.</em>
+        <span data-i18n="hero.title1">Websites that bring in customers.</span><br/>
+        <em data-i18n="hero.title2">Systems that run while you sleep.</em>
       </h1>
-      <p class="hero__sub" data-i18n="hero.sub">
-        Zed Studio designs and builds fully custom websites for Malaysian SMEs —
-        bespoke design, bilingual, mobile-first, and built to turn visitors into enquiries.
-      </p>
+      <p class="hero__sub" data-i18n="hero.sub">We design custom websites for Malaysian businesses, plus the admin dashboards, bookings and WhatsApp follow-ups that do the repetitive work for you.</p>
       <div class="hero__cta">
-        <a href="#demos" class="btn btn--primary" data-i18n="hero.ctaDemos">Explore Live Demos</a>
-        <a href="https://wa.me/601163293004" target="_blank" rel="noopener" class="btn btn--outline" data-i18n="hero.ctaWhatsapp">Chat on WhatsApp</a>
+        <a href="start.html" class="btn btn--primary" data-i18n="hero.ctaQuote">Get my fixed quote</a>
+        <a href="#work" class="btn btn--outline" data-i18n="hero.ctaWork">See our work</a>
       </div>
-      <ul class="hero__points">
-        <li data-i18n="hero.point1">Fully custom, no page builders</li>
-        <li data-i18n="hero.point2">English &amp; Bahasa Malaysia</li>
-        <li data-i18n="hero.point3">Own admin dashboard</li>
-        <li data-i18n="hero.point4">Loads in under a second</li>
-      </ul>
+      <dl class="hero__proof">
+        <div><dt data-i18n="hero.proof1.v">Fixed</dt><dd data-i18n="hero.proof1.l">written quote before any work</dd></div>
+        <div><dt>EN / BM</dt><dd data-i18n="hero.proof2.l">bilingual from day one</dd></div>
+        <div><dt data-i18n="hero.proof3.v">Your own</dt><dd data-i18n="hero.proof3.l">admin dashboard</dd></div>
+        <div><dt data-i18n="hero.proof4.v">1 person</dt><dd data-i18n="hero.proof4.l">from first chat to launch</dd></div>
+      </dl>
     </div>
   </header>
 
-  <!-- DEMOS -->
-  <section class="section" id="demos">
+  <!-- SELECTED WORK (rendered from js/work.js) -->
+  <section class="section" id="work">
     <div class="container">
       <div class="section__head">
         <span class="section__num">01</span>
         <div>
-          <h2 data-i18n="demos.title">Industry demos, not templates</h2>
-          <p data-i18n="demos.sub">Every demo below is a complete working website — real pages, real database, real admin panel. Click through and imagine yours.</p>
+          <h2 data-i18n="work.title">Selected work</h2>
+          <p data-i18n="work.sub">Real projects and fully working industry demos. Open any of them. The demos even let you try the admin panel.</p>
         </div>
       </div>
-
-      <div class="demo-grid">
-        <article class="demo-card">
-          <a class="demo-card__shot" href="demos/lorong-coffee/index.html" target="_blank" rel="noopener">
-            <img src="images/lorong-coffee.png" alt="Café industry demo — Lorong Coffee" loading="lazy"/>
-            <span class="demo-card__ribbon" data-i18n="demos.ribbon">LIVE DEMO</span>
-          </a>
-          <div class="demo-card__body">
-            <p class="demo-card__industry" data-i18n="demos.d1.industry">Café &amp; F&amp;B</p>
-            <h3>Lorong Coffee</h3>
-            <p data-i18n="demos.d1.desc">Specialty coffee chain with menu, store locator, customer rewards programme and a multi-branch admin panel.</p>
-            <div class="demo-card__links">
-              <a class="demo-card__link" href="demos/lorong-coffee/index.html" target="_blank" rel="noopener" data-i18n="demos.open">Open demo →</a>
-              <a class="demo-card__link" href="demos/lorong-coffee/pages/admin/login.html" target="_blank" rel="noopener" data-i18n="demos.admin">Try the admin →</a>
-            </div>
-            <p class="demo-card__creds"><span data-i18n="demos.creds">Login is pre-filled — just press Sign in</span></p>
-          </div>
-        </article>
-
-        <article class="demo-card">
-          <a class="demo-card__shot" href="demos/brek-laju/index.html" target="_blank" rel="noopener">
-            <img src="images/brek-laju.png" alt="Fast food industry demo — Brek Laju" loading="lazy"/>
-            <span class="demo-card__ribbon" data-i18n="demos.ribbon">LIVE DEMO</span>
-          </a>
-          <div class="demo-card__body">
-            <p class="demo-card__industry" data-i18n="demos.d2.industry">Fast Food &amp; Restaurant</p>
-            <h3>Brek Laju</h3>
-            <p data-i18n="demos.d2.desc">High-energy fried chicken brand with dynamic menu, outlet pages, promotions and built-in analytics dashboard.</p>
-            <div class="demo-card__links">
-              <a class="demo-card__link" href="demos/brek-laju/index.html" target="_blank" rel="noopener" data-i18n="demos.open">Open demo →</a>
-              <a class="demo-card__link" href="demos/brek-laju/admin/index.html" target="_blank" rel="noopener" data-i18n="demos.admin">Try the admin →</a>
-            </div>
-            <p class="demo-card__creds"><span data-i18n="demos.creds">Login is pre-filled — just press Sign in</span></p>
-          </div>
-        </article>
-
-        <article class="demo-card">
-          <a class="demo-card__shot" href="demos/medicmesir/index.html" target="_blank" rel="noopener">
-            <img src="images/medicmesir.png" alt="Education agency demo — MedicMesir" loading="lazy"/>
-            <span class="demo-card__ribbon" data-i18n="demos.ribbon">LIVE DEMO</span>
-          </a>
-          <div class="demo-card__body">
-            <p class="demo-card__industry" data-i18n="demos.d3.industry">Agency &amp; Professional Services</p>
-            <h3>MedicMesir</h3>
-            <p data-i18n="demos.d3.desc">Education consultancy with programmes, partner universities, news section and an enquiry funnel — all editable by the owner.</p>
-            <div class="demo-card__links">
-              <a class="demo-card__link" href="demos/medicmesir/index.html" target="_blank" rel="noopener" data-i18n="demos.open">Open demo →</a>
-              <a class="demo-card__link" href="demos/medicmesir/admin/login.html" target="_blank" rel="noopener" data-i18n="demos.admin">Try the admin →</a>
-            </div>
-            <p class="demo-card__creds"><span data-i18n="demos.creds">Login is pre-filled — just press Sign in</span></p>
-          </div>
-        </article>
-      </div>
-
-      <p class="demo-note" data-i18n="demos.note">Your industry not here yet? We design every project from zero — these demos only show the standard you can expect. Feel free to edit anything in the demo admins: your changes appear on the demo site instantly, and all demo data resets automatically every night.</p>
-      <p style="text-align:center; margin-top:1.6rem;">
-        <a href="start.html" class="btn btn--primary" data-i18n="demos.start">Start your project →</a>
-      </p>
+      <div class="work-grid" id="workGrid"></div>
+      <p class="demo-note" data-i18n="work.note">Demo logins are pre-filled, and demo data resets every night, so feel free to edit anything.</p>
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- SYSTEMS -->
   <section class="section section--tint" id="services">
     <div class="container">
       <div class="section__head">
         <span class="section__num">02</span>
         <div>
-          <h2 data-i18n="services.title">What we do</h2>
-          <p data-i18n="services.sub">Two core services, done properly — plus everything around them so you never touch the technical side.</p>
+          <h2 data-i18n="systems.title">More than a website</h2>
+          <p data-i18n="systems.sub">Every build can include the systems that save you hours each week. You pick what your business needs.</p>
         </div>
       </div>
-
-      <div class="services-grid">
-        <div class="service-card service-card--main">
-          <h3 data-i18n="services.s1.title">Custom Website Development</h3>
-          <p data-i18n="services.s1.desc">A complete website designed around your business — from a single high-converting landing page to a full system with database, customer accounts and an admin dashboard you control.</p>
+      <div class="systems-grid">
+        <div class="system">
+          <span class="system__num">01</span>
+          <h3 data-i18n="systems.reply.title">WhatsApp auto-reply</h3>
+          <p data-i18n="systems.reply.desc"></p>
         </div>
-        <div class="service-card service-card--main">
-          <h3 data-i18n="services.s2.title">Website Redesign</h3>
-          <p data-i18n="services.s2.desc">Already have a website that looks dated or loads slowly? We keep what works, redesign the rest, and relaunch it as something you're proud to put on your signboard.</p>
+        <div class="system">
+          <span class="system__num">02</span>
+          <h3 data-i18n="systems.book.title">Bookings & reminders</h3>
+          <p data-i18n="systems.book.desc"></p>
         </div>
-        <div class="service-card">
-          <h3 data-i18n="services.s3.title">Domain &amp; DNS Setup</h3>
-          <p data-i18n="services.s3.desc">Your .com or .my domain, email records and hosting — configured once, correctly.</p>
+        <div class="system">
+          <span class="system__num">03</span>
+          <h3 data-i18n="systems.dash.title">Your own admin dashboard</h3>
+          <p data-i18n="systems.dash.desc"></p>
         </div>
-        <div class="service-card">
-          <h3 data-i18n="services.s4.title">Care Plans</h3>
-          <p data-i18n="services.s4.desc">Monthly updates, backups, monitoring and small content changes — so your site never rots.</p>
+        <div class="system">
+          <span class="system__num">04</span>
+          <h3 data-i18n="systems.pay.title">Payment follow-ups</h3>
+          <p data-i18n="systems.pay.desc"></p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section class="section" id="why">
-    <div class="container">
-      <div class="section__head">
-        <span class="section__num">03</span>
-        <div>
-          <h2 data-i18n="why.title">Why businesses choose Zed Studio</h2>
+        <div class="system">
+          <span class="system__num">05</span>
+          <h3 data-i18n="systems.lang.title">Bilingual websites</h3>
+          <p data-i18n="systems.lang.desc"></p>
         </div>
-      </div>
-      <div class="why-grid">
-        <div class="why-item"><h3 data-i18n="why.w1.title">Bespoke, never generic</h3><p data-i18n="why.w1.desc">No themes, no page builders. Your website is designed for your brand and your customers only.</p></div>
-        <div class="why-item"><h3 data-i18n="why.w2.title">You own the content</h3><p data-i18n="why.w2.desc">Update menus, prices, news and photos yourself from a private admin panel — no developer fees for small changes.</p></div>
-        <div class="why-item"><h3 data-i18n="why.w3.title">Bilingual by design</h3><p data-i18n="why.w3.desc">English and Bahasa Malaysia built in from day one — like this very page. Try the language switch above.</p></div>
-        <div class="why-item"><h3 data-i18n="why.w4.title">Fast on every phone</h3><p data-i18n="why.w4.desc">Most Malaysians browse on mobile data. Your site loads in under a second, even on 4G.</p></div>
-        <div class="why-item"><h3 data-i18n="why.w5.title">Built for enquiries</h3><p data-i18n="why.w5.desc">Every page guides visitors to one action: contacting you on WhatsApp. Design that pays for itself.</p></div>
-        <div class="why-item"><h3 data-i18n="why.w6.title">Honest, fixed pricing</h3><p data-i18n="why.w6.desc">You know the full price before we start. No hourly billing, no surprise invoices.</p></div>
+        <div class="system">
+          <span class="system__num">06</span>
+          <h3 data-i18n="systems.report.title">Daily & monthly reports</h3>
+          <p data-i18n="systems.report.desc"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -211,7 +145,7 @@
   <section class="section section--tint" id="pricing">
     <div class="container">
       <div class="section__head">
-        <span class="section__num">04</span>
+        <span class="section__num">03</span>
         <div>
           <h2 data-i18n="pricing.title">Launch pricing</h2>
           <p data-i18n="pricing.sub">Premium quality at launch pricing — reserved for our first 10 clients, then rates go up. All prices are fixed and agreed before work begins.</p>
@@ -264,6 +198,8 @@
         </div>
       </div>
 
+      <p class="care-hint"><span data-i18n="pricing.careHint">Recommended with every package: a <a href="#careplans">Care Plan</a> from RM 79/month, so updates, backups and fixes are handled for you.</span></p>
+
       <div class="redesign-banner">
         <div>
           <h3 data-i18n="pricing.redesign.name">Website Redesign — from RM 1,490</h3>
@@ -314,7 +250,7 @@
   <section class="section" id="process">
     <div class="container">
       <div class="section__head">
-        <span class="section__num">05</span>
+        <span class="section__num">04</span>
         <div>
           <h2 data-i18n="process.title">From first chat to launch</h2>
         </div>
@@ -332,7 +268,7 @@
   <section class="section section--tint" id="faq">
     <div class="container container--narrow">
       <div class="section__head">
-        <span class="section__num">06</span>
+        <span class="section__num">05</span>
         <div>
           <h2 data-i18n="faq.title">Common questions</h2>
         </div>
@@ -388,6 +324,7 @@
   </footer>
 
   <script src="js/translations.js"></script>
+  <script src="js/work.js"></script>
   <script src="js/main.js"></script>
   <!-- Vercel Web Analytics (privacy-friendly, no cookies). Enable "Web Analytics" in the Vercel dashboard to start collecting. -->
   <script defer src="/_vercel/insights/script.js"></script>

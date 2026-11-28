@@ -4,6 +4,15 @@ One entry per significant decision. Newest at the top. Never delete — supersed
 
 ---
 
+## ADR-009 · 2026-11-29 · Homepage v2: outcome positioning + data-driven Selected Work
+**Status:** Accepted
+**Context:** Benchmarked against miraclemikhael.com and elixhse.com.my. Zed Studio read as "we build websites" with demos only; competitors lead with business outcomes and real, linkable work. Proposal: `docs/PROPOSAL-homepage-redesign.md`.
+**Decision:** Hero sells outcomes (websites + systems) with a fixed-quote CTA into the wizard and a proof strip. Demos/Services/Why are replaced by "Selected work" (rendered from `js/work.js`, bilingual inline `{en, ms}`, client projects auto-sorted before demos, first card full-width) and "More than a website" (six system tiles). Pricing unchanged; a Care Plan hint follows the packages.
+**Consequences:** Adding a case study is one object in `js/work.js`, with no markup duplication. Removed `demos.*`, `services.*`, `why.*` translation keys. Results shown must be client-confirmed.
+**Alternatives considered:** Raising prices (founder kept current launch pricing); case-study copy in `translations.js` (rejected: per-project copy lives with project data).
+
+---
+
 ## ADR-008 · 2026-07-17 · Lead capture: no-login wizard + insert-only table + WhatsApp handoff
 **Status:** Accepted
 **Context:** Founder wants prospects to describe their project (industry, stage, features, contact) so he can quote fast and reuse the brief as a Claude Code prompt. ChatGPT suggested Google sign-in; requiring any login before an enquiry adds friction and OAuth setup cost for marginal benefit (auto-filled name/email).

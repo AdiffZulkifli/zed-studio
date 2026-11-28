@@ -64,5 +64,5 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 }), { threshold: 0.1 });
 
 document.querySelectorAll(
-  '.demo-card, .service-card, .why-item, .price-card, .redesign-banner, .addon, .step, .faq-item, .section__head'
+  '.system, .price-card, .redesign-banner, .addon, .step, .faq-item, .section__head'
 ).forEach(el => { el.classList.add('reveal'); io.observe(el); });

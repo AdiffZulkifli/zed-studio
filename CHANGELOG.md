@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+### Changed
+- Homepage v2 (ADR-009): outcome-led hero ("Websites that bring in customers.
+  Systems that run while you sleep.") with fixed-quote CTA and proof strip;
+  data-driven "Selected work" section (`js/work.js`) replaces the demo grid;
+  "More than a website" systems section replaces Services/Why; Care Plan hint
+  under pricing. Nav "Demos" renamed "Work" (also on `start.html`). EN + BM.
+
 ### Added
 - Founder trust section (`#about`, EN+BM): real name, AI credential, direct
   personal service — a face behind the brand (nav link replaces Process)
