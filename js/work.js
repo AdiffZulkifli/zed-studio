@@ -19,6 +19,16 @@ window.ZED_WORK = [
   // },
   {
     kind: 'demo',
+    name: 'Pusat Tuisyen Cerdik',
+    industry: { en: 'Tuition Centre · 2 branches', ms: 'Pusat Tuisyen · 2 cawangan' },
+    problem: { en: 'Parents keep asking on WhatsApp for the timetable, fees and free seats.', ms: 'Ibu bapa asyik bertanya jadual, yuran dan tempat kosong di WhatsApp.' },
+    built: { en: 'Live timetable per branch with seats left, clear fees, and trial-class sign-ups the owner manages in one admin panel.', ms: 'Jadual langsung setiap cawangan dengan tempat yang tinggal, yuran yang jelas, dan pendaftaran kelas percubaan yang diurus dalam satu panel admin.' },
+    url: 'demos/pusat-cerdik/index.html',
+    admin: 'demos/pusat-cerdik/admin/index.html',
+    image: 'images/pusat-cerdik.png'
+  },
+  {
+    kind: 'demo',
     name: 'Lorong Coffee',
     industry: { en: 'Café & F&B', ms: 'Kafe & F&B' },
     problem: { en: 'Multi-branch café needs one place for menu, rewards and outlets.', ms: 'Kafe berbilang cawangan perlukan satu tempat untuk menu, ganjaran dan cawangan.' },

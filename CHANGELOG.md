@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+### Added
+- Demo #4 **Pusat Tuisyen Cerdik** (`demos/pusat-cerdik/`, tables `pc_`): tuition centre
+  with 2 branches, live timetable with seats left, fees, teachers, announcements,
+  trial-class registration form (EN/BM) and admin panel (registrations with
+  WhatsApp button, seats, fees, pinned announcements). Included in nightly reset.
+  Registrations are insert-only for visitors; admin reads them via a
+  password-checked RPC. Listed first in Selected Work.
+
 ### Changed
 - Homepage v2 (ADR-009): outcome-led hero ("Websites that bring in customers.
   Systems that run while you sleep.") with fixed-quote CTA and proof strip;

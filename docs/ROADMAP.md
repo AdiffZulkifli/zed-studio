@@ -27,7 +27,7 @@ Status: `todo` · `blocked` · `in-progress` · `done`.
 | # | Issue | Status | Notes |
 |---|---|---|---|
 | B1 | Industry research: pick next 2 industries by enquiry potential | todo | Candidates: clinic/dental, property agent, gym, salon, workshop, tuition centre |
-| B2 | Demo #4 (design proposal → build) | todo | Proposal needs founder approval before build |
+| B2 | Demo #4 (design proposal → build) | **done** | Pusat Tuisyen Cerdik, tuition centre (2026-11-29). Next: event & wedding, then barber/salon |
 | B3 | Demo #5 (design proposal → build) | todo | |
 | B4 | Refactor: extract shared demo-ribbon injector to one script | todo | Currently duplicated inline in 19 files — tech debt |
 

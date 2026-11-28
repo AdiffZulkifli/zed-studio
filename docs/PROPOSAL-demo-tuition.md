@@ -1,6 +1,6 @@
 # Proposal — Demo #4: Tuition centre ("Pusat Tuisyen Cerdik")
 
-Status: **awaiting founder approval** · Follows `docs/DEMO-PLAYBOOK.md`
+Status: **approved and built 2026-11-29** · Follows `docs/DEMO-PLAYBOOK.md`
 
 ## Objective
 Give Zed Studio a demo for its #1 target niche (tuition & lesson centres), so outreach to tuition owners can say "here's one built for a centre like yours", and bridge to the tuition app (Studio).
