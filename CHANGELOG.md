@@ -6,7 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 ## [Unreleased]
 
 ### Changed
-- Homepage visual system v3: Instrument Serif + Geist, electric-lime accent, film grain,
+- Homepage visual system v3: Instrument Serif + Geist, soft mint accent, film grain,
   hero with stacked live-demo screenshots and industry marquee, large editorial
   section heads, bento systems grid, inverted featured price card, oversized
   serif contact CTA. Same content and i18n keys (+ `hero.status`, `hero.m1–m6`,
