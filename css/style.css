@@ -247,6 +247,10 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .system:hover { border-color: var(--line-strong); transform: translateY(-3px); }
 .system__num { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .system h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.9rem; line-height: 1.05; margin: auto 0 .6rem; padding-top: 2.5rem; }
+.system__chart { width: 100%; height: auto; margin-top: 1.5rem; color: var(--on-accent); opacity: .8; }
+.system:nth-child(1) h3 { padding-top: 1.2rem; }
+.section__head h2 em { color: var(--accent); }
+[data-theme="light"] .section__head h2 em { color: var(--text); }
 .system p { color: var(--muted); font-size: .94rem; max-width: 420px; }
 
 /* ── Founder ── */
