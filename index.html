@@ -24,7 +24,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
@@ -51,17 +51,32 @@
 
   <!-- HERO -->
   <header class="hero" id="top">
-    <div class="container">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Websites &amp; business systems · Malaysia</p>
-      <h1 class="hero__title">
-        <span data-i18n="hero.title1">Websites that bring in customers.</span><br/>
-        <em data-i18n="hero.title2">Systems that run while you sleep.</em>
-      </h1>
-      <p class="hero__sub" data-i18n="hero.sub">We design custom websites for Malaysian businesses, plus the admin dashboards, bookings and WhatsApp follow-ups that do the repetitive work for you.</p>
-      <div class="hero__cta">
-        <a href="start.html" class="btn btn--primary" data-i18n="hero.ctaQuote">Get my fixed quote</a>
-        <a href="#work" class="btn btn--outline" data-i18n="hero.ctaWork">See our work</a>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Launch pricing · first 10 businesses</span></p>
+        <h1 class="hero__title">
+          <span class="line" data-i18n="hero.title1">Websites that bring in customers.</span>
+          <em class="line" data-i18n="hero.title2">Systems that run while you sleep.</em>
+        </h1>
+        <p class="hero__sub" data-i18n="hero.sub">We design custom websites for Malaysian businesses, plus the admin dashboards, bookings and WhatsApp follow-ups that do the repetitive work for you.</p>
+        <div class="hero__cta">
+          <a href="start.html" class="btn btn--primary" data-i18n="hero.ctaQuote">Get my fixed quote</a>
+          <a href="#work" class="btn btn--outline" data-i18n="hero.ctaWork">See our work</a>
+        </div>
       </div>
+      <a class="hero__stack" href="#work" aria-label="See our work">
+        <img src="images/lorong-coffee.png" alt="" class="shot shot--3"/>
+        <img src="images/brek-laju.png" alt="" class="shot shot--2"/>
+        <img src="images/pusat-cerdik.png" alt="" class="shot shot--1"/>
+      </a>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span data-i18n="hero.m1">Tuition centres</span><span data-i18n="hero.m2">Cafés &amp; F&amp;B</span><span data-i18n="hero.m3">Clinics</span><span data-i18n="hero.m4">Weddings &amp; events</span><span data-i18n="hero.m5">Barbers &amp; salons</span><span data-i18n="hero.m6">Education agencies</span>
+        <span data-i18n="hero.m1">Tuition centres</span><span data-i18n="hero.m2">Cafés &amp; F&amp;B</span><span data-i18n="hero.m3">Clinics</span><span data-i18n="hero.m4">Weddings &amp; events</span><span data-i18n="hero.m5">Barbers &amp; salons</span><span data-i18n="hero.m6">Education agencies</span>
+      </div>
+    </div>
+    <div class="container">
       <dl class="hero__proof">
         <div><dt data-i18n="hero.proof1.v">Fixed</dt><dd data-i18n="hero.proof1.l">written quote before any work</dd></div>
         <div><dt>EN / BM</dt><dd data-i18n="hero.proof2.l">bilingual from day one</dd></div>
@@ -305,6 +320,7 @@
   <!-- CONTACT -->
   <section class="section contact" id="contact">
     <div class="container contact__inner">
+      <p class="eyebrow" data-i18n="contact.kicker">Ready when you are</p>
       <h2 data-i18n="contact.title">Let's build your website.</h2>
       <p data-i18n="contact.sub">Tell us about your business — we reply within working hours, usually much faster.</p>
       <div class="contact__buttons">

@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+### Changed
+- Homepage visual system v3: Instrument Serif + Geist, electric-lime accent, film grain,
+  hero with stacked live-demo screenshots and industry marquee, large editorial
+  section heads, bento systems grid, inverted featured price card, oversized
+  serif contact CTA. Same content and i18n keys (+ `hero.status`, `hero.m1–m6`,
+  `contact.kicker` in EN/BM). Quote page shares the new fonts and tokens.
+
 ### Added
 - Demo #4 **Pusat Tuisyen Cerdik** (`demos/pusat-cerdik/`, tables `pc_`): tuition centre
   with 2 branches, live timetable with seats left, fees, teachers, announcements,
