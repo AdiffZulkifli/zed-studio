@@ -35,4 +35,4 @@ The repeatable recipe for adding a demo. A demo is a **production-ready website 
 |---|---|---|---|
 | lorong-coffee | Café & F&B | `lc_` | Forest green/yellow, serif display, Sarawak story |
 | brek-laju | Fast food | `bl_` | Loud red/yellow on dark, BM-first copy |
-| pusat-cerdik | Tuition centre (2 branches) | `pc_` | Exercise-book: paper/ink blue/highlighter, Baloo 2 + Caveat hand notes, BM-first. Registrations insert-only; admin reads via password-checked RPC `pc_list_registrations` |
+| pusat-cerdik | Tuition centre (2 branches) | `pc_` | Exercise-book: paper/ink blue/highlighter, Baloo 2 + Caveat hand notes, BM-first. Registrations insert-only; admin reads via password-checked RPC `pc_list_registrations`. Analisis tab reads `pc_monthly` (12-month seeded history) |

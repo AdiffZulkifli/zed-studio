@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+### Added
+- Pusat Tuisyen Cerdik admin: "Analisis" tab (KPIs, students trend per branch with seasonal 3-month forecast, fees collected vs overdue, live class fill rate by subject, plain-language insights). History in Supabase table `pc_monthly` (read-only, demo aggregates).
+
 ### Removed
 - MedicMesir demo (folder, screenshot, sitemap entry, work card, sales sheets).
 

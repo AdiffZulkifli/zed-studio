@@ -49,6 +49,8 @@ $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
   document.querySelectorAll('[data-panel]').forEach(p => (p.hidden = p.dataset.panel !== b.dataset.tab));
+  $('stats').hidden = b.dataset.tab === 'ana';
+  if (b.dataset.tab === 'ana') renderAnalytics();
 });
 
 // ── Stats ──
