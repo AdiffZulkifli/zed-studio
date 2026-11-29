@@ -60,28 +60,31 @@ window.ZED_WORK = [
 ];
 
 (function () {
-  const grid = document.getElementById('workGrid');
-  if (!grid) return;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const items = () => [...window.ZED_WORK].sort((a, b) => (a.kind === 'client' ? 0 : 1) - (b.kind === 'client' ? 0 : 1));
+  const slug = w => w.url.split('/').filter(Boolean).slice(-2, -1)[0] || w.name;
 
+  // ── Selected Work grid ──
+  const grid = document.getElementById('workGrid');
   function render(lang) {
+    if (!grid) return;
     const t = window.ZED_I18N[lang] || window.ZED_I18N.en;
     const pick = v => (v && (v[lang] || v.en)) || '';
-    const items = [...window.ZED_WORK].sort((a, b) => (a.kind === 'client' ? 0 : 1) - (b.kind === 'client' ? 0 : 1));
-    grid.innerHTML = items.map((w, i) => `
-      <article class="work-card${i === 0 ? ' work-card--lead' : ''}">
+    grid.innerHTML = items().map(w => `
+      <article class="work-card">
         <a class="work-card__shot" href="${esc(w.url)}" target="_blank" rel="noopener">
-          <img src="${esc(w.image)}" alt="${esc(w.name)} — ${esc(pick(w.industry))}" loading="lazy"/>
-          <span class="work-card__tag">${esc(w.kind === 'client' ? t['work.tagClient'] : t['work.tagDemo'])}</span>
+          <span class="browser__bar"><i></i><i></i><i></i><span class="browser__url">${esc(slug(w))}</span></span>
+          <span class="work-card__img"><img src="${esc(w.image)}" alt="${esc(w.name)} — ${esc(pick(w.industry))}" loading="lazy"/></span>
         </a>
         <div class="work-card__body">
-          <p class="work-card__industry">${esc(pick(w.industry))}</p>
+          <div class="work-card__meta">
+            <span>${esc(pick(w.industry))}</span>
+            <span class="work-card__tag">${esc(w.kind === 'client' ? t['work.tagClient'] : t['work.tagDemo'])}</span>
+          </div>
           <h3>${esc(w.name)}</h3>
-          <dl class="work-card__story">
-            <div><dt>${esc(t['work.problem'])}</dt><dd>${esc(pick(w.problem))}</dd></div>
-            <div><dt>${esc(t['work.built'])}</dt><dd>${esc(pick(w.built))}</dd></div>
-            ${w.result ? `<div><dt>${esc(t['work.result'])}</dt><dd>${esc(pick(w.result))}</dd></div>` : ''}
-          </dl>
+          <p class="work-card__problem">“${esc(pick(w.problem))}”</p>
+          <p class="work-card__built">${esc(pick(w.built))}</p>
+          ${w.result ? `<p class="work-card__result"><strong>${esc(t['work.result'])}:</strong> ${esc(pick(w.result))}</p>` : ''}
           <div class="work-card__links">
             <a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.kind === 'client' ? t['work.visit'] : t['work.open'])}</a>
             ${w.admin ? `<a href="${esc(w.admin)}" target="_blank" rel="noopener">${esc(t['work.admin'])}</a>` : ''}
@@ -89,6 +92,24 @@ window.ZED_WORK = [
         </div>
       </article>`).join('');
   }
-
   document.addEventListener('zed:lang', e => render(e.detail));
+
+  // ── Hero showcase: one clean browser window cycling through the work ──
+  const view = document.getElementById('heroView');
+  if (!view) return;
+  const list = items(), dots = document.getElementById('heroDots'), url = document.getElementById('heroUrl');
+  view.innerHTML = list.map((w, i) => `<img src="${esc(w.image)}" alt="${esc(w.name)}"${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}"/>`).join('');
+  dots.innerHTML = list.map((w, i) => `<button aria-label="${esc(w.name)}" class="${i ? '' : 'on'}"></button>`).join('');
+  let cur = 0, timer;
+  function show(i) {
+    cur = (i + list.length) % list.length;
+    view.querySelectorAll('img').forEach((im, k) => im.classList.toggle('on', k === cur));
+    dots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('on', k === cur));
+    url.textContent = slug(list[cur]);
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => show(cur + 1), 4200); } };
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show([...dots.children].indexOf(b)); play(); } });
+  view.addEventListener('click', () => window.open(list[cur].url, '_blank', 'noopener'));
+  play();
 })();

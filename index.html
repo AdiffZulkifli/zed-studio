@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/style.css?v=3"/>
 </head>
 <body>
 
@@ -64,11 +64,13 @@
           <a href="#work" class="btn btn--outline" data-i18n="hero.ctaWork">See our work</a>
         </div>
       </div>
-      <a class="hero__stack" href="#work" aria-label="See our work">
-        <img src="images/lorong-coffee.png" alt="" class="shot shot--3"/>
-        <img src="images/brek-laju.png" alt="" class="shot shot--2"/>
-        <img src="images/pusat-cerdik.png" alt="" class="shot shot--1"/>
-      </a>
+      <div class="hero__show" id="heroShow" aria-label="Live demos">
+        <div class="browser">
+          <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url" id="heroUrl">pusat-cerdik</span></div>
+          <div class="browser__view" id="heroView"></div>
+        </div>
+        <div class="hero__dots" id="heroDots"></div>
+      </div>
     </div>
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
@@ -339,9 +341,9 @@
     </div>
   </footer>
 
-  <script src="js/translations.js"></script>
-  <script src="js/work.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/translations.js?v=3"></script>
+  <script src="js/work.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
   <!-- Vercel Web Analytics (privacy-friendly, no cookies). Enable "Web Analytics" in the Vercel dashboard to start collecting. -->
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
