@@ -248,14 +248,14 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .system__chart { width: 100%; max-height: 90px; margin-top: 1.5rem; color: var(--accent); transition: color .35s; }
 .system h3 { padding-top: 1.2rem !important; }
 /* the lead tile and any hovered tile turn mint */
-.system:nth-child(1), .system:hover { background: var(--accent); color: var(--on-accent); border-color: transparent; transform: translateY(-3px); }
-.system { transition: background .35s var(--ease), color .35s, border-color .35s, transform .4s var(--ease); }
-.system p, .system__num { transition: color .35s; }
+/* lead tile is always mint; other tiles ease into mint on hover (short intent delay so sweeping the cursor doesn't flash) */
+.system:nth-child(1), .system:hover { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.systems-grid .system, .system p, .system__num, .system__chart { transition: opacity .8s var(--ease), background-color .6s var(--ease), color .6s var(--ease), border-color .6s var(--ease), transform .6s var(--ease); }
+.systems-grid .system:hover, .system:hover p, .system:hover .system__num, .system:hover .system__chart { transition-delay: .08s; }
+.system:hover { transform: translateY(-2px); }
 .system:nth-child(1) p, .system:nth-child(1) .system__num, .system:hover p, .system:hover .system__num { color: color-mix(in srgb, var(--on-accent) 70%, transparent); }
 .system:nth-child(1) .system__chart, .system:hover .system__chart { color: var(--on-accent); }
-.systems-grid:hover .system:nth-child(1):not(:hover) { background: var(--surface); color: var(--text); border-color: var(--line); transform: none; }
-.systems-grid:hover .system:nth-child(1):not(:hover) p, .systems-grid:hover .system:nth-child(1):not(:hover) .system__num { color: var(--muted); }
-.systems-grid:hover .system:nth-child(1):not(:hover) .system__chart { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .systems-grid .system, .system p, .system__num, .system__chart { transition: none; } .system:hover { transform: none; } }
 .section__head h2 em { color: var(--accent); }
 [data-theme="light"] .section__head h2 em { color: var(--text); }
 .system p { color: var(--muted); font-size: .94rem; max-width: 420px; }
