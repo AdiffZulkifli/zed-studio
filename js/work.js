@@ -46,16 +46,6 @@ window.ZED_WORK = [
     url: 'demos/brek-laju/index.html',
     admin: 'demos/brek-laju/admin/index.html',
     image: 'images/brek-laju.png'
-  },
-  {
-    kind: 'demo',
-    name: 'MedicMesir',
-    industry: { en: 'Education Agency', ms: 'Agensi Pendidikan' },
-    problem: { en: 'Students ask the same questions on WhatsApp all day.', ms: 'Pelajar bertanya soalan sama di WhatsApp sepanjang hari.' },
-    built: { en: 'Programmes, partner universities, news and an enquiry funnel the owner edits.', ms: 'Program, universiti rakan, berita dan corong pertanyaan yang diurus pemilik.' },
-    url: 'demos/medicmesir/index.html',
-    admin: 'demos/medicmesir/admin/login.html',
-    image: 'images/medicmesir.png'
   }
 ];
 

@@ -36,7 +36,7 @@ SELECT cron.schedule('reset-demo-data-daily', '0 19 * * *', 'SELECT public.reset
 |---|---|---|
 | `demos/lorong-coffee` | Café & F&B | `pages/admin/login.html` — admin@lorongcoffee.com |
 | `demos/brek-laju` | Fast food | `admin/index.html` — password only |
-| `demos/medicmesir` | Education agency | `admin/login.html` — admin |
+| `demos/pusat-cerdik` | Tuition centre | `admin/` — password |
 
 ## Deployment
 

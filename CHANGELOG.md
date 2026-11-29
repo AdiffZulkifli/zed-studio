@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+### Removed
+- MedicMesir demo (folder, screenshot, sitemap entry, work card, sales sheets).
+
 ### Changed
 - Homepage visual system v3: Instrument Serif + Geist, soft mint accent, film grain,
   hero with stacked live-demo screenshots and industry marquee, large editorial
