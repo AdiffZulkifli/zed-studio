@@ -94,22 +94,55 @@ window.ZED_WORK = [
   }
   document.addEventListener('zed:lang', e => render(e.detail));
 
-  // ── Hero showcase: one clean browser window cycling through the work ──
+  // ── Hero showcase: drag / swipe slider through the work ──
   const view = document.getElementById('heroView');
   if (!view) return;
   const list = items(), dots = document.getElementById('heroDots'), url = document.getElementById('heroUrl');
-  view.innerHTML = list.map((w, i) => `<img src="${esc(w.image)}" alt="${esc(w.name)}"${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}"/>`).join('');
+  const open = document.getElementById('heroOpen'), label = document.getElementById('heroLabel');
+  view.innerHTML = `<div class="slides" id="heroSlides">${list.map((w, i) =>
+    `<div class="slide"><img src="${esc(w.image)}" alt="${esc(w.name)}" draggable="false"${i ? ' loading="lazy"' : ''}/></div>`).join('')}</div>`;
   dots.innerHTML = list.map((w, i) => `<button aria-label="${esc(w.name)}" class="${i ? '' : 'on'}"></button>`).join('');
-  let cur = 0, timer;
-  function show(i) {
+  const track = document.getElementById('heroSlides');
+  let cur = 0, timer, lang = document.documentElement.lang === 'ms' ? 'ms' : 'en';
+  const pick = v => (v && (v[lang] || v.en)) || '';
+  function show(i, instant) {
     cur = (i + list.length) % list.length;
-    view.querySelectorAll('img').forEach((im, k) => im.classList.toggle('on', k === cur));
+    track.style.transition = instant ? 'none' : '';
+    track.style.transform = `translateX(${-cur * 100}%)`;
     dots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('on', k === cur));
-    url.textContent = slug(list[cur]);
+    const w = list[cur];
+    url.textContent = slug(w);
+    open.href = w.url;
+    label.innerHTML = `<strong>${esc(w.name)}</strong><span>${esc(pick(w.industry))}</span>`;
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const play = () => { if (!reduce) { clearInterval(timer); timer = setInterval(() => show(cur + 1), 4200); } };
+  const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(cur + 1), 5000); };
   dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show([...dots.children].indexOf(b)); play(); } });
-  view.addEventListener('click', () => window.open(list[cur].url, '_blank', 'noopener'));
-  play();
+  document.getElementById('heroPrev').addEventListener('click', () => { show(cur - 1); play(); });
+  document.getElementById('heroNext').addEventListener('click', () => { show(cur + 1); play(); });
+
+  // Drag with mouse, swipe with finger
+  let startX = null, dx = 0;
+  view.addEventListener('pointerdown', e => {
+    startX = e.clientX; dx = 0; clearInterval(timer);
+    view.setPointerCapture(e.pointerId); view.classList.add('dragging');
+    track.style.transition = 'none';
+  });
+  view.addEventListener('pointermove', e => {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    const edge = (cur === 0 && dx > 0) || (cur === list.length - 1 && dx < 0) ? 0.35 : 1; // rubber-band at ends
+    track.style.transform = `translateX(calc(${-cur * 100}% + ${dx * edge}px))`;
+  });
+  const end = () => {
+    if (startX === null) return;
+    view.classList.remove('dragging');
+    const limit = view.offsetWidth * 0.15;
+    const next = dx < -limit ? Math.min(cur + 1, list.length - 1) : dx > limit ? Math.max(cur - 1, 0) : cur;
+    startX = null; show(next); play();
+  };
+  view.addEventListener('pointerup', end);
+  view.addEventListener('pointercancel', end);
+  document.addEventListener('zed:lang', e => { lang = e.detail; show(cur, true); });
+  show(0, true); play();
 })();

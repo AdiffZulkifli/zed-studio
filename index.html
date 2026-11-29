@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css?v=3"/>
+  <link rel="stylesheet" href="css/style.css?v=4"/>
 </head>
 <body>
 
@@ -51,6 +51,7 @@
 
   <!-- HERO -->
   <header class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true"><span class="orb orb--a"></span><span class="orb orb--b"></span><span class="orb orb--c"></span></div>
     <div class="container hero__grid">
       <div class="hero__copy">
         <p class="hero__status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Launch pricing · first 10 businesses</span></p>
@@ -69,7 +70,15 @@
           <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url" id="heroUrl">pusat-cerdik</span></div>
           <div class="browser__view" id="heroView"></div>
         </div>
-        <div class="hero__dots" id="heroDots"></div>
+        <div class="hero__ctrl">
+          <p class="hero__label" id="heroLabel"></p>
+          <div class="hero__nav">
+            <button class="hero__arrow" id="heroPrev" aria-label="Previous">←</button>
+            <div class="hero__dots" id="heroDots"></div>
+            <button class="hero__arrow" id="heroNext" aria-label="Next">→</button>
+          </div>
+          <a class="hero__open" id="heroOpen" href="#" target="_blank" rel="noopener" data-i18n="work.open">Open demo →</a>
+        </div>
       </div>
     </div>
     <div class="marquee" aria-hidden="true">
@@ -341,9 +350,9 @@
     </div>
   </footer>
 
-  <script src="js/translations.js?v=3"></script>
-  <script src="js/work.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/translations.js?v=4"></script>
+  <script src="js/work.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
   <!-- Vercel Web Analytics (privacy-friendly, no cookies). Enable "Web Analytics" in the Vercel dashboard to start collecting. -->
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
