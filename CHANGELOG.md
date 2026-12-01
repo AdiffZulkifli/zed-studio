@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 ## [Unreleased]
 
 ### Added
+- Homepage: "No website needed" block offering the money-tracking system as a monthly subscription (early access via WhatsApp), with a dashboard mock showing a plain-language "why" insight. EN + BM.
 - Pusat Tuisyen Cerdik admin: "Analisis" tab (KPIs, students trend per branch with seasonal 3-month forecast, fees collected vs overdue, live class fill rate by subject, plain-language insights). History in Supabase table `pc_monthly` (read-only, demo aggregates).
 
 ### Removed
