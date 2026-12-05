@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Insights — Serambi Coffee</title>
+  <link rel="stylesheet" href="../../../_shared/insights.css"/>
+  <link rel="stylesheet" href="../../css/admin.css"/>
+  <link rel="icon" type="image/svg+xml" href="../../images/logo.svg"/>
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="admin-sidebar" id="sidebar">
+    <a href="dashboard.html" class="admin-sidebar__brand">
+      <img src="../../images/logo.svg" alt="Serambi Coffee"/>
+      <div class="admin-sidebar__brand-text">
+        <div class="admin-sidebar__brand-name">Serambi Coffee</div>
+        <div class="admin-sidebar__brand-sub">Main Admin</div>
+      </div>
+    </a>
+    <nav class="admin-sidebar__nav">
+      <div class="admin-nav-label">Main</div>
+      <a href="dashboard.html" class="admin-nav-link"><span class="admin-nav-link__icon">📊</span> Dashboard</a>
+      <div class="admin-nav-label">Manage</div>
+      <a href="menu.html" class="admin-nav-link"><span class="admin-nav-link__icon">☕</span> Menu Items</a>
+      <a href="stores.html" class="admin-nav-link"><span class="admin-nav-link__icon">🏪</span> Store Locations</a>
+      <a href="admins.html" class="admin-nav-link"><span class="admin-nav-link__icon">👤</span> Branch Admins</a>
+      <div class="admin-nav-label">Analytics</div>
+      <a href="analytics.html" class="admin-nav-link"><span class="admin-nav-link__icon">📈</span> Sales Analytics</a>
+      <a href="insights.html" class="admin-nav-link active"><span class="admin-nav-link__icon">🔍</span> Insights</a>
+      <div class="admin-nav-label">Site</div>
+      <a href="../../index.html" class="admin-nav-link" target="_blank"><span class="admin-nav-link__icon">🌐</span> View Website</a>
+    </nav>
+    <div class="admin-sidebar__footer">
+      <button class="admin-nav-link" onclick="handleLogout()" style="width:100%;background:none;border:none;cursor:pointer;text-align:left;">
+        <span class="admin-nav-link__icon">🚪</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar__left">
+        <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <div>
+          <div class="admin-topbar__title">Insights</div>
+          <div class="admin-topbar__breadcrumb">What happened, why, and what to do next</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <style>
+        /* Serambi colours for the shared Insights renderers */
+        .admin-content { --zi-ink: var(--yellow); --zi-accent: #EBC46E; --zi-muted: var(--text-muted, #a89a88); --zi-line: rgba(255,255,255,.1); --zi-card: var(--bg-card, rgba(255,255,255,.03)); --zi-good: #8fbf7a; --zi-bad: #e07a5f; }
+        .ins-intro { color: var(--text-muted); max-width: 72ch; margin: 0 0 1.5rem; line-height: 1.6; }
+        .ins-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+        .ins-kpi { background: var(--zi-card); border: 1px solid var(--zi-line); border-radius: 12px; padding: 14px 16px; }
+        .ins-kpi b { display: block; font-size: 1.5rem; color: var(--yellow); font-variant-numeric: tabular-nums; }
+        .ins-kpi span { font-size: .82rem; color: var(--text-muted); }
+        .ins-h { margin: 2rem 0 .75rem; font-size: 1.1rem; }
+      </style>
+      <p class="ins-intro">Studio-style analysis of 18 months of sales across your open stores. Every insight says what happened, why it happened, how sure we are, and what to try. The forecast is fitted to your own months and tested on them before we show it. <em>Demo data, made up for this sample café.</em></p>
+      <div id="insBody"><p class="ins-intro">Reading your sales…</p></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase-client.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/auth.js"></script>
+<script src="../../../_shared/insights.js"></script>
+<script>
+  initData();
+  requireMainAdmin('login.html');
+  function handleLogout() { adminSignOut(); window.location.href = 'login.html'; }
+
+  const L = { what: 'What happened', why: 'Why', sure: 'How sure', advice: 'What to try' };
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const mLab = (ym) => MON[+ym.slice(5, 7) - 1] + ' ' + ym.slice(2, 4);
+  const nextYm = (ym, k) => { const d = new Date(ym + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + k); return d.toISOString().slice(0, 7); };
+  const COMMISSION = 0.30; // typical GrabFood / Foodpanda commission for cafés
+
+  async function render() {
+    const { get, by, sumOf, mean, rm, pct, chart, bars, insight, modelNote, forecast, differs, esc } = ZI;
+    const [daily, items, hourly, stores, menu] = await Promise.all([
+      get('lc_sales_daily', 'select=*&order=date'), get('lc_item_month', 'select=*&order=month'), get('lc_hourly', 'select=*'),
+      get('lc_stores', 'select=id,name'), get('lc_menu', 'select=id,name,price')]);
+    const storeName = Object.fromEntries(stores.map((s) => [s.id, s.name.replace('Serambi Coffee — ', '')]));
+    const itemName = Object.fromEntries(menu.map((m) => [m.id, m.name]));
+
+    // ---- monthly totals
+    const byMonth = by(daily, (r) => r.date.slice(0, 7)), months = Object.keys(byMonth).sort();
+    const rev = months.map((m) => sumOf(byMonth[m], 'revenue')), orders = months.map((m) => sumOf(byMonth[m], 'orders'));
+    const dlv = months.map((m) => sumOf(byMonth[m], 'delivery_revenue'));
+    const n = months.length, last = months[n - 1], prev = months[n - 2];
+    const f = forecast(rev), fut = [1, 2, 3].map((k) => mLab(nextYm(last, k)));
+
+    // ---- 1. delivery share
+    const share = dlv.map((d, i) => d / rev[i]), s0 = mean(share.slice(0, 6)), s1 = share[n - 1];
+    const commissionNow = dlv[n - 1] * COMMISSION, commissionIfOld = rev[n - 1] * s0 * COMMISSION;
+    // ---- 2. average ticket: daily ticket, last 60 days vs the 120 days before
+    const tickets = daily.reduce((m, r) => { (m[r.date] ||= { o: 0, r: 0 }); m[r.date].o += r.orders; m[r.date].r += Number(r.revenue); return m; }, {});
+    const days = Object.keys(tickets).sort(), t = days.map((d) => tickets[d].r / tickets[d].o);
+    const tRecent = t.slice(-61), tBefore = t.slice(-181, -61), tk = differs(tRecent, tBefore);
+    const lostFromTicket = (mean(tBefore) - mean(tRecent)) * orders[n - 1];
+    // ---- 3. Matcha Oat margin squeeze
+    const mo = items.filter((r) => r.menu_id === 'menu-004'), moBy = by(mo, (r) => r.month.slice(0, 7));
+    const moCostBefore = Number(moBy[months[n - 6]]?.[0]?.unit_cost ?? 4.6), moCostNow = Number(moBy[last][0].unit_cost);
+    const moQty = sumOf(moBy[last], 'qty'), moPrice = 13, moMargin0 = (moPrice - moCostBefore) / moPrice, moMargin1 = (moPrice - moCostNow) / moPrice;
+    // ---- 4. item ranking last month: revenue and margin
+    const lastItems = Object.entries(by(items.filter((r) => r.month.startsWith(last)), 'menu_id')).map(([id, rows]) => {
+      const q = sumOf(rows, 'qty'), r = sumOf(rows, 'revenue'), c = rows.reduce((s, x) => s + x.qty * x.unit_cost, 0);
+      return { id, name: itemName[id] || id, q, r, gp: r - c, gm: r ? (r - c) / r : 0 };
+    }).filter((x) => x.q > 0).sort((a, b) => b.gp - a.gp);
+    // ---- 5. stores: weekday vs weekend, and the new store's ramp
+    const perStore = by(daily.filter((r) => r.date >= nextYm(last, -2) + '-01'), 'store_id');
+    const weekendLift = Object.fromEntries(Object.entries(perStore).map(([id, rows]) => {
+      const we = rows.filter((r) => [0, 6].includes(new Date(r.date + 'T00:00:00Z').getUTCDay())).map((r) => r.orders);
+      const wd = rows.filter((r) => ![0, 6].includes(new Date(r.date + 'T00:00:00Z').getUTCDay())).map((r) => r.orders);
+      return [id, mean(we) / mean(wd) - 1];
+    }));
+    const peak = (id) => { const rows = hourly.filter((h) => h.store_id === id); const byH = by(rows, 'hour'); return Object.entries(byH).map(([h, r]) => [+h, mean(r.map((x) => +x.orders))]).sort((a, b) => b[1] - a[1]); };
+    const p1 = peak('store-001'), p2 = peak('store-002');
+    const heat = (id) => { const rows = hourly.filter((h) => h.store_id === id), max = Math.max(...rows.map((r) => +r.orders));
+      return `<div class="zi-heat"><b></b>${Array.from({ length: 16 }, (_, i) => `<b style="font-weight:400;text-align:center">${i + 7}</b>`).join('')}
+        ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, w) => `<b style="font-weight:400">${d}</b>` + Array.from({ length: 16 }, (_, i) => { const r = rows.find((x) => x.weekday === w && x.hour === i + 7); return `<span title="${d} ${i + 7}:00 · ${r ? r.orders : 0} orders" style="background:var(--zi-ink);opacity:${(0.08 + 0.92 * (r ? r.orders / max : 0)).toFixed(2)}"></span>`; }).join('')).join('')}</div>`; };
+    const tj = daily.filter((r) => r.store_id === 'store-003'), tjM = by(tj, (r) => r.date.slice(0, 7)), tjMonths = Object.keys(tjM).sort();
+    const tjSeries = tjMonths.map((m) => sumOf(tjM[m], 'revenue')), tjGrowth = tjSeries.at(-1) / tjSeries.at(-4) - 1;
+    // ---- 6. Ramadan last year
+    const ram = daily.filter((r) => r.date >= '2026-02-18' && r.date <= '2026-03-19' && r.store_id !== 'store-003'), ramBase = daily.filter((r) => r.date >= '2026-01-10' && r.date < '2026-02-18' && r.store_id !== 'store-003');
+    const ramDrop = mean(ram.map((r) => r.orders)) / mean(ramBase.map((r) => r.orders)) - 1;
+
+    const chg = (a, b) => (b ? a / b - 1 : 0);
+    document.getElementById('insBody').innerHTML = `
+      <div class="ins-kpis">
+        <div class="ins-kpi"><span>Sales in ${mLab(last)}</span><b>${rm(rev[n - 1])}</b><span>${pct(chg(rev[n - 1], rev[n - 2]))} vs ${mLab(prev)} · ${pct(chg(rev[n - 1], rev[n - 13]))} vs a year ago</span></div>
+        <div class="ins-kpi"><span>Orders in ${mLab(last)}</span><b>${orders[n - 1].toLocaleString()}</b><span>${pct(chg(orders[n - 1], orders[n - 2]))} vs ${mLab(prev)}</span></div>
+        <div class="ins-kpi"><span>Average spend per order</span><b>${rm(rev[n - 1] / orders[n - 1], 2)}</b><span>was ${rm(mean(tBefore), 2)} earlier this year</span></div>
+        <div class="ins-kpi"><span>Through delivery apps</span><b>${Math.round(s1 * 100)}%</b><span>of sales, up from ${Math.round(s0 * 100)}%</span></div>
+      </div>
+
+      <section class="admin-panel" style="padding:1.25rem">
+        <h2 class="ins-h" style="margin-top:0">Sales each month, and the next 3 months</h2>
+        ${chart(months.map((m, i) => ({ label: mLab(m), value: rev[i] })), f, fut.map((x) => x.slice(0, 3)))}
+        ${f ? `<p class="ins-intro" style="margin:.75rem 0 0">Expected: <b>${f.points.map((p, k) => `${fut[k]} ${rm(p.value)}`).join(' · ')}</b>. Likely range for ${fut[0]}: ${rm(f.points[0].low)}–${rm(f.points[0].high)}.</p>` : ''}
+        ${modelNote(f)}
+      </section>
+
+      <h2 class="ins-h">What the data says</h2>
+      <div class="zi-insights">
+        ${insight({ tone: 'bad', title: `Delivery apps now take ${Math.round(s1 * 100)}% of sales, and about ${rm(commissionNow)} a month in commission`,
+          what: `In ${mLab(last)}, ${rm(dlv[n - 1])} of your ${rm(rev[n - 1])} came through GrabFood and Foodpanda, up from ${Math.round(s0 * 100)}% in the first half of the period.`,
+          why: `More customers order from home or the office instead of walking in. Each delivery order costs you about ${Math.round(COMMISSION * 100)}% commission, so the same cup earns less. At the old mix you would pay about ${rm(commissionIfOld)} instead of ${rm(commissionNow)}: <b>${rm(commissionNow - commissionIfOld)} a month more</b>.`,
+          sure: 'Very sure. This comes straight from your sales records, not an estimate.',
+          advice: 'Price delivery-app items 10–15% higher than at the counter (most cafés do). Give regulars a reason to order direct: a WhatsApp pre-order with pickup, or double stamps on the rewards card for pickup orders.',
+          evidence: bars(months.slice(-6).map((m, i) => ({ label: mLab(m), value: share[n - 6 + i] * 100, tone: 'accent' })), (v) => Math.round(v) + '%') }, L)}
+
+        ${insight({ tone: 'warn', title: `Customers spend ${rm(mean(tBefore) - mean(tRecent), 2)} less per order than before`,
+          what: `Since ${mLab(nextYm(last, -1))}, the average order is ${rm(mean(tRecent), 2)}. Earlier this year it was ${rm(mean(tBefore), 2)}.`,
+          why: 'Fewer pastries and add-ons are being bought with drinks. More orders are a single drink, which matches the move to delivery apps, where people rarely add extras.',
+          sure: tk.p < 0.01 ? `Very sure. A difference this size happening by chance is less than 1 in 100 (we compared ${tRecent.length} recent days with ${tBefore.length} earlier days).` : `Not certain yet (p = ${tk.p.toFixed(2)}). Watch it for another month.`,
+          advice: `Worth about ${rm(lostFromTicket)} a month. Add a pastry pairing at the counter and in the apps (“+RM5 for a kuih or croissant”), and train the counter team to offer it once per order.` }, L)}
+
+        ${insight({ tone: 'bad', title: `Matcha Oat Latte: your fastest grower, but each cup now earns ${rm((moCostNow - moCostBefore), 2)} less`,
+          what: `Oat milk costs rose in August. Each Matcha Oat Latte now costs ${rm(moCostNow, 2)} to make, up from ${rm(moCostBefore, 2)}. Margin fell from ${Math.round(moMargin0 * 100)}% to ${Math.round(moMargin1 * 100)}%.`,
+          why: `You sold ${moQty.toLocaleString()} cups in ${mLab(last)} and sales keep growing, so the higher cost costs you about <b>${rm(moQty * (moCostNow - moCostBefore))} a month</b>.`,
+          sure: 'Very sure. This is from your unit costs and sales count.',
+          advice: 'Raise the price by RM1 (to RM14, the same as Iced Brown Sugar): people buying it are not price-sensitive, since sales grew after costs rose. Or get quotes from a second oat milk supplier.',
+          evidence: bars(lastItems.slice(0, 6).map((x) => ({ label: x.name, value: x.gp, note: Math.round(x.gm * 100) + '% margin', tone: x.id === 'menu-004' ? 'bad' : '' }))) }, L)}
+
+        ${insight({ tone: 'info', title: `${storeName['store-002']} is a weekend store, ${storeName['store-001']} is a morning store`,
+          what: `${storeName['store-002']} gets ${pct(weekendLift['store-002'])} more orders on weekends, busiest around ${p2[0][0]}:00. ${storeName['store-001']} peaks at ${p1[0][0]}:00 on weekdays, the before-work rush.`,
+          why: 'The mall store follows shoppers (afternoons and weekends). The street store follows office workers and school runs.',
+          advice: `Plan rosters around this. Put your strongest baristas on weekday mornings at ${storeName['store-001']}, and add a part-timer on Saturday and Sunday afternoons at ${storeName['store-002']}. Run the mall store's promotions on weekdays, when it has spare capacity.`,
+          evidence: `<p style="margin:0 0 6px;font-size:.85rem">${esc(storeName['store-001'])}: orders by day and hour</p>${heat('store-001')}<p style="margin:12px 0 6px;font-size:.85rem">${esc(storeName['store-002'])}</p>${heat('store-002')}` }, L)}
+
+        ${insight({ tone: 'good', title: `${storeName['store-003']} (opened ${mLab(tjMonths[0])}) is still growing`,
+          what: `Sales grew ${pct(tjGrowth)} over the last 3 months, to ${rm(tjSeries.at(-1))} in ${mLab(last)}.`,
+          why: 'New outlets usually take 4–6 months to be found by the neighbourhood. This one is following that curve and has not levelled off yet.',
+          advice: 'Keep spending on local awareness (Google Maps photos and reviews, a launch offer for nearby offices) until growth flattens. Then judge it against the other stores.',
+          evidence: bars(tjMonths.map((m, i) => ({ label: mLab(m), value: tjSeries[i], tone: 'good' }))) }, L)}
+
+        ${insight({ tone: 'warn', title: `Plan for Ramadan: orders fell ${Math.round(-ramDrop * 100)}% last year`,
+          what: `During Ramadan 2026 (18 Feb – 19 Mar), daily orders at your established stores dropped ${Math.round(-ramDrop * 100)}% compared with the weeks before.`,
+          why: 'Daytime coffee sales fall while most customers fast. Evenings after buka puasa pick up, but not enough to make up for it.',
+          advice: 'Next Ramadan starts around early February 2027. Cut daytime staff hours, open later, and push an after-buka puasa menu (iced drinks and desserts from 7:30 pm). Order less milk and fresh stock for those weeks.' }, L)}
+      </div>`;
+  }
+  render().catch((e) => { document.getElementById('insBody').innerHTML = `<p class="ins-intro">Couldn't load the sales data: ${ZI.esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

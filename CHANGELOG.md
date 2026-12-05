@@ -9,6 +9,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
 
 ### Added
+- Insights pages in every demo admin, built on one shared toolkit (`demos/_shared/insights.js` + `.css`):
+  - Serambi Coffee: delivery-app share and commission, average spend per order (with a significance test), ingredient-cost squeeze on one drink, store peak hours (heatmap), new-store ramp, Ramadan planning.
+  - Garing Express (BM): promotion uplift measured against normal weeks (one promotion shown to lose money), branch decline, busiest days, fastest-growing items.
+  - Pusat Tuisyen Cerdik: forecast now fitted and backtested, with "Bagaimana ramalan ini berfungsi".
+  - Forecasts use the same fitted, backtested method as Studio. Sales history is made-up demo data in Supabase (`lc_sales_daily`, `lc_item_month`, `lc_hourly`, `bl_sales_daily`, `bl_item_month`, `bl_promo_history`, read-only).
+
+### Fixed
+- Serambi Coffee admin login after the rename (password salt changed with the name).
+
 - Homepage: "No website needed" block offering the money-tracking system as a monthly subscription (early access via WhatsApp), with a dashboard mock showing a plain-language "why" insight. EN + BM.
 - Pusat Tuisyen Cerdik admin: "Analisis" tab (KPIs, students trend per branch with seasonal 3-month forecast, fees collected vs overdue, live class fill rate by subject, plain-language insights). History in Supabase table `pc_monthly` (read-only, demo aggregates).
 

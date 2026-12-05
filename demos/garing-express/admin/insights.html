@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Pintar – Garing Express Admin</title>
+  <link rel="stylesheet" href="../../_shared/insights.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><a href="dashboard.html" class="sidebar-logo">GARING<span>EXPRESS</span></a><div class="sidebar-label">Admin Panel</div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Utama</div>
+      <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+      <div class="nav-section-title">Pengurusan</div>
+      <a href="listings.html" class="nav-item">🍗 Item Menu</a>
+      <a href="branches.html" class="nav-item">📍 Cawangan</a>
+      <a href="promotions.html" class="nav-item">📢 Promosi</a>
+      <div class="nav-section-title">Sistem</div>
+      <a href="analytics.html" class="nav-item">📈 Analitik</a>
+      <a href="insights.html" class="nav-item active">🔍 Analisis Pintar</a>
+      <a href="settings.html" class="nav-item">⚙️ Tetapan</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank" class="view-site-link" style="margin-bottom:10px;display:flex;">🌐 Lihat Laman Web</a>
+      <button class="btn-logout" onclick="adminLogout();window.location.href='index.html'">🚪 Log Keluar</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div>
+        <button class="sidebar-toggle-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <span class="admin-header-title">🔍 Analisis Pintar</span>
+        <div class="admin-header-sub">Apa yang berlaku, kenapa, dan apa nak buat</div>
+      </div>
+      <div class="admin-header-right">
+        <span class="header-badge">Data demo</span>
+        <span id="lastUpdate" style="font-size:0.78rem;color:var(--text-muted);font-weight:700;"></span>
+      </div>
+    </header>
+
+      <style>
+        .admin-main { --zi-ink: var(--yellow); --zi-accent: var(--red, #E8192C); --zi-muted: var(--text-muted); --zi-line: rgba(255,255,255,.09); --zi-card: var(--bg-card); --zi-good: #4cd38a; --zi-bad: var(--red, #E8192C); }
+        .ins-intro { color: var(--text-muted); max-width: 72ch; margin: 0 0 20px; line-height: 1.6; }
+        .ins-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .ins-kpi { background: var(--bg-card); border: 1px solid var(--zi-line); border-radius: 12px; padding: 14px 16px; }
+        .ins-kpi b { display: block; font-size: 1.5rem; color: var(--yellow); font-variant-numeric: tabular-nums; }
+        .ins-kpi span { font-size: .8rem; color: var(--text-muted); }
+        .ins-h { margin: 28px 0 12px; font-size: 1.05rem; font-weight: 800; }
+      </style>
+      <p class="ins-intro">Analisis 18 bulan jualan di semua 7 cawangan. Setiap dapatan menerangkan apa yang berlaku, kenapa, sejauh mana kami pasti, dan apa yang patut dicuba. Ramalan dipadankan dengan data anda sendiri dan diuji dahulu sebelum ditunjukkan. <em>Data demo rekaan.</em></p>
+      <div id="insBody"><p class="ins-intro">Membaca data jualan…</p></div>
+    </div>
+  </main>
+</div>
+<script src="../js/db.js"></script>
+<script src="../../_shared/insights.js"></script>
+<script>
+  requireAdmin('index.html');
+  const L = { what: 'Apa berlaku', why: 'Kenapa', sure: 'Sejauh mana pasti', advice: 'Apa nak buat' };
+  const MON = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+  const mLab = (ym) => MON[+ym.slice(5, 7) - 1] + ' ' + ym.slice(2, 4);
+  const nextYm = (ym, k) => { const d = new Date(ym + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + k); return d.toISOString().slice(0, 7); };
+  const dow = (d) => new Date(d + 'T00:00:00Z').getUTCDay();
+  const HARI = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+
+  async function render() {
+    const { get, by, sumOf, mean, rm, chart, bars, insight, modelNote, forecast, differs } = ZI;
+    const pct = (x) => (x >= 0 ? '+' : '−') + Math.abs(Math.round(x * 100)) + '%';
+    const [daily, items, branches, listings, promos] = await Promise.all([
+      get('bl_sales_daily', 'select=*&order=date'), get('bl_item_month', 'select=*'), get('bl_branches', 'select=id,name'),
+      get('bl_listings', 'select=id,name'), get('bl_promo_history', 'select=*')]);
+    const bName = Object.fromEntries(branches.map((b) => [b.id, b.name.replace('Garing Express ', '')]));
+    const iName = Object.fromEntries(listings.map((l) => [l.id, l.name]));
+
+    const byMonth = by(daily, (r) => r.date.slice(0, 7)), months = Object.keys(byMonth).sort(), n = months.length, last = months[n - 1];
+    const rev = months.map((m) => sumOf(byMonth[m], 'revenue')), ord = months.map((m) => sumOf(byMonth[m], 'orders'));
+    const f = forecast(rev), fut = [1, 2, 3].map((k) => mLab(nextYm(last, k)));
+
+    // ---- branches: last 6 months vs the same 6 months a year earlier
+    const last6 = months.slice(-6), yearAgo6 = last6.map((m) => nextYm(m, -12)).filter((m) => months.includes(m));
+    const bGrowth = branches.map((b) => {
+      const now = daily.filter((r) => r.branch_id === b.id && last6.includes(r.date.slice(0, 7))), then = daily.filter((r) => r.branch_id === b.id && yearAgo6.includes(r.date.slice(0, 7)));
+      return { id: b.id, name: bName[b.id], g: sumOf(now, 'revenue') / sumOf(then, 'revenue') - 1, rev: sumOf(now, 'revenue') / 6 };
+    }).sort((a, b) => b.g - a.g);
+    const best = bGrowth[0], worst = bGrowth.at(-1);
+
+    // ---- promotions: compare promo days with the same weekdays in the 4 weeks before and after
+    const dayRev = (bid) => by(daily, 'date');
+    const totals = Object.entries(by(daily, 'date')).map(([d, rows]) => ({ d, rev: sumOf(rows, 'revenue'), ord: sumOf(rows, 'orders') })).sort((a, b) => (a.d < b.d ? -1 : 1));
+    const addDays = (d, k) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + k); return x.toISOString().slice(0, 10); };
+    // Ramadan changes eating patterns, so those weeks are never used as a "normal" comparison.
+    const RAMADAN = [['2026-02-18', '2026-03-19']];
+    const unusual = (d) => RAMADAN.some(([a, b]) => d >= a && d <= b);
+    const promoResult = (p) => {
+      const onDay = (t) => t.d >= p.start_date && t.d <= p.end_date && (!p.weekdays || p.weekdays.includes(dow(t.d)));
+      const inP = totals.filter(onDay), wds = new Set(inP.map((t) => dow(t.d)));
+      const base = totals.filter((t) => ((t.d >= addDays(p.start_date, -28) && t.d < p.start_date) || (t.d > p.end_date && t.d <= addDays(p.end_date, 28))) && wds.has(dow(t.d)) && !unusual(t.d));
+      const r = differs(inP.map((t) => t.rev), base.map((t) => t.rev)), o = differs(inP.map((t) => t.ord), base.map((t) => t.ord));
+      return { p, days: inP.length, rev: r, ord: o, perDay: r.diff, total: r.diff * inP.length };
+    };
+    const raya = promoResult(promos.find((p) => p.id === 'promo_raya26')), selasa = promoResult(promos.find((p) => p.id === 'promo_selasa'));
+    // Knock-on effect: Wednesdays during Selasa Spicy vs Wednesdays before and after
+    const wedIn = totals.filter((t) => t.d > selasa.p.start_date && t.d <= addDays(selasa.p.end_date, 1) && dow(t.d) === 3).map((t) => t.rev);
+    const wedOut = totals.filter((t) => ((t.d >= addDays(selasa.p.start_date, -56) && t.d < selasa.p.start_date) || (t.d > addDays(selasa.p.end_date, 1) && t.d <= addDays(selasa.p.end_date, 30))) && dow(t.d) === 3).map((t) => t.rev);
+    const wed = differs(wedIn, wedOut);
+
+    // ---- weekdays
+    const recent = totals.filter((t) => t.d >= nextYm(last, -2) + '-01');
+    const byDow = HARI.map((h, i) => ({ label: h, value: mean(recent.filter((t) => dow(t.d) === i).map((t) => t.rev)) }));
+    const weekdayAvg = mean(byDow.filter((_, i) => i >= 1 && i <= 4).map((x) => x.value));
+    // ---- items: growth since mid-year, and seasonal buckets
+    const itemTot = (id, ms) => sumOf(items.filter((r) => r.listing_id === id && ms.includes(r.month.slice(0, 7))), 'qty');
+    const growth = listings.map((l) => ({ id: l.id, name: iName[l.id], g: itemTot(l.id, months.slice(-3)) / itemTot(l.id, months.slice(-9, -6)) - 1 })).sort((a, b) => b.g - a.g);
+    const bucket = items.filter((r) => r.listing_id === 'item_005'), bucketBy = by(bucket, (r) => r.month.slice(0, 7));
+    const bq = (m) => sumOf(bucketBy[m] || [], 'qty'), decLast = bq('2025-12'), normal = mean(['2025-10', '2025-11', '2026-01'].map(bq));
+
+    const chg = (a, b) => (b ? a / b - 1 : 0);
+    const sure = (p) => (p < 0.01 ? 'Sangat pasti: peluang ia berlaku secara kebetulan kurang daripada 1 dalam 100.' : p < 0.05 ? 'Agak pasti (kurang daripada 1 dalam 20 secara kebetulan).' : `Belum pasti (p = ${p.toFixed(2)}). Perhatikan sebulan lagi.`);
+    document.getElementById('insBody').innerHTML = `
+      <div class="ins-kpis">
+        <div class="ins-kpi"><span>Jualan ${mLab(last)}</span><b>${rm(rev[n - 1])}</b><span>${pct(chg(rev[n - 1], rev[n - 2]))} berbanding bulan lepas · ${pct(chg(rev[n - 1], rev[n - 13]))} berbanding tahun lepas</span></div>
+        <div class="ins-kpi"><span>Pesanan ${mLab(last)}</span><b>${ord[n - 1].toLocaleString()}</b><span>${pct(chg(ord[n - 1], ord[n - 2]))} berbanding bulan lepas</span></div>
+        <div class="ins-kpi"><span>Purata setiap pesanan</span><b>${rm(rev[n - 1] / ord[n - 1], 2)}</b><span>7 cawangan</span></div>
+        <div class="ins-kpi"><span>Cawangan paling laju berkembang</span><b>${best.name}</b><span>${pct(best.g)} berbanding tahun lepas</span></div>
+      </div>
+
+      <section class="card"><div class="card-body">
+        <div class="card-title" style="margin-bottom:12px">Jualan setiap bulan, dan 3 bulan akan datang</div>
+        ${chart(months.map((m, i) => ({ label: mLab(m), value: rev[i] })), f, fut.map((x) => x.slice(0, 3)))}
+        ${f ? `<p class="ins-intro" style="margin:12px 0 0">Jangkaan: <b>${f.points.map((p, k) => `${fut[k]} ${rm(p.value)}`).join(' · ')}</b>. Julat ${fut[0]}: ${rm(f.points[0].low)}–${rm(f.points[0].high)}.</p>` : ''}
+        ${modelNote(f, 'ms')}
+      </div></section>
+
+      <h2 class="ins-h">Apa yang data beritahu</h2>
+      <div class="zi-insights">
+        ${insight({ tone: 'bad', title: `Promosi “${selasa.p.name}” rugikan anda kira-kira ${rm(-(selasa.total + wed.diff * wedIn.length))}`,
+          what: `Pada hari Selasa promosi, pesanan naik ${pct(selasa.ord.rel)}, tetapi jualan turun ${pct(selasa.rev.rel)}. Hari Rabu pula jatuh ${pct(wed.rel)}.`,
+          why: `Pelanggan datang lebih ramai, tetapi kebanyakannya beli Spicy Boom murah sahaja, jadi purata setiap pesanan jatuh. Ramai juga yang biasanya datang hari Rabu memilih datang hari Selasa: promosi ini memindahkan jualan, bukan menambahnya.`,
+          sure: sure(Math.max(selasa.rev.p, wed.p)) + ` Kami bandingkan ${selasa.days} hari Selasa promosi dengan hari Selasa 4 minggu sebelum dan selepas.`,
+          advice: 'Jangan ulang dalam bentuk ini. Jika mahu promosi hari lemah, beri diskaun pada combo (contoh: “Combo Spicy Boom + air RM12”), bukan pada item tunggal, supaya nilai pesanan kekal tinggi.',
+          evidence: bars([{ label: 'Selasa: pesanan', value: selasa.ord.rel * 100, tone: 'good' }, { label: 'Selasa: jualan', value: selasa.rev.rel * 100, tone: 'bad' }, { label: 'Rabu: jualan', value: wed.rel * 100, tone: 'bad' }], (v) => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v)) + '%') }, L)}
+
+        ${insight({ tone: 'good', title: `“${raya.p.name}” benar-benar berjaya: kira-kira ${rm(raya.total)} jualan tambahan`,
+          what: `Dalam ${raya.days} hari promosi, jualan harian naik ${pct(raya.rev.rel)} berbanding hari yang sama 4 minggu sebelum dan selepas, walaupun dengan diskaun ${raya.p.discount_pct}%.`,
+          why: 'Bucket Keluarga sesuai dengan cara orang makan semasa Raya: beramai-ramai, di rumah. Diskaun menarik pesanan besar, jadi purata pesanan naik.',
+          sure: sure(raya.rev.p) + ' Minggu Ramadan tidak digunakan sebagai perbandingan, kerana corak makan berbeza pada bulan puasa.',
+          advice: 'Ulang untuk Raya 2027 dan cuba versi untuk cuti sekolah Disember. Sediakan stok ayam dan bekas bucket lebih awal, dan tambah staf dapur pada hujung minggu promosi.' }, L)}
+
+        ${insight({ tone: 'warn', title: `${worst.name} merosot ${pct(worst.g)} berbanding tahun lepas, sementara ${best.name} naik ${pct(best.g)}`,
+          what: `Purata jualan bulanan ${worst.name} kini ${rm(worst.rev)}. Ia satu-satunya cawangan yang jatuh secara berterusan setiap bulan.`,
+          why: 'Penurunan berlaku sedikit demi sedikit setiap bulan, bukan sekali gus. Ini biasanya tanda pesaing baharu berdekatan, kawasan yang semakin lengang, atau perkhidmatan yang semakin lemah. Data jualan sahaja tidak dapat memberitahu yang mana satu.',
+          sure: 'Pasti tentang trendnya. Puncanya perlu disemak di lapangan.',
+          advice: `Lawat ${worst.name} minggu ini: semak masa menunggu, ulasan Google terkini, dan kedai baharu di sekitarnya. Bandingkan dengan cara kerja ${best.name}.`,
+          evidence: bars(bGrowth.map((b) => ({ label: b.name, value: b.g * 100, tone: b.g < 0 ? 'bad' : 'good' })), (v) => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v)) + '%') }, L)}
+
+        ${insight({ tone: 'info', title: `Jumaat dan Sabtu: ${pct(Math.max(byDow[5].value, byDow[6].value) / weekdayAvg - 1)} lebih sibuk daripada hari biasa`,
+          what: `Dalam 3 bulan terakhir, hari paling sibuk ialah ${byDow.reduce((a, b) => (b.value > a.value ? b : a)).label}.`,
+          why: 'Keluarga makan di luar pada hujung minggu, dan pelajar serta pekerja keluar selepas solat Jumaat.',
+          advice: 'Tambah seorang staf separuh masa di setiap cawangan pada Jumaat dan Sabtu, 12 tengah hari hingga 9 malam. Jalankan promosi pada Isnin hingga Rabu sahaja, bila ada ruang.',
+          evidence: bars(byDow.map((d, i) => ({ label: d.label, value: d.value, tone: i === 5 || i === 6 ? 'accent' : '' }))) }, L)}
+
+        ${insight({ tone: 'good', title: `${growth[0].name} paling laju berkembang: ${pct(growth[0].g)}`,
+          what: `Jualan ${growth[0].name} dalam 3 bulan terakhir berbanding 3 bulan sebelum Jun.`,
+          why: 'Item pedas semakin popular, terutamanya di kalangan pelanggan muda dan dalam pesanan penghantaran.',
+          advice: `Letakkan ${growth[0].name} di bahagian atas menu dan dalam aplikasi penghantaran, dan buat combo dengannya. Bucket Keluarga pula biasanya ${Math.round(decLast / normal * 10) / 10} kali ganda pada bulan Disember: tambah stok untuk cuti sekolah.`,
+          evidence: bars(growth.slice(0, 5).map((g) => ({ label: g.name, value: g.g * 100, tone: g.g > 0 ? 'good' : 'bad' })), (v) => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v)) + '%') }, L)}
+      </div>`;
+  }
+  render().catch((e) => { document.getElementById('insBody').innerHTML = `<p class="ins-intro">Data tidak dapat dimuatkan: ${ZI.esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

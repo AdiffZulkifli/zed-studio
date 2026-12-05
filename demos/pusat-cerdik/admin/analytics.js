@@ -17,9 +17,9 @@ async function renderAnalytics() {
   const total = months.map(m => sum(m, 'students'));
   const last = months.length - 1;
 
-  // Seasonal forecast: same month last year, scaled by how much the centre has grown since then
-  const g = total[last] / total[0];
-  const fc = [1, 2, 3].map(k => Math.round(total[k - 1] * g));
+  // Forecast: models fitted to these months and tested on them (shared ZI toolkit, same method as Studio).
+  const pupils = (v) => Math.round(v) + ' pelajar';
+  const f = ZI.forecast(total), fc = f ? f.points.map(p => Math.round(p.value)) : [];
   const jan = months.findIndex(m => new Date(m).getMonth() === 0);
   const janBoost = jan > 0 ? total[jan] / total[jan - 1] : 1;
 
@@ -54,7 +54,7 @@ async function renderAnalytics() {
     <div class="insights">
       <h3>Apa yang data beritahu</h3>
       <ul>
-        <li><b>Jangkaan ${mLabel(addM(months[last], 1))}–${mLabel(addM(months[last], 3))}:</b> sekitar ${fc[0]} → ${fc[2]} pelajar, berdasarkan corak musim tahun lalu.
+        <li><b>Jangkaan ${mLabel(addM(months[last], 1))}–${mLabel(addM(months[last], 3))}:</b> ${f ? `sekitar ${fc[0]} → ${fc[2]} pelajar (julat bulan depan ${Math.round(f.points[0].low)}–${Math.round(f.points[0].high)}). Bila diuji pada bulan-bulan lepas, ramalan ini tersasar purata ${Math.round(f.accuracy.mae)} pelajar.` : 'belum cukup data untuk ramalan yang diuji.'}
           Januari lalu pelajar naik ${Math.round((janBoost - 1) * 100)}%, jadi sediakan guru dan kelas tambahan sebelum sesi baharu.</li>
         <li><b>${data.branches[fastest].area}</b> berkembang paling pantas (+${growth[fastest]}% dalam 12 bulan).</li>
         <li><b>${busiest.d}</b> ialah hari paling sibuk (${busiest.k} tempat diambil). Kelas baharu lebih mudah diisi pada hari lain.</li>
@@ -68,6 +68,7 @@ async function renderAnalytics() {
         <figcaption><h3>Pelajar aktif setiap bulan</h3>
           <span class="legend">${data.branches.map((b, i) => `<i style="--c:${BR_COLORS[i]}"></i>${pcEsc(b.area)}`).join('')}<i style="--c:var(--hl)"></i>Jumlah<i class="dash"></i>Jangkaan</span></figcaption>
         ${lineChart(months, branches.map(id => months.map(m => (rows.find(r => r.month === m && r.branch_id === id) || {}).students || 0)), total, fc)}
+        ${ZI.modelNote(f, 'ms', pupils)}
       </figure>
       <figure class="chart">
         <figcaption><h3>Yuran: dikutip vs tunggakan</h3><span class="legend"><i style="--c:var(--ink)"></i>Dikutip<i style="--c:var(--red)"></i>Tunggakan</span></figcaption>

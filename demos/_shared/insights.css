@@ -1,0 +1,32 @@
+/* Shared Insights styles (window.ZI). Each demo sets the --zi-* colours to its own brand. */
+.zi-chart { width: 100%; height: auto; display: block; font-size: 11px; }
+.zi-chart text { fill: var(--zi-muted, #888); }
+.zi-chart .zi-fut { fill: var(--zi-accent, #c80); font-weight: 600; }
+.zi-grid { stroke: var(--zi-line, #ddd); stroke-dasharray: 2 4; }
+.zi-line { fill: none; stroke: var(--zi-ink, #222); stroke-width: 2; }
+.zi-fline { fill: none; stroke: var(--zi-accent, #c80); stroke-width: 2; stroke-dasharray: 5 4; }
+.zi-band { fill: var(--zi-accent, #c80); opacity: .16; }
+.zi-dot { fill: var(--zi-ink, #222); }
+.zi-fdot { fill: var(--zi-accent, #c80); }
+.zi-bars { display: grid; gap: 8px; }
+.zi-bar { display: grid; grid-template-columns: minmax(110px, 34%) 1fr auto; gap: 10px; align-items: center; font-size: .9rem; }
+.zi-bar__track { height: 8px; background: var(--zi-line, #eee); border-radius: 99px; overflow: hidden; }
+.zi-bar__fill { display: block; height: 100%; background: var(--zi-ink, #222); border-radius: 99px; }
+.zi-bar__fill.zi-good { background: var(--zi-good, #2a7); } .zi-bar__fill.zi-bad { background: var(--zi-bad, #c33); } .zi-bar__fill.zi-accent { background: var(--zi-accent, #c80); }
+.zi-bar__val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zi-bar__val small { color: var(--zi-muted, #888); }
+.zi-insights { display: grid; gap: 16px; }
+.zi-insight { background: var(--zi-card, #fff); border: 1px solid var(--zi-line, #e5e5e5); border-left: 4px solid var(--zi-ink, #222); border-radius: 12px; padding: 18px 20px; }
+.zi-insight.zi-bad { border-left-color: var(--zi-bad, #c33); } .zi-insight.zi-good { border-left-color: var(--zi-good, #2a7); } .zi-insight.zi-warn { border-left-color: var(--zi-accent, #c80); }
+.zi-insight h3 { margin: 0 0 10px; font-size: 1.05rem; line-height: 1.35; }
+.zi-insight dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: .92rem; line-height: 1.55; }
+.zi-insight dt { color: var(--zi-muted, #888); font-weight: 600; }
+.zi-insight dd { margin: 0; max-width: 75ch; }
+.zi-evidence { margin-top: 14px; }
+.zi-model { margin-top: 14px; font-size: .9rem; line-height: 1.55; }
+.zi-model summary { cursor: pointer; font-weight: 700; }
+.zi-model p { max-width: 75ch; }
+.zi-model table { border-collapse: collapse; } .zi-model td, .zi-model th { padding: 3px 16px 3px 0; text-align: left; } .zi-model tr.on td { font-weight: 700; }
+.zi-heat { display: grid; grid-template-columns: 40px repeat(16, 1fr); gap: 2px; font-size: 10px; color: var(--zi-muted, #888); }
+.zi-heat span { aspect-ratio: 1; border-radius: 3px; }
+@media (max-width: 640px) { .zi-insight dl { grid-template-columns: 1fr; } .zi-bar { grid-template-columns: 1fr auto; } .zi-bar__track { grid-column: 1 / -1; order: 3; } }
