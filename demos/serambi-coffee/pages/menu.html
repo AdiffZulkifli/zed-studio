@@ -86,9 +86,9 @@
 </div>
 
 <div class="page-hero">
-  <div class="section-label" style="justify-content:center; color:rgba(255,255,255,0.5);">What We Brew</div>
-  <h1 class="page-hero__title">Our <em>Full Menu</em></h1>
-  <p class="page-hero__sub">Handcrafted with love — iced, hot, and everything in between</p>
+  <div class="section-label" style="justify-content:center; color:rgba(255,255,255,0.5);" data-i18n="menu.3">What We Brew</div>
+  <h1 class="page-hero__title" data-i18n-html="menu.4">Our <em>Full Menu</em></h1>
+  <p class="page-hero__sub" data-i18n="menu.5">Handcrafted with love — iced, hot, and everything in between</p>
 </div>
 
 <div class="ticker">
@@ -110,25 +110,25 @@
     <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;">
       <div class="menu-search-bar" style="flex:1;max-width:480px;margin-bottom:0;">
         <span>🔍</span>
-        <input type="text" id="menu-search" placeholder="Search drinks…" autocomplete="off"/>
+        <input type="text" id="menu-search" placeholder="Search drinks…" data-i18n-attr="placeholder:menu.ph14" autocomplete="off"/>
       </div>
     </div>
 
     <!-- Category tabs -->
     <div class="menu-tabs" style="margin-bottom:0.75rem;">
-      <button class="menu-tab active" data-category="all">☕ All Drinks</button>
-      <button class="menu-tab" data-category="coffee">Coffee</button>
-      <button class="menu-tab" data-category="cold">Cold Brews</button>
-      <button class="menu-tab" data-category="noncoffee">Non-Coffee</button>
-      <button class="menu-tab" data-category="seasonal">Seasonal</button>
+      <button class="menu-tab active" data-category="all" data-i18n="menu.15">☕ All Drinks</button>
+      <button class="menu-tab" data-category="coffee" data-i18n="menu.16">Coffee</button>
+      <button class="menu-tab" data-category="cold" data-i18n="menu.17">Cold Brews</button>
+      <button class="menu-tab" data-category="noncoffee" data-i18n="menu.18">Non-Coffee</button>
+      <button class="menu-tab" data-category="seasonal" data-i18n="menu.19">Seasonal</button>
     </div>
 
     <!-- Smart filter tabs -->
     <div class="menu-tabs menu-tabs--smart" style="margin-bottom:2rem;">
-      <button class="menu-tab menu-tab--smart" data-category="bestSeller">⭐ Best Seller</button>
-      <button class="menu-tab menu-tab--smart" data-category="recommended">💚 Recommended</button>
-      <button class="menu-tab menu-tab--smart" data-category="caffeinated">☕ Caffeinated</button>
-      <button class="menu-tab menu-tab--smart" data-category="caffeineFree">🍵 Caffeine-Free</button>
+      <button class="menu-tab menu-tab--smart" data-category="bestSeller" data-i18n="menu.20">⭐ Best Seller</button>
+      <button class="menu-tab menu-tab--smart" data-category="recommended" data-i18n="menu.21">💚 Recommended</button>
+      <button class="menu-tab menu-tab--smart" data-category="caffeinated" data-i18n="menu.22">☕ Caffeinated</button>
+      <button class="menu-tab menu-tab--smart" data-category="caffeineFree" data-i18n="menu.23">🍵 Caffeine-Free</button>
     </div>
 
     <div class="menu-result-count" id="menu-result-count"></div>
@@ -185,7 +185,7 @@
 <script src="../js/data.js?v=4"></script>
 <script src="../js/main.js?v=4"></script>
 <script src="../js/menu-page.js?v=10"></script>
-<script src="js/i18n.js?v=1"></script>
+<script src="../js/i18n.js?v=2"></script>
 <script src="../../_shared/demo-kit.js" data-industry="coffee" data-lang="en" data-lang-key="lc_lang" data-wa="601163293004"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
 
 ### Fixed
+- Serambi Coffee and Garing Express inner pages (about, menu, rewards, stores, careers, contact, outlets) now switch fully between English and BM, form placeholders included. Their language switch had loaded the translation file from a wrong path, so it never worked on inner pages. Menu items and prices that come from the database stay in one language.
 - Demo public sites:
   - One shared demo kit (`demos/_shared/demo-kit.js`) replaces the ribbon copied into 13 pages. It adds:
     - a floating WhatsApp button;
