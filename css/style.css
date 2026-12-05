@@ -499,3 +499,22 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   .biz-panel { grid-template-columns: 1fr; padding: 2rem 1.4rem; gap: 2rem; }
   .studio-steps, .pricing-grid--two { grid-template-columns: 1fr; }
 }
+
+/* ── Legal page (legal.html): one page, EN and BM blocks follow the site language ── */
+html:not([lang="ms"]) [data-lang-block="ms"], html[lang="ms"] [data-lang-block="en"] { display: none; }
+.legal { padding: 9rem 0 6rem; }
+.legal h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.05; }
+.legal__meta { color: var(--muted); margin-top: 1rem; }
+.legal__toc { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 2rem 0 1rem; padding: 1rem 0; border-block: 1px solid var(--line); }
+.legal__toc a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.legal__toc a:hover { color: var(--text); }
+.legal section { padding-top: 3rem; scroll-margin-top: 5rem; }
+.legal h2 { font-size: 1.8rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: .5rem; }
+.legal h3 { font-size: 1.05rem; font-weight: 600; margin: 1.8rem 0 .5rem; }
+.legal p, .legal li { color: var(--muted); max-width: 68ch; }
+.legal ul { display: grid; gap: .5rem; padding-left: 1.2rem; }
+.legal ul li { list-style: disc; }
+.legal strong { color: var(--text); font-weight: 600; }
+.legal section a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+/* Unfilled details in a draft: impossible to miss */
+.ph { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--text); padding: 0 .3em; border-radius: 4px; font-weight: 600; }
