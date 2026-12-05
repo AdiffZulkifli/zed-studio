@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
+  <meta name="robots" content="noindex, nofollow"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Menu Status — Serambi Coffee Branch</title>
-  <link rel="stylesheet" href="../../../css/admin.css"/>
+  <link rel="stylesheet" href="../../../css/admin.css?v=2"/>
   <link rel="icon" type="image/svg+xml" href="../../../images/logo.svg"/>
   <style>
     .status-row { display:flex; align-items:center; gap:1rem; padding:0.9rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.04); }
@@ -16,7 +17,7 @@
       background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
       border-radius:8px; padding:7px 12px; color:var(--white);
       font-family:var(--font-body); font-size:0.82rem; cursor:pointer; outline:none;
-      transition:border-color 0.2s;
+      transition:border-color 0.2s; min-height:44px;
     }
     .status-select:focus { border-color:var(--yellow); }
     .status-select.available { border-color:rgba(138,106,74,0.4); color:var(--green-light); }
@@ -135,6 +136,7 @@
           <select
             class="status-select ${item.branchStatus}"
             data-id="${item.id}"
+            aria-label="Status of ${item.name}"
             onchange="updateStatus('${item.id}', this.value, this)">
             <option value="available" ${item.branchStatus === 'available' ? 'selected' : ''}>● Available</option>
             <option value="sold_out" ${item.branchStatus === 'sold_out' ? 'selected' : ''}>● Sold Out</option>

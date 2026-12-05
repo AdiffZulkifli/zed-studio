@@ -705,3 +705,18 @@ select.form-control option { background: var(--bg-input); }
   .branch-grid { grid-template-columns: 1fr; }
   .promo-admin-card { flex-wrap: wrap; }
 }
+
+/* Phones: keep everything inside the screen width; tables scroll in their own box. */
+@media (max-width: 600px) {
+  .admin-main { min-width: 0; max-width: 100vw; }
+  .admin-header { flex-wrap: wrap; gap: .75rem; height: auto; }
+  .admin-header > * { min-width: 0; }
+  .admin-header-right { flex-wrap: wrap; gap: .5rem; width: 100%; }
+  .admin-header-right .header-badge { display: none; }
+  table { display: block; overflow-x: auto; max-width: 100%; }
+}
+@media (max-width: 900px) {
+  .btn, .btn-sm, .admin-main button { min-height: 44px; }
+  .modal-close { width: 44px; height: 44px; }
+  .quick-actions .btn, .admin-main .btn { max-width: 100%; white-space: normal; }
+}

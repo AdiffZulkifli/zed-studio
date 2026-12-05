@@ -104,3 +104,9 @@ input:focus, select:focus { outline: none; border-color: var(--ink); }
 .hbar i { display: block; height: 100%; background: var(--ink); border-radius: 99px; }
 .hbar b { text-align: right; }
 @media (max-width: 860px) { .kpis { grid-template-columns: 1fr 1fr; } .charts { grid-template-columns: 1fr; } .hbar { grid-template-columns: 6.5rem 1fr 2.4rem; } }
+
+/* Phones: 44px tap targets */
+@media (max-width: 900px) {
+  .bar__end a, .bar__end button, .tabs button, .btn, .table .link, .wa { min-height: 44px; display: inline-flex; align-items: center; }
+  .stepper button { width: 44px; height: 44px; }
+}

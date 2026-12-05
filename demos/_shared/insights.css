@@ -16,7 +16,7 @@
 .zi-bar__val { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .zi-bar__val small { color: var(--zi-muted, #888); }
 .zi-insights { display: grid; gap: 16px; }
-.zi-insight { background: var(--zi-card, #fff); border: 1px solid var(--zi-line, #e5e5e5); border-left: 4px solid var(--zi-ink, #222); border-radius: 12px; padding: 18px 20px; }
+.zi-insight { min-width: 0; overflow-wrap: anywhere; background: var(--zi-card, #fff); border: 1px solid var(--zi-line, #e5e5e5); border-left: 4px solid var(--zi-ink, #222); border-radius: 12px; padding: 18px 20px; }
 .zi-insight.zi-bad { border-left-color: var(--zi-bad, #c33); } .zi-insight.zi-good { border-left-color: var(--zi-good, #2a7); } .zi-insight.zi-warn { border-left-color: var(--zi-accent, #c80); }
 .zi-insight h3 { margin: 0 0 10px; font-size: 1.05rem; line-height: 1.35; }
 .zi-insight dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: .92rem; line-height: 1.55; }

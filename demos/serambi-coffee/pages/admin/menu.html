@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
+  <meta name="robots" content="noindex, nofollow"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Menu Manager — Serambi Coffee Admin</title>
-  <link rel="stylesheet" href="../../css/admin.css"/>
+  <link rel="stylesheet" href="../../css/admin.css?v=2"/>
   <link rel="icon" type="image/svg+xml" href="../../images/logo.svg"/>
   <style>
     /* ── GRADIENT PICKER ── */
@@ -108,14 +109,14 @@
             <span>🔍</span>
             <input type="text" id="searchInput" placeholder="Search menu items…" oninput="renderTable()"/>
           </div>
-          <select class="form-select" id="categoryFilter" style="width:160px;" onchange="renderTable()">
+          <select class="form-select" id="categoryFilter" aria-label="Filter by category" style="width:160px;" onchange="renderTable()">
             <option value="all">All Categories</option>
             <option value="coffee">Coffee</option>
             <option value="cold">Cold Brews</option>
             <option value="noncoffee">Non-Coffee</option>
             <option value="seasonal">Seasonal</option>
           </select>
-          <select class="form-select" id="availFilter" style="width:160px;" onchange="renderTable()">
+          <select class="form-select" id="availFilter" aria-label="Filter by availability" style="width:160px;" onchange="renderTable()">
             <option value="all">All Status</option>
             <option value="available">Available</option>
             <option value="soldout">Sold Out</option>

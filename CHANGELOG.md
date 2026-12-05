@@ -9,6 +9,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
 
 ### Fixed
+- Demo admin panels on phones:
+  - Serambi Coffee and Garing Express admin pages no longer scroll sideways. The top bar wraps, and tables scroll inside their own box, so buttons like "+ Add Item" stay on screen.
+  - Buttons are 44px tall on phones and tablets in all three admins.
+  - Every admin page now has a noindex tag.
+  - The form fields that had no label now have one.
 - Pusat Tuisyen Cerdik:
   - On phones the timetable shows one day at a time, with day tabs to switch.
   - Section headings no longer hide under the sticky header after tapping a menu link.

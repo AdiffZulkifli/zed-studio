@@ -2,9 +2,10 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cawangan – Garing Express Admin</title>
-  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/admin.css?v=2" />
 </head>
 <body>
 <div class="admin-layout">
@@ -54,10 +55,10 @@
             <span class="search-icon">🔍</span>
             <input type="text" class="search-input" id="searchInput" placeholder="Cari cawangan..." />
           </div>
-          <select class="filter-select" id="stateFilter">
+          <select class="filter-select" id="stateFilter" aria-label="Tapis negeri">
             <option value="all">Semua Negeri</option>
           </select>
-          <select class="filter-select" id="statusFilter">
+          <select class="filter-select" id="statusFilter" aria-label="Tapis status">
             <option value="all">Semua Status</option>
             <option value="open">Buka</option>
             <option value="closed">Tutup</option>
@@ -87,7 +88,7 @@
           <input type="text" id="fName" class="form-control" placeholder="cth. Garing Express Cyberjaya" />
         </div>
         <div class="form-group">
-          <label class="form-label">Negeri *</label>
+          <label class="form-label" for="fState">Negeri *</label>
           <select id="fState" class="form-control"></select>
         </div>
       </div>
