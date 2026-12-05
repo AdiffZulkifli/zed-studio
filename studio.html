@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Studio — Money tracking and payroll for Malaysian businesses · Zed Studio</title>
+  <meta name="description" content="Studio tracks every ringgit in your business, explains why the numbers moved, and runs payroll with KWSP and PERKESO files. From RM 79/month. 14-day free trial, no card needed."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://zed-studio-theta.vercel.app/studio.html"/>
+  <meta property="og:title" content="Studio by Zed Studio"/>
+  <meta property="og:description" content="Know where your money goes, every month. Sales, expenses and payroll in one place. 14-day free trial, no card needed."/>
+  <meta property="og:image" content="https://zed-studio-theta.vercel.app/images/og-cover.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg"/>
+  <meta name="theme-color" content="#0a0a09"/>
+  <script>
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('zed_theme') || 'dark');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/tokens.css?v=1"/>
+  <link rel="stylesheet" href="css/style.css?v=11"/>
+</head>
+<!-- data-app-url: where Studio runs. Empty until it's online (roadmap M5): trial buttons then open WhatsApp instead. -->
+<body data-app-url="">
+
+  <nav class="nav scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo">ZED<em>STUDIO</em></a>
+      <div class="nav__links" id="navLinks">
+        <a href="index.html#work" data-i18n="nav.work">Work</a>
+        <a href="studio.html" aria-current="page" data-i18n="nav.studio">Studio</a>
+        <a href="index.html#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span data-lang-opt="en">EN</span><span class="lang-toggle__sep">/</span><span data-lang-opt="ms">BM</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light theme">☀</button>
+        <a href="#" class="btn btn--nav" data-studio="signin" data-i18n="studio.signin">Sign in</a>
+      </div>
+      <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="studio-hero">
+      <div class="container">
+        <h1 data-i18n="studio.title">Know where your money goes. Every month.</h1>
+        <p class="studio-hero__sub" data-i18n="studio.sub">Studio keeps your sales, expenses and payroll in one place, and tells you in plain words why the numbers moved. Built in Malaysia, in English and Bahasa Melayu.</p>
+        <div class="studio-hero__ctas">
+          <a href="#" class="btn btn--primary" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+          <a href="#" class="btn btn--outline" data-studio="help" data-i18n="studio.ctaHelp">Set it up with me on WhatsApp</a>
+        </div>
+        <p class="studio-hero__note" data-i18n="studio.note">No card needed. Your data stays yours: download it any time.</p>
+      </div>
+    </section>
+
+    <!-- PER BUSINESS -->
+    <section class="section section--tint" id="for">
+      <div class="container">
+        <h2 class="studio-h2" data-i18n="studio.for.title">Made for how your business earns</h2>
+        <div class="biz-tabs" role="tablist" aria-label="Business type">
+          <button role="tab" id="tab-tuition" aria-controls="panel-tuition" aria-selected="true" data-i18n="studio.t.tuition">Tuition centre</button>
+          <button role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" tabindex="-1" data-i18n="studio.t.retail">Shop, café &amp; F&amp;B</button>
+          <button role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false" tabindex="-1" data-i18n="studio.t.services">Services</button>
+          <button role="tab" id="tab-payroll" aria-controls="panel-payroll" aria-selected="false" tabindex="-1" data-i18n="studio.t.payroll">Payroll</button>
+        </div>
+
+        <div class="biz-panel" role="tabpanel" id="panel-tuition" aria-labelledby="tab-tuition">
+          <div class="biz-panel__copy">
+            <h3 data-i18n="studio.tuition.h">See who has paid, by student and by month.</h3>
+            <ul>
+              <li data-i18n="studio.tuition.f1">Bank transfers matched to the right student and month</li>
+              <li data-i18n="studio.tuition.f2">A list of who still owes, ready for a WhatsApp reminder</li>
+              <li data-i18n="studio.tuition.f3">Teacher pay worked out from the classes they taught</li>
+            </ul>
+            <a href="#" class="btn btn--primary" data-studio="trial" data-type="tuition" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+          </div>
+          <div class="standalone__mock" aria-hidden="true">
+            <div class="mock__row">
+              <div class="mock__kpi"><span data-i18n="studio.tuition.k1">Fees collected</span><strong>RM 43,920</strong><em class="up">▲ 6%</em></div>
+              <div class="mock__kpi"><span data-i18n="studio.tuition.k2">Still unpaid</span><strong>RM 2,115</strong><em class="down">▲ 12%</em></div>
+            </div>
+            <div class="mock__why"><strong data-i18n="studio.tuition.q">Why did collections drop?</strong><p data-i18n="studio.tuition.a">12 Form 5 parents have not paid since SPM trials. Last year this recovered within 2 weeks after a WhatsApp reminder.</p></div>
+          </div>
+        </div>
+
+        <div class="biz-panel" role="tabpanel" id="panel-retail" aria-labelledby="tab-retail" hidden>
+          <div class="biz-panel__copy">
+            <h3 data-i18n="studio.retail.h">Know which days make money, and which costs eat it.</h3>
+            <ul>
+              <li data-i18n="studio.retail.f1">Daily sales from your POS export or bank statement</li>
+              <li data-i18n="studio.retail.f2">Stock, rent and supplier costs sorted for you</li>
+              <li data-i18n="studio.retail.f3">Profit per month, not just takings</li>
+            </ul>
+            <a href="#" class="btn btn--primary" data-studio="trial" data-type="retail" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+          </div>
+          <div class="standalone__mock" aria-hidden="true">
+            <div class="mock__row">
+              <div class="mock__kpi"><span data-i18n="studio.retail.k1">Sales this month</span><strong>RM 68,240</strong><em class="up">▲ 4%</em></div>
+              <div class="mock__kpi"><span data-i18n="studio.retail.k2">Stock costs</span><strong>RM 27,310</strong><em class="down">▲ 9%</em></div>
+            </div>
+            <div class="mock__why"><strong data-i18n="studio.retail.q">Why is profit down when sales are up?</strong><p data-i18n="studio.retail.a">Your coffee bean supplier raised prices in October. Stock now takes 40% of sales, up from 34%.</p></div>
+          </div>
+        </div>
+
+        <div class="biz-panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services" hidden>
+          <div class="biz-panel__copy">
+            <h3 data-i18n="studio.services.h">Stop chasing invoices from memory.</h3>
+            <ul>
+              <li data-i18n="studio.services.f1">Every job and invoice, with who has paid</li>
+              <li data-i18n="studio.services.f2">Clients sorted by how late they usually pay</li>
+              <li data-i18n="studio.services.f3">Cash flow for the next 3 months</li>
+            </ul>
+            <a href="#" class="btn btn--primary" data-studio="trial" data-type="services" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+          </div>
+          <div class="standalone__mock" aria-hidden="true">
+            <div class="mock__row">
+              <div class="mock__kpi"><span data-i18n="studio.services.k1">Invoiced this month</span><strong>RM 28,600</strong><em class="up">▲ 11%</em></div>
+              <div class="mock__kpi"><span data-i18n="studio.services.k2">Overdue</span><strong>RM 4,200</strong><em class="down">3 clients</em></div>
+            </div>
+            <div class="mock__why"><strong data-i18n="studio.services.q">Who should I call first?</strong><p data-i18n="studio.services.a">Two of the three overdue clients usually pay within a week. The third is now 45 days late, a first for them.</p></div>
+          </div>
+        </div>
+
+        <div class="biz-panel" role="tabpanel" id="panel-payroll" aria-labelledby="tab-payroll" hidden>
+          <div class="biz-panel__copy">
+            <h3 data-i18n="studio.payroll.h">Payroll done right, without the spreadsheet.</h3>
+            <ul>
+              <li data-i18n="studio.payroll.f1">EPF, SOCSO and EIS worked out from the official tables</li>
+              <li data-i18n="studio.payroll.f2">KWSP and PERKESO files ready to upload</li>
+              <li data-i18n="studio.payroll.f3">Payslips for every staff member</li>
+            </ul>
+            <a href="#" class="btn btn--primary" data-studio="trial" data-type="payroll" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+          </div>
+          <div class="standalone__mock" aria-hidden="true">
+            <div class="mock__row">
+              <div class="mock__kpi"><span data-i18n="studio.payroll.k1">November payroll</span><strong>RM 18,450</strong><em class="up">8 staff</em></div>
+              <div class="mock__kpi"><span data-i18n="studio.payroll.k2">EPF + SOCSO + EIS</span><strong>RM 2,986</strong><em class="up" data-i18n="studio.payroll.k2b">files ready</em></div>
+            </div>
+            <div class="mock__why"><strong data-i18n="studio.payroll.q">Why is payroll higher this month?</strong><p data-i18n="studio.payroll.a">Aina's raise moved her into the next EPF band, and two part-timers worked extra shifts in the holidays.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT STARTS (a real sequence, so numbered) -->
+    <section class="section" id="how">
+      <div class="container">
+        <h2 class="studio-h2" data-i18n="studio.how.title">Up and running in an afternoon</h2>
+        <ol class="studio-steps">
+          <li><strong data-i18n="studio.how.s1">Start your free trial</strong><p data-i18n="studio.how.s1p">Pick your type of business. No card, no install.</p></li>
+          <li><strong data-i18n="studio.how.s2">Bring in your numbers</strong><p data-i18n="studio.how.s2p">Upload a bank statement or your old spreadsheet, or type in this month. Stuck? I'll do it with you.</p></li>
+          <li><strong data-i18n="studio.how.s3">Read what changed</strong><p data-i18n="studio.how.s3p">Each month Studio shows what went up, what went down, and why.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section section--tint" id="pricing">
+      <div class="container">
+        <h2 class="studio-h2" data-i18n="studio.price.title">One simple monthly price</h2>
+        <p class="studio-lead" data-i18n="studio.price.sub">Every plan starts with 14 days free. The first 10 businesses keep their launch price for as long as they subscribe.</p>
+        <div class="pricing-grid pricing-grid--two">
+          <div class="price-card">
+            <h3>Basic</h3>
+            <p class="price-card__for" data-i18n="studio.basic.for">For one business</p>
+            <div class="price-card__price">RM 79<span class="price-card__per" data-i18n="studio.perMonth">/month</span></div>
+            <ul>
+              <li data-i18n="studio.basic.f1">1 business</li>
+              <li data-i18n="studio.basic.f2">Up to 10 staff on payroll</li>
+              <li data-i18n="studio.basic.f3">Money health, forecasts and alerts</li>
+              <li data-i18n="studio.basic.f4">Import from bank statements</li>
+              <li data-i18n="studio.basic.f5">Email and WhatsApp support</li>
+            </ul>
+            <a href="#" class="btn btn--outline btn--full" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+          </div>
+          <div class="price-card price-card--featured">
+            <div class="price-card__badge" data-i18n="studio.pro.badge">Several businesses</div>
+            <h3>Pro</h3>
+            <p class="price-card__for" data-i18n="studio.pro.for">For owners with more than one business</p>
+            <div class="price-card__price">RM 149<span class="price-card__per" data-i18n="studio.perMonth">/month</span></div>
+            <ul>
+              <li data-i18n="studio.pro.f1">Up to 5 businesses</li>
+              <li data-i18n="studio.pro.f2">Up to 100 staff on payroll</li>
+              <li data-i18n="studio.pro.f3">Everything in Basic</li>
+              <li data-i18n="studio.pro.f4">Team logins for admins and teachers</li>
+              <li data-i18n="studio.pro.f5">Priority support</li>
+            </ul>
+            <a href="#" class="btn btn--primary btn--full" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+          </div>
+        </div>
+        <p class="studio-fine" data-i18n="studio.price.fine">Prices in ringgit. Pay by card through Stripe; a receipt comes every month. Cancel any time and keep access until the end of the month you paid for.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <h2 class="studio-h2" data-i18n="faq.title">Common questions</h2>
+        <div class="faq-list">
+          <details class="faq-item"><summary data-i18n="studio.q1">Is this accounting software?</summary><p data-i18n="studio.a1">No. Studio shows where your money goes and runs payroll. For e-invoicing and tax filing, keep your accountant or accounting software; you can export everything to them.</p></details>
+          <details class="faq-item"><summary data-i18n="studio.q2">Do I need a website from Zed Studio?</summary><p data-i18n="studio.a2">No. Studio works on its own. If you also have a website with us, it's one less login to remember.</p></details>
+          <details class="faq-item"><summary data-i18n="studio.q3">What happens when the free trial ends?</summary><p data-i18n="studio.a3">Nothing is charged unless you choose a plan. If you don't, your data stays safe and you can still view and download it.</p></details>
+          <details class="faq-item"><summary data-i18n="studio.q4">Is my data safe?</summary><p data-i18n="studio.a4">Your data is backed up every day and only your team can see it. You can download all of it at any time, and it's never sold or shared.</p></details>
+          <details class="faq-item"><summary data-i18n="studio.q5">I'm not good with computers. Can you help?</summary><p data-i18n="studio.a5">Yes. Message me on WhatsApp and I'll set it up with you, including bringing in your old records.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <div class="container container--narrow">
+        <h2 data-i18n="studio.end.title">Try it with your own numbers.</h2>
+        <div class="studio-hero__ctas">
+          <a href="#" class="btn btn--primary" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+          <a href="#" class="btn btn--outline" data-studio="help" data-i18n="studio.ctaHelp">Set it up with me on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="index.html" class="logo logo--light">ZED<em>STUDIO</em></a>
+      <p data-i18n="footer.line">Premium websites for Malaysian businesses.</p>
+      <p class="footer__copy">© 2026 Zed Studio</p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js?v=9"></script>
+  <script src="js/main.js?v=8"></script>
+  <script src="js/studio.js?v=1"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -117,7 +117,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   font-size: .82rem; color: var(--muted); margin-bottom: 2rem;
 }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.hero__title {
+.hero__title, .studio-hero h1 {
   font-family: var(--font-display); font-weight: 600;
   font-size: clamp(2.6rem, min(5.6vw, 9vh), 5.2rem); line-height: .98; letter-spacing: -0.045em;
 }
@@ -171,7 +171,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .section__head { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; margin-bottom: 4rem; }
 .section__num { font-size: .82rem; color: var(--muted); padding-top: 1rem; font-variant-numeric: tabular-nums; }
 .section__num::before { content: '('; } .section__num::after { content: ')'; }
-.section__head h2 {
+.section__head h2, .studio-h2 {
   font-family: var(--font-display); font-weight: 600;
   font-size: clamp(2.2rem, 5.2vw, 4.2rem); letter-spacing: -0.04em; line-height: 1;
 }
@@ -239,9 +239,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   padding: 2.4rem 2rem; display: flex; flex-direction: column;
 }
 .price-card--featured { background: var(--text); color: var(--bg); border-color: transparent; }
-.price-card--featured .price-card__for, .price-card--featured li, .price-card--featured .price-card__price s { color: color-mix(in srgb, var(--bg) 62%, transparent); }
-.price-card--featured li { border-color: color-mix(in srgb, var(--bg) 14%, transparent); }
-.price-card--featured li::before { color: var(--bg); }
+.price-card--featured .price-card__for, .price-card.price-card--featured li, .price-card--featured .price-card__price s { color: color-mix(in srgb, var(--bg) 62%, transparent); }
+.price-card.price-card--featured li { border-color: color-mix(in srgb, var(--bg) 14%, transparent); }
+.price-card.price-card--featured li::before { color: var(--bg); }
 .price-card--featured .btn--primary { background: var(--bg); color: var(--text); }
 [data-theme="light"] .price-card--featured .btn--primary { background: var(--bg); color: var(--text); }
 .price-card__badge {
@@ -393,9 +393,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .standalone h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.05; margin: 1rem 0 .9rem; }
 .standalone h3 em { color: var(--accent); }
 .standalone__sub { color: var(--muted); max-width: 520px; }
-.standalone ul { margin: 1.5rem 0 2rem; display: grid; gap: .8rem; }
-.standalone li { list-style: none; padding-left: 1.6rem; position: relative; color: var(--muted); font-size: .95rem; }
-.standalone li::before { content: ''; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.standalone ul, .biz-panel__copy ul { margin: 1.5rem 0 2rem; display: grid; gap: .8rem; }
+.standalone li, .biz-panel__copy li { list-style: none; padding-left: 1.6rem; position: relative; color: var(--muted); font-size: .95rem; }
+.standalone li::before, .biz-panel__copy li::before { content: ''; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .standalone li strong { color: var(--text); font-weight: 600; }
 .standalone__note { margin-top: 1rem; font-size: .8rem; color: var(--muted); }
 .standalone__mock { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; box-shadow: var(--card-shadow); display: grid; gap: 1.1rem; }
@@ -459,4 +459,43 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   .hero__ctrl { grid-template-columns: 1fr auto; }
   .hero__label { display: none; }
   .hero__bg::after { display: none; }
+}
+
+/* ── Studio product page (studio.html) ── */
+[hidden] { display: none !important; }
+.nav__links a[aria-current="page"] { color: var(--text); }
+.studio-hero { padding: 11rem 0 6rem; }
+.studio-hero h1 { max-width: 15ch; }
+.studio-hero__sub { color: var(--muted); font-size: 1.2rem; max-width: 40rem; margin-top: 1.6rem; }
+.studio-hero__ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.4rem; }
+.studio-hero__note { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
+.studio-h2 { margin-bottom: 2.5rem; max-width: 18ch; }
+.studio-lead { color: var(--muted); font-size: 1.1rem; max-width: 38rem; margin: -1.2rem 0 2.5rem; }
+.studio-fine { color: var(--muted); font-size: .88rem; max-width: 46rem; margin-top: 1.5rem; }
+
+.biz-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.biz-tabs [role="tab"] {
+  font: inherit; font-size: .95rem; font-weight: 500; color: var(--muted); background: transparent; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: 99px; padding: .65rem 1.2rem; min-height: 44px;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+.biz-tabs [role="tab"]:hover { color: var(--text); border-color: var(--text); }
+.biz-tabs [role="tab"][aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.biz-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 3rem; }
+.biz-panel__copy h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; }
+
+.studio-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.studio-steps li { counter-increment: step; border-top: 1px solid var(--line-strong); padding-top: 1.4rem; }
+.studio-steps li::before { content: counter(step); display: block; font-family: var(--font-serif); font-size: 2.6rem; line-height: 1; color: var(--accent); margin-bottom: 1rem; }
+[data-theme="light"] .studio-steps li::before { color: var(--text); }
+.studio-steps strong { font-size: 1.1rem; }
+.studio-steps p { color: var(--muted); margin-top: .5rem; }
+
+.pricing-grid--two { grid-template-columns: repeat(2, 1fr); max-width: 860px; }
+.price-card__per { font-size: 1rem; font-weight: 400; letter-spacing: 0; opacity: .6; margin-left: .3rem; }
+
+@media (max-width: 900px) {
+  .studio-hero { padding: 8rem 0 4rem; }
+  .biz-panel { grid-template-columns: 1fr; padding: 2rem 1.4rem; gap: 2rem; }
+  .studio-steps, .pricing-grid--two { grid-template-columns: 1fr; }
 }
