@@ -54,14 +54,15 @@
 
   <nav class="navbar scrolled" id="navbar">
     <a href="../index.html" class="nav-logo">GARING<span>EXPRESS</span></a>
+    <button class="lang-toggle" type="button" data-lang-toggle>EN</button>
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="../index.html">Utama</a></li>
-      <li><a href="menu.html">Menu</a></li>
-      <li><a href="about.html">Tentang Kami</a></li>
-      <li><a href="outlets.html" class="active">Cawangan</a></li>
-      <li><a href="contact.html">Hubungi</a></li>
-      <li><a href="menu.html" class="nav-cta">Pesan Sekarang</a></li>
+      <li><a href="../index.html" data-i18n="nav.home">Utama</a></li>
+      <li><a href="menu.html" data-i18n="nav.menu">Menu</a></li>
+      <li><a href="about.html" data-i18n="nav.about">Tentang Kami</a></li>
+      <li><a href="outlets.html" class="active" data-i18n="nav.outlets">Cawangan</a></li>
+      <li><a href="contact.html" data-i18n="nav.contact">Hubungi</a></li>
+      <li><a href="menu.html" class="nav-cta" data-i18n="nav.order">Pesan Sekarang</a></li>
     </ul>
   </nav>
 
@@ -107,22 +108,22 @@
         <div class="footer-logo">GARING<span>EXPRESS</span></div>
         <p id="footerTagline">Rangup. Laju. Sedap.<br/>100% Jenama Malaysia.</p>
         <div class="social-links">
-          <a href="#" aria-label="Facebook">f</a>
-          <a href="#" aria-label="Instagram">ig</a>
-          <a href="#" aria-label="TikTok">tt</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">tt</a>
         </div>
       </div>
       <div class="footer-nav">
-        <h4>Pautan</h4>
+        <h4 data-i18n="foot.links">Pautan</h4>
         <ul>
-          <li><a href="../index.html">Utama</a></li>
-          <li><a href="menu.html">Menu</a></li>
-          <li><a href="about.html">Tentang Kami</a></li>
-          <li><a href="outlets.html">Cawangan</a></li>
+          <li><a href="../index.html" data-i18n="nav.home">Utama</a></li>
+          <li><a href="menu.html" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="about.html" data-i18n="nav.about">Tentang Kami</a></li>
+          <li><a href="outlets.html" data-i18n="nav.outlets">Cawangan</a></li>
         </ul>
       </div>
       <div class="footer-nav">
-        <h4>Hubungi</h4>
+        <h4 data-i18n="foot.contact">Hubungi</h4>
         <ul>
           <li>📞 <span id="footerPhone">–</span></li>
           <li>✉️ <span id="footerEmail">–</span></li>
@@ -130,7 +131,7 @@
         </ul>
       </div>
       <div class="footer-halal">
-        <div class="halal-badge"><span class="halal-text">HALAL</span><span class="halal-sub">JAKIM Certified</span></div>
+        <div class="halal-badge"><span class="halal-text">HALAL</span><span class="halal-sub">Bahan Halal</span></div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -212,7 +213,7 @@
 
     renderBranches('all');
   </script>
-<style>.zed-demo-ribbon{position:fixed;bottom:1rem;left:1rem;z-index:99999;background:#14140f;color:#faf9f6;font-family:'Segoe UI',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:.55rem 1rem;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;align-items:center;gap:.5rem;text-decoration:none;opacity:.94}.zed-demo-ribbon:hover{opacity:1;transform:translateY(-1px)}.zed-demo-ribbon b{color:#7ed6ae;font-weight:700}</style>
-<a class="zed-demo-ribbon" href="/start.html?industry=restaurant" target="_blank" rel="noopener">⚡ <b>ZED STUDIO</b> demo — customise this website for your business</a>
+<script src="../js/i18n.js?v=1"></script>
+<script src="../../_shared/demo-kit.js" data-industry="restaurant" data-lang="ms" data-lang-key="bl_lang" data-wa="601163293004"></script>
 </body>
 </html>

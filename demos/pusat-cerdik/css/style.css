@@ -212,3 +212,6 @@ body:not(.ready) #timetable, body:not(.ready) #fees, body:not(.ready) #teachers 
   .form__row { flex-direction: column; }
   .card-report { box-shadow: 5px 5px 0 var(--ink); }
 }
+
+/* Comfortable tap sizes */
+.branch__links a, .foot__admin { display: inline-flex; align-items: center; min-height: 44px; }

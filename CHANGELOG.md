@@ -9,6 +9,23 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
 
 ### Fixed
+- Demo public sites:
+  - One shared demo kit (`demos/_shared/demo-kit.js`) replaces the ribbon copied into 13 pages. It adds:
+    - a floating WhatsApp button;
+    - a short ribbon on phones, so it no longer covers content;
+    - an English/BM switch driven by each site's `js/i18n.js`.
+  - Serambi Coffee and Garing Express can now be switched between English and BM on the homepage, and on the menu bar and footer of every page.
+  - Serambi Coffee:
+    - The headline now comes before the illustration on mobile.
+    - Fixed the "It.s" typo.
+    - Removed the links that went nowhere and the missing `franchise.html` link.
+  - Garing Express:
+    - No more JAKIM certificate claim for the made-up brand; it now says "halal suppliers".
+    - The phone number and the WhatsApp contact card are now links.
+    - Fixed the social links that went nowhere.
+  - All demos:
+    - Link preview and canonical tags added.
+    - Tap targets are now 44px.
 - Returning visitors saw old demo names: cache versions bumped on style.css, translations.js, studio.js, work.js and main.js.
 - SEO: canonical tag on every page; Pusat Cerdik demo and legal page added to `sitemap.xml`.
 - Homepage demo screenshots served as WebP (Garing Express 1 MB → 65 KB).

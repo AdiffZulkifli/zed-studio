@@ -895,3 +895,12 @@ body {
   .why-us, .menu-highlight, .testimonials { padding: 70px 0; }
   .section-title { margin-bottom: 36px; }
 }
+
+/* ── Language switch + comfortable tap sizes ── */
+.lang-toggle { margin-left: auto; margin-right: 12px; background: transparent; border: 2px solid var(--yellow); color: var(--yellow); border-radius: 50px; font: 800 .8rem/1 'Nunito', sans-serif; min-width: 44px; min-height: 36px; padding: 0 12px; cursor: pointer; letter-spacing: .06em; }
+.lang-toggle:hover { background: var(--yellow); color: var(--dark); }
+@media (min-width: 901px) { .lang-toggle { order: 3; margin: 0 0 0 16px; } }
+@media (max-width: 900px) {
+  .nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
