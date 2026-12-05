@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/tokens.css?v=1"/>
-  <link rel="stylesheet" href="css/style.css?v=15"/>
+  <link rel="stylesheet" href="css/style.css?v=17"/>
 </head>
 <body>
 
@@ -88,10 +88,11 @@
           <h2 class="wiz__q" style="margin-top:2rem" data-i18n="w.contactQ">Where should we reach you?</h2>
           <div class="wiz__fields">
             <label><span data-i18n="w.name">Name</span><input type="text" id="fldName" autocomplete="name" required/></label>
-            <label><span data-i18n="w.email">Email</span><input type="email" id="fldEmail" autocomplete="email" required/></label>
+            <label><span data-i18n="w.email">Email (optional)</span><input type="email" id="fldEmail" autocomplete="email"/></label>
             <label><span data-i18n="w.phone">Phone (WhatsApp)</span><input type="tel" id="fldPhone" autocomplete="tel" placeholder="01X-XXX XXXX" required/></label>
           </div>
-          <p class="wiz__error" id="wizError" hidden data-i18n="w.errContact">Please fill in your name, a valid email and phone number.</p>
+          <p class="wiz__privacy" data-i18n="w.privacy">We only use these details to reply about your project. See our <a href="legal.html#privacy">privacy notice</a>.</p>
+          <p class="wiz__error" id="wizError" hidden data-i18n="w.errContact">Please fill in your name and a phone number we can WhatsApp (and a valid email, if you add one).</p>
         </section>
 
         <!-- Step 6: done -->
@@ -103,13 +104,13 @@
             <strong id="wizPackage"></strong>
           </div>
           <p class="wiz__sub" data-i18n="w.doneSub">We'll contact you within 24 hours. Want an answer faster? Send it straight to our WhatsApp:</p>
-          <a class="btn btn--primary" id="wizWhatsApp" target="_blank" rel="noopener" data-i18n="w.waBtn">Send via WhatsApp →</a>
+          <a class="btn btn--primary" id="wizWhatsApp" target="_blank" rel="noopener" data-i18n="w.waBtn">Send via WhatsApp</a>
           <p class="wiz__saved" id="wizSaved" hidden data-i18n="w.saved">✓ Your enquiry has been saved — we've received it either way.</p>
         </section>
 
         <div class="wiz__nav" id="wizNav">
           <button type="button" class="btn btn--outline" id="wizBack" hidden data-i18n="w.back">← Back</button>
-          <button type="button" class="btn btn--primary" id="wizNext" data-i18n="w.next">Continue →</button>
+          <button type="button" class="btn btn--primary" id="wizNext" data-i18n="w.next">Continue</button>
         </div>
       </form>
     </div>
@@ -123,10 +124,10 @@
     </div>
   </footer>
 
-  <script src="js/translations.js?v=14"></script>
+  <script src="js/translations.js?v=16"></script>
   <script src="js/help-widget.js?v=1"></script>
   <script src="js/main.js?v=9"></script>
-  <script src="js/wizard.js?v=2"></script>
+  <script src="js/wizard.js?v=4"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

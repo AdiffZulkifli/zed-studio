@@ -106,8 +106,9 @@ function stepValid() {
     case 2: return !!state.web;
     case 3: return true; // features optional
     case 4: {
+      const email = $('fldEmail').value.trim(); // optional: most customers reply on WhatsApp
       const ok = $('fldName').value.trim().length > 1 &&
-        /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('fldEmail').value.trim()) &&
+        (!email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) &&
         $('fldPhone').value.replace(/\D/g, '').length >= 9;
       $('wizError').hidden = ok;
       return ok;
@@ -126,11 +127,15 @@ function goto(n) {
   $('wizNext').hidden = state.step === STEPS - 1;
   $('wizNext').textContent = dict()[state.step === 4 ? 'w.submit' : 'w.next'];
   renderProgress();
+  // Once started, the big page heading steps aside so each question (and the WhatsApp button) fits on a phone screen.
+  document.body.classList.toggle('wiz-started', state.step > 0);
   if (state.step === STEPS - 1) finish();
   window.scrollTo({ top: 0 });
 }
 
 $('wizNext').addEventListener('click', () => goto(state.step + 1));
+// Clear the contact error as soon as the details become valid.
+['fldName', 'fldEmail', 'fldPhone'].forEach(id => $(id).addEventListener('input', () => { if (!$('wizError').hidden) stepValid(); }));
 $('wizBack').addEventListener('click', () => goto(state.step - 1));
 
 // ── Recommendation ──
@@ -183,12 +188,13 @@ function finish() {
   $('wizPackage').textContent = recommendPackage();
 
   // WhatsApp handoff (what the founder receives)
+  const d = dict(), email = $('fldEmail').value.trim();
   const msg = [
-    `Hi Zed Studio! I'm ${$('fldName').value.trim()} — new project enquiry:`,
+    d['w.waHi'].replace('{name}', $('fldName').value.trim()),
     ...summaryLines().map(([k, v]) => `${k}: ${v}`),
-    `Recommended: ${recommendPackage()}`,
-    $('fldDetails').value.trim() ? `About my business: ${$('fldDetails').value.trim()}` : '',
-    `Email: ${$('fldEmail').value.trim()} | Phone: ${$('fldPhone').value.trim()}`,
+    `${d['w.waRec']}: ${recommendPackage()}`,
+    $('fldDetails').value.trim() ? `${d['w.waAbout']}: ${$('fldDetails').value.trim()}` : '',
+    `${d['w.waPhone']}: ${$('fldPhone').value.trim()}` + (email ? ` | ${d['w.email'].replace(/\s*\(.*\)/, '')}: ${email}` : ''),
   ].filter(Boolean).join('\n');
   $('wizWhatsApp').href = `https://wa.me/${ZS_WHATSAPP}?text=${encodeURIComponent(msg)}`;
 

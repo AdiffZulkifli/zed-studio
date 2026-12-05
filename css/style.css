@@ -370,6 +370,11 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .wiz__fields input:focus, .wiz__textarea:focus { outline: none; border-color: var(--accent); }
 .wiz__textarea { resize: vertical; }
 .wiz__error { color: #e5735f; font-size: 0.9rem; margin-top: 1rem; }
+.wiz__privacy { color: var(--muted); font-size: 0.82rem; margin-top: 1rem; max-width: 460px; }
+.wiz__privacy a { color: inherit; text-decoration: underline; }
+.wiz-started .wiz { padding-top: 6.5rem; }
+.wiz-started .wiz__head { margin-bottom: 1.2rem; }
+.wiz-started .wiz__head h1, .wiz-started .wiz__head .wiz__sub { display: none; }
 .wiz__nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; }
 .wiz__nav .btn--primary { margin-left: auto; }
 .wiz__done { text-align: left; }

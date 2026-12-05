@@ -9,6 +9,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
 
 ### Fixed
+- Start page (project wizard):
+  - Once someone starts, the big heading steps aside, so each question and the WhatsApp button fit on a phone screen.
+  - PDPA privacy line with a link to the privacy notice.
+  - The WhatsApp message is fully in the visitor's language.
+  - Email is now optional; name and a WhatsApp number are enough.
+  - The send button says it sends ("Send & see my recommendation").
+  - The contact error clears as soon as the details are fixed.
+  - Removed the doubled arrow on the wizard's buttons.
 - Demo admin panels on phones:
   - Serambi Coffee and Garing Express admin pages no longer scroll sideways. The top bar wraps, and tables scroll inside their own box, so buttons like "+ Add Item" stay on screen.
   - Buttons are 44px tall on phones and tablets in all three admins.
