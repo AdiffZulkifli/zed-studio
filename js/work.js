@@ -15,7 +15,7 @@ window.ZED_WORK = [
   //   built:   { en: '…', ms: '…' },
   //   result:  { en: '…', ms: '…' },
   //   url: 'https://client-site.com',
-  //   image: 'images/client-name.png'
+  //   image: 'images/client-name.webp (WebP, ~1440px wide)'
   // },
   {
     kind: 'demo',
@@ -25,7 +25,7 @@ window.ZED_WORK = [
     built: { en: 'Live timetable per branch with seats left, clear fees, and trial-class sign-ups the owner manages in one admin panel.', ms: 'Jadual langsung setiap cawangan dengan tempat yang tinggal, yuran yang jelas, dan pendaftaran kelas percubaan yang diurus dalam satu panel admin.' },
     url: 'demos/pusat-cerdik/index.html',
     admin: 'demos/pusat-cerdik/admin/index.html',
-    image: 'images/pusat-cerdik.png'
+    image: 'images/pusat-cerdik.webp'
   },
   {
     kind: 'demo',
@@ -35,7 +35,7 @@ window.ZED_WORK = [
     built: { en: 'Menu, store locator, customer rewards and a multi-branch admin panel.', ms: 'Menu, pencari kedai, ganjaran pelanggan dan panel admin berbilang cawangan.' },
     url: 'demos/serambi-coffee/index.html',
     admin: 'demos/serambi-coffee/pages/admin/login.html',
-    image: 'images/serambi-coffee.png'
+    image: 'images/serambi-coffee.webp'
   },
   {
     kind: 'demo',
@@ -45,7 +45,7 @@ window.ZED_WORK = [
     built: { en: 'Dynamic menu, outlet pages, promotions and a built-in analytics dashboard.', ms: 'Menu dinamik, halaman cawangan, promosi dan papan pemuka analitik.' },
     url: 'demos/garing-express/index.html',
     admin: 'demos/garing-express/admin/index.html',
-    image: 'images/garing-express.png'
+    image: 'images/garing-express.webp'
   }
 ];
 

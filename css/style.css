@@ -75,7 +75,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .nav__links { display: flex; align-items: center; gap: 1.8rem; font-size: 0.9rem; }
 .nav__links > a:not(.btn) { color: var(--muted); transition: color .2s; }
 .nav__links > a:not(.btn):hover { color: var(--text); }
-.nav__burger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+.nav__burger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 .nav__burger span { width: 22px; height: 1.5px; background: var(--text); display: block; }
 
 .lang-toggle, .theme-toggle {
@@ -194,6 +194,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .work-card__built { font-size: .95rem; flex: 1; }
 .work-card__result { font-size: .95rem; margin-top: .5rem; }
 .work-card__links { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.work-card__links a { display: inline-flex; align-items: center; min-height: 44px; }
 .work-card__links a { font-weight: 500; font-size: .92rem; color: var(--accent); }
 [data-theme="light"] .work-card__links a { color: var(--text); }
 .work-card__links a:hover { text-decoration: underline; }

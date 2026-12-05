@@ -8,6 +8,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 ### Changed
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
 
+### Fixed
+- Returning visitors saw old demo names: cache versions bumped on style.css, translations.js, studio.js, work.js and main.js.
+- SEO: canonical tag on every page; Pusat Cerdik demo and legal page added to `sitemap.xml`.
+- Homepage demo screenshots served as WebP (Garing Express 1 MB → 65 KB).
+- Mobile tap targets: menu button and "Open demo / Try the admin" links are now 44px tall.
+- Link preview (`images/og-cover.png`) now matches the hero headline; its source is `tools/og-cover.html`.
+
 ### Added
 - Insights pages in every demo admin, built on one shared toolkit (`demos/_shared/insights.js` + `.css`):
   - Serambi Coffee: delivery-app share and commission, average spend per order (with a significance test), ingredient-cost squeeze on one drink, store peak hours (heatmap), new-store ramp, Ramadan planning.
