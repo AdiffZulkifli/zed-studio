@@ -3,46 +3,17 @@
    Instrument Serif (display accents) + Geist (UI/body)
    Tokens on :root, light overrides on [data-theme="light"]
 ============================================================ */
-:root {
-  --bg: #0a0a09;
-  --bg-tint: #0f0f0d;
-  --surface: #141412;
-  --surface-raised: #1b1b18;
-  --line: rgba(240, 236, 226, 0.09);
-  --line-strong: rgba(240, 236, 226, 0.2);
-  --text: #f0ece2;
-  --muted: rgba(240, 236, 226, 0.58);
-  --accent: #7ee0af;            /* soft mint — CTAs, highlights */
-  --accent-strong: #9aefc2;
-  --on-accent: #0a0a09;
+/* Shared colours, fonts and radius live in css/tokens.css. Site-only values: */
+:root, [data-theme="dark"] {
   --accent-deep: #13130f;
-  --gold: #c9b78a;
   --nav-bg: rgba(10, 10, 9, 0.72);
   --card-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7);
-  --font-display: 'Geist', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-body: 'Geist', system-ui, sans-serif;
-  --radius: 18px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 [data-theme="light"] {
-  --bg: #f4f1ea;
-  --bg-tint: #ece8df;
-  --surface: #fbfaf6;
-  --surface-raised: #ffffff;
-  --line: rgba(20, 20, 16, 0.1);
-  --line-strong: rgba(20, 20, 16, 0.24);
-  --text: #141410;
-  --muted: rgba(20, 20, 16, 0.6);
-  --accent: #141410;
-  --accent-strong: #2c2c24;
-  --on-accent: #f4f1ea;
   --accent-deep: #141410;
-  --gold: #8a7440;
   --nav-bg: rgba(244, 241, 234, 0.8);
   --card-shadow: 0 40px 80px -30px rgba(20, 20, 16, 0.25);
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
