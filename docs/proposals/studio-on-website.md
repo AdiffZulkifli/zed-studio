@@ -84,3 +84,20 @@ app.zedstudio.my  (Railway, the Node app — sign up, trial, Stripe checkout, bi
 - An owner on a phone can go from the homepage to an active trial in under 2 minutes, in EN or BM.
 - The website, sign-in page and app share the same fonts, colours, buttons and spacing (checked side by side in screenshots).
 - No card details ever touch the website; Stripe test payment works end to end.
+
+## 3. Studio app audit (2026-12-05, after M2–M3)
+
+Impeccable detector on `/login`, `/signup` and the `public/` source, plus a visual review of the Money health screen (sample café) at phone, tablet and laptop widths.
+
+| Finding | Severity | Fix |
+|---|---|---|
+| Faint text (`--faint`: dates, hints, logo subtitle) at 3.0–3.1:1 in light mode | P1 | Raised to 0.6 alpha (light) / 0.55 (dark) in `tokens.css` |
+| Green/red/amber status chips 3.9–4.3:1 in light mode | P1 | Darker `--good`, `--warn`, `--bad` in light mode |
+| Input placeholders 4.4:1 | P2 | Placeholders use `--faint` |
+| Insight cards and import-problem rows used a coloured side stripe | P2 | Full tinted border / tinted row instead |
+| Money health card left half its width empty on tablet and phone | P2 | Breakdown stretches to the card width |
+| "paid on average 1 days after due" | P3 | Singular "day" |
+
+After fixes the detector reports only brand choices: Geist as the main font, and the cream light theme. The frontend-design review lists that cream as one of the looks AI-made sites land on, so revisit it if the brand gets a refresh.
+
+The local website now links to the local Studio (`js/studio.js` uses `http://localhost:3300` when the site runs on localhost), so the whole flow can be tried before M5: website → Start free trial → Studio sign-up with the business type picked.
