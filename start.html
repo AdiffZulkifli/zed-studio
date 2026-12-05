@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/tokens.css?v=1"/>
-  <link rel="stylesheet" href="css/style.css?v=12"/>
+  <link rel="stylesheet" href="css/style.css?v=14"/>
 </head>
 <body>
 
@@ -51,7 +51,7 @@
         <p class="wiz__sub" data-i18n="w.sub">Answer a few questions and we'll reply on WhatsApp or email with a fixed quote and a plan. No obligation.</p>
       </header>
 
-      <div class="wiz__progress" id="wizProgress" aria-hidden="true"></div>
+      <div class="wiz__progress" id="wizProgress" aria-live="polite"></div>
 
       <form id="wizForm" novalidate>
         <!-- Step 1: industry -->
@@ -122,9 +122,10 @@
     </div>
   </footer>
 
-  <script src="js/translations.js?v=9"></script>
+  <script src="js/translations.js?v=11"></script>
+  <script src="js/help-widget.js?v=1"></script>
   <script src="js/main.js?v=8"></script>
-  <script src="js/wizard.js"></script>
+  <script src="js/wizard.js?v=2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

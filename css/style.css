@@ -337,7 +337,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   font-weight: 700; letter-spacing: -0.02em; line-height: 1.12;
 }
 .wiz__sub { color: var(--muted); font-size: 1.05rem; margin-top: 0.9rem; max-width: 560px; }
-.wiz__progress { display: flex; gap: 0.5rem; margin-bottom: 2.2rem; }
+.wiz__progress { margin-bottom: 2.2rem; }
+.wiz__dots { display: flex; gap: 0.5rem; }
+.wiz__steplabel { margin-top: .7rem; font-size: .85rem; color: var(--muted); }
 .wiz__dot { width: 2.2rem; height: 4px; border-radius: 99px; background: var(--line); transition: background 0.3s; }
 .wiz__dot.done { background: var(--accent); opacity: 0.5; }
 .wiz__dot.now { background: var(--accent); }
@@ -523,3 +525,29 @@ html:not([lang="ms"]) [data-lang-block="ms"], html[lang="ms"] [data-lang-block="
 .legal section a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 /* Unfilled details in a draft: impossible to miss */
 .ph { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--text); padding: 0 .3em; border-radius: 4px; font-weight: 600; }
+
+/* ===== Help button and panel (js/help-widget.js), every page ===== */
+.help-fab { position: fixed; right: 20px; bottom: 20px; z-index: 90; display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.1rem .7rem .85rem; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--text); font: 500 .9rem var(--font-body); cursor: pointer; box-shadow: 0 8px 28px rgba(0,0,0,.28); transition: transform .2s var(--ease), border-color .2s var(--ease); }
+.help-fab:hover { transform: translateY(-1px); border-color: var(--accent); }
+.help-fab:focus-visible, .help-panel__x:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.help-fab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.help-panel { position: fixed; right: 20px; bottom: 78px; z-index: 91; width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 110px); overflow: auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.help-panel__head { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.25rem .6rem; }
+.help-panel__head h2 { font: 400 1.6rem/1.1 var(--font-serif); margin: 0; }
+.help-panel__x { border: 0; background: none; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; padding: .2rem .4rem; border-radius: 8px; }
+.help-panel__body { display: grid; gap: .6rem; padding: .25rem 1.25rem 1.25rem; }
+.help-qa { border-bottom: 1px solid var(--line); padding: .55rem 0; }
+.help-qa summary { cursor: pointer; font-weight: 500; font-size: .92rem; }
+.help-qa p { margin: .5rem 0 .2rem; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.help-qa a { color: var(--text); text-decoration: underline; }
+.help-panel__body .btn--primary { margin-top: .6rem; }
+.help-fb fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .45rem; font-size: .9rem; }
+.help-fb legend { font-weight: 500; margin-bottom: .35rem; }
+.help-fb label { display: flex; gap: .5rem; align-items: center; cursor: pointer; }
+.help-fb__msg { flex-direction: column; align-items: stretch !important; gap: .35rem !important; font-size: .9rem; font-weight: 500; }
+.help-fb textarea { font: .92rem/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: .7rem .8rem; resize: vertical; }
+.help-fb textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.help-fb__note { font-size: .8rem; color: var(--muted); margin: 0; }
+.help-fb__actions { display: flex; justify-content: space-between; gap: .6rem; }
+@media (max-width: 600px) { .help-fab { right: 12px; bottom: 12px; } .help-panel { right: 12px; bottom: 66px; } }
+@media print { .help-fab, .help-panel { display: none !important; } }

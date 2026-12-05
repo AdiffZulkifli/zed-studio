@@ -83,11 +83,19 @@ function renderAll() {
 function renderProgress() {
   const p = $('wizProgress');
   p.innerHTML = '';
+  if (state.step >= STEPS - 1) return; // the summary needs no steps
+  const bar = document.createElement('div');
+  bar.className = 'wiz__dots';
   for (let i = 0; i < STEPS - 1; i++) {
     const dot = document.createElement('span');
     dot.className = 'wiz__dot' + (i < state.step ? ' done' : i === state.step ? ' now' : '');
-    p.appendChild(dot);
+    bar.appendChild(dot);
   }
+  // "Step 2 of 5 · Your business today", so people know how far they are and what is next.
+  const d = dict(), label = document.createElement('p');
+  label.className = 'wiz__steplabel';
+  label.textContent = `${d['w.stepOf'].replace('{n}', state.step + 1).replace('{total}', STEPS - 1)} · ${d['w.s' + (state.step + 1)]}`;
+  p.append(bar, label);
 }
 
 // ── Navigation ──
