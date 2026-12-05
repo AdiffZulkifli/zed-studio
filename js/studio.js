@@ -46,6 +46,7 @@
       const kind = a.dataset.studio;
       let href;
       if (kind === 'signin') href = appUrl ? `${appUrl}/login` : WA + encodeURIComponent(msg.help[lang()]);
+      else if (kind === 'demo') href = appUrl ? `${appUrl}/demo?type=${encodeURIComponent(a.dataset.type || currentType())}` : '';
       else if (kind === 'trial' && appUrl) href = `${appUrl}/signup?type=${encodeURIComponent(a.dataset.type || currentType())}`;
       else href = WA + encodeURIComponent(msg[kind === 'trial' ? 'trial' : 'help'][lang()]);
       a.href = href;
@@ -60,6 +61,6 @@
   tabs.forEach((t) => t.addEventListener('click', setLinks));
   document.getElementById('langToggle')?.addEventListener('click', () => setTimeout(setLinks));
 
-  // Until Studio is online there is nothing to sign in to.
-  if (!appUrl) document.querySelectorAll('[data-studio="signin"]').forEach((el) => { el.hidden = true; });
+  // Until Studio is online there is nothing to sign in to, and no live demo to open.
+  if (!appUrl) document.querySelectorAll('[data-studio="signin"], [data-studio="demo"]').forEach((el) => { el.hidden = true; });
 })();
