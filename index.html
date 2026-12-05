@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/tokens.css?v=1"/>
-  <link rel="stylesheet" href="css/style.css?v=12"/>
+  <link rel="stylesheet" href="css/style.css?v=13"/>
 </head>
 <body>
 
@@ -163,7 +163,7 @@
       </div>
       <div class="standalone" id="system">
         <div class="standalone__copy">
-          <span class="standalone__kicker" data-i18n="standalone.kicker">No website needed</span>
+          <span class="standalone__kicker" data-i18n="standalone.kicker">Works with any website</span>
           <h3 data-i18n="standalone.title"></h3>
           <p class="standalone__sub" data-i18n="standalone.sub"></p>
           <ul>
@@ -171,8 +171,18 @@
             <li data-i18n="standalone.f2"></li>
             <li data-i18n="standalone.f3"></li>
           </ul>
-          <a class="btn btn--primary" href="studio.html" data-i18n="standalone.cta">See how Studio works</a>
+          <p class="standalone__types"><span data-i18n="standalone.typesLabel">Made for</span>
+            <a href="studio.html#tab-tuition" data-i18n="studio.t.tuition">Tuition centre</a>
+            <a href="studio.html#tab-retail" data-i18n="studio.t.retail">Shop, café &amp; F&amp;B</a>
+            <a href="studio.html#tab-services" data-i18n="studio.t.services">Services</a>
+            <a href="studio.html#tab-payroll" data-i18n="studio.t.payroll">Payroll</a>
+          </p>
+          <div class="standalone__ctas">
+            <a class="btn btn--primary" href="studio.html" data-studio="trial" data-i18n="standalone.trial">Start 14-day free trial</a>
+            <a class="btn btn--outline" href="studio.html" data-i18n="standalone.cta">See how Studio works</a>
+          </div>
           <p class="standalone__note" data-i18n="standalone.note"></p>
+          <p class="standalone__bundle" data-i18n="standalone.bundle"></p>
         </div>
         <div class="standalone__mock" aria-hidden="true">
           <div class="mock__row">
@@ -382,7 +392,8 @@
     </div>
   </footer>
 
-  <script src="js/translations.js?v=9"></script>
+  <script src="js/translations.js?v=10"></script>
+  <script src="js/studio.js?v=4"></script>
   <script src="js/work.js?v=8"></script>
   <script src="js/main.js?v=8"></script>
   <!-- Vercel Web Analytics (privacy-friendly, no cookies). Enable "Web Analytics" in the Vercel dashboard to start collecting. -->

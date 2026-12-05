@@ -1,6 +1,6 @@
 // ============================================================
-// ZED STUDIO — Studio product page (studio.html)
-// Business-type tabs, and the trial / sign-in / WhatsApp links.
+// ZED STUDIO — Studio links (studio.html and the homepage Studio section)
+// Business-type tabs, and the trial / sign-in / WhatsApp links ([data-studio]).
 // ============================================================
 (function () {
   const WA = 'https://wa.me/601163293004?text=';
@@ -52,6 +52,10 @@
       if (href.startsWith(WA)) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); }
     });
   }
+  // Links like studio.html#tab-retail (from the homepage) open that business type.
+  const fromHash = tabs.find((t) => '#' + t.id === location.hash);
+  if (fromHash) select(fromHash);
+
   setLinks();
   tabs.forEach((t) => t.addEventListener('click', setLinks));
   document.getElementById('langToggle')?.addEventListener('click', () => setTimeout(setLinks));
