@@ -17,7 +17,7 @@ const T = {
     fParent: 'Nama ibu/bapa', fPhone: 'No. telefon', fChild: 'Nama anak', fLevel: 'Tahap', fBranch: 'Cawangan',
     fSubjects: 'Subjek (pilih satu atau lebih)', fSubmit: 'Hantar pendaftaran',
     regOk: 'Terima kasih! Pendaftaran diterima. (Demo: anda boleh lihatnya dalam panel admin.)',
-    regErr: 'Sila isi nama dan nombor telefon.', regFail: 'Maaf, tidak dapat dihantar. Cuba lagi.',
+    regErr: 'Sila isi nama dan nombor telefon.', phoneErr: 'Sila masukkan nombor telefon yang sah, contoh 012-345 6789.', dayPick: 'Pilih hari', regFail: 'Maaf, tidak dapat dihantar. Cuba lagi.',
     footLine: 'Kelas kecil, keputusan besar.', footAdmin: 'Log masuk admin', lang: 'EN',
     days: ['', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'],
     level: c => c.startsWith('P') ? `Tahun ${c.slice(1)}` : `Tingkatan ${c.slice(1)}`,
@@ -36,7 +36,7 @@ const T = {
     heroCta: 'Book a free trial class', heroCta2: 'See the timetable', reportHead: 'Our report card',
     subjTitle: 'Subjects we teach', ttTitle: 'Class timetable',
     ttSub: 'Choose a branch and level. Seats left are updated by the centre every day.',
-    allLevels: 'All levels', seatsLeft: n => `${n} seats left`, full: 'Full', noClasses: 'No classes for this selection.',
+    allLevels: 'All levels', seatsLeft: n => n === 1 ? '1 seat left' : `${n} seats left`, full: 'Full', noClasses: 'No classes for this selection.',
     feesTitle: 'Clear, simple fees', feesSub: 'No hidden charges. A one-time RM 30 registration fee.', popular: 'Most popular',
     teachTitle: 'Meet our teachers', years: n => `${n} years teaching`,
     brTitle: 'Two branches, one standard', directions: 'Get directions →', call: 'Call',
@@ -46,7 +46,7 @@ const T = {
     fParent: "Parent's name", fPhone: 'Phone number', fChild: "Child's name", fLevel: 'Level', fBranch: 'Branch',
     fSubjects: 'Subjects (choose one or more)', fSubmit: 'Send registration',
     regOk: 'Thank you! Registration received. (Demo: you can see it in the admin panel.)',
-    regErr: 'Please fill in a name and phone number.', regFail: 'Sorry, it could not be sent. Please try again.',
+    regErr: 'Please fill in a name and phone number.', phoneErr: 'Please enter a valid phone number, e.g. 012-345 6789.', dayPick: 'Choose a day', regFail: 'Sorry, it could not be sent. Please try again.',
     footLine: 'Small classes, big results.', footAdmin: 'Admin login', lang: 'BM',
     days: ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     level: c => c.startsWith('P') ? `Year ${c.slice(1)}` : `Form ${c.slice(1)}`,
@@ -64,7 +64,7 @@ const LEVELS = ['P4', 'P5', 'P6', 'F1', 'F2', 'F3', 'F4', 'F5'];
 let lang = 'ms';
 try { lang = localStorage.getItem('pc_lang') || 'ms'; } catch (e) {}
 let data = null;
-const view = { branch: null, level: '' };
+const view = { branch: null, level: '', day: null };
 const $ = id => document.getElementById(id);
 const t = () => T[lang];
 const pick = (row, f) => row[`${f}_${lang}`] || row[`${f}_ms`] || '';
@@ -77,6 +77,7 @@ function applyStatic() {
   });
   $('lang').textContent = t().lang;
   $('waFloat').href = `https://wa.me/${data?.settings?.whatsapp || '601163293004'}?text=${encodeURIComponent(t().waText)}`;
+  if (window.DemoKit) DemoKit.setLang(lang); // keep the Zed Studio ribbon in the same language
 }
 
 function subjectName(id) {
@@ -118,8 +119,13 @@ function renderTimetable() {
   if (!rows.length) { $('timetable').innerHTML = `<p class="empty">${t().noClasses}</p>`; return; }
   const byDay = {};
   rows.forEach(c => (byDay[c.day] = byDay[c.day] || []).push(c));
-  $('timetable').innerHTML = Object.keys(byDay).sort().map(d => `
-    <div class="day">
+  const days = Object.keys(byDay).sort();
+  if (!days.includes(view.day)) view.day = days[0];
+  // On phones only one day shows at a time; these tabs pick it (hidden on wider screens).
+  const tabs = `<div class="daytabs" role="tablist" aria-label="${t().dayPick}">${days.map(d =>
+    `<button type="button" role="tab" aria-selected="${d === view.day}" data-d="${d}">${t().days[d]}</button>`).join('')}</div>`;
+  $('timetable').innerHTML = tabs + days.map(d => `
+    <div class="day${d === view.day ? ' day--on' : ''}">
       <h3 class="day__name">${t().days[d]}</h3>
       ${byDay[d].map(c => {
         const left = Math.max(0, (c.seats_total || 0) - (c.seats_taken || 0));
@@ -197,6 +203,10 @@ $('fBranch').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   view.branch = b.dataset.b; renderFilters(); renderTimetable();
 });
+$('timetable').addEventListener('click', e => {
+  const b = e.target.closest('.daytabs button'); if (!b) return;
+  view.day = b.dataset.d; renderTimetable();
+});
 $('fLevel').addEventListener('change', e => { view.level = e.target.value; renderTimetable(); });
 $('burger').addEventListener('click', () => $('nav').classList.toggle('open'));
 $('nav').addEventListener('click', e => { if (e.target.tagName === 'A') $('nav').classList.remove('open'); });
@@ -210,6 +220,7 @@ $('regForm').addEventListener('submit', async e => {
     subjects: [...f.querySelectorAll('#regSubjects input:checked')].map(i => i.value).join(',')
   };
   if (!row.parent_name || !row.phone) { msg.textContent = t().regErr; msg.className = 'form__msg err'; return; }
+  if (!/^(\+?60|0)1\d{8,9}$/.test(row.phone.replace(/[\s-]/g, ''))) { msg.textContent = t().phoneErr; msg.className = 'form__msg err'; f.phone.focus(); return; }
   const btn = f.querySelector('button'); btn.disabled = true;
   try {
     await PC.insert('pc_registrations', row);
