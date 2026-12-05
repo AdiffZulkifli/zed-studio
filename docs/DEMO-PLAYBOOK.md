@@ -10,7 +10,7 @@ The repeatable recipe for adding a demo. A demo is a **production-ready website 
 ## 2. Build
 - Folder: `demos/<slug>/` with `index.html`, `css/`, `js/`, `pages/`
 - Required pages/sections: Hero, About, Services/Menu, Gallery, FAQ, Contact + WhatsApp CTA
-- Data-driven: content loads from Supabase, table prefix = initials (e.g. Lorong Coffee → `lc_`). Single-request RPC (`<prefix>_get_all()`) + sync-cache data layer (copy the pattern in `demos/brek-laju/js/db.js`)
+- Data-driven: content loads from Supabase, table prefix = initials (e.g. Serambi Coffee → `lc_`). Single-request RPC (`<prefix>_get_all()`) + sync-cache data layer (copy the pattern in `demos/garing-express/js/db.js`)
 - Admin panel with password `123123` (demo standard), RLS public policies (demos only!)
 - Demo ribbon: add the `zed-demo-ribbon` snippet (see any public demo page, before `</body>`) to every public page — never on admin pages. Ribbon links to `wa.me/601163293004`
 
@@ -33,6 +33,6 @@ The repeatable recipe for adding a demo. A demo is a **production-ready website 
 ## Existing demos
 | Slug | Industry | Prefix | Identity |
 |---|---|---|---|
-| lorong-coffee | Café & F&B | `lc_` | Forest green/yellow, serif display, Sarawak story |
-| brek-laju | Fast food | `bl_` | Loud red/yellow on dark, BM-first copy |
+| serambi-coffee | Café & F&B | `lc_` | Forest green/yellow, serif display, Sarawak story |
+| garing-express | Fast food | `bl_` | Loud red/yellow on dark, BM-first copy |
 | pusat-cerdik | Tuition centre (2 branches) | `pc_` | Exercise-book: paper/ink blue/highlighter, Baloo 2 + Caveat hand notes, BM-first. Registrations insert-only; admin reads via password-checked RPC `pc_list_registrations`. Analisis tab reads `pc_monthly` (12-month seeded history) |

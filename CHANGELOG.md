@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+### Changed
+- Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
+
 ### Added
 - Homepage: "No website needed" block offering the money-tracking system as a monthly subscription (early access via WhatsApp), with a dashboard mock showing a plain-language "why" insight. EN + BM.
 - Pusat Tuisyen Cerdik admin: "Analisis" tab (KPIs, students trend per branch with seasonal 3-month forecast, fees collected vs overdue, live class fill rate by subject, plain-language insights). History in Supabase table `pc_monthly` (read-only, demo aggregates).

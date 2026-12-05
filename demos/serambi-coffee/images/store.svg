@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Serambi Coffee veranda">
+  <rect width="800" height="600" fill="#F6E7C1"/>
+  <rect y="430" width="800" height="170" fill="#D9C49A"/>
+  <path d="M60 200 L400 70 L740 200 Z" fill="#3B2418"/>
+  <rect x="80" y="200" width="640" height="18" fill="#5C3A24"/>
+  <g fill="#5C3A24"><rect x="110" y="218" width="22" height="212"/><rect x="390" y="218" width="22" height="212"/><rect x="668" y="218" width="22" height="212"/></g>
+  <g stroke="#8A6A4A" stroke-width="6"><path d="M132 330 H390 M412 330 H668"/><path d="M160 330 V430 M200 330 V430 M240 330 V430 M280 330 V430 M320 330 V430 M360 330 V430 M440 330 V430 M480 330 V430 M520 330 V430 M560 330 V430 M600 330 V430 M640 330 V430"/></g>
+  <g fill="#E3B04B"><circle cx="250" cy="250" r="16"/><circle cx="550" cy="250" r="16"/></g>
+  <g fill="#3B2418"><rect x="230" y="395" width="120" height="10" rx="5"/><rect x="460" y="395" width="120" height="10" rx="5"/></g>
+  <g fill="#FFFFFF"><path d="M270 375 h24 v14 a12 12 0 0 1 -24 0 z"/><path d="M500 375 h24 v14 a12 12 0 0 1 -24 0 z"/></g>
+  <path d="M0 600 C200 520 600 520 800 600" fill="#C9962F" opacity=".35"/>
+</svg>

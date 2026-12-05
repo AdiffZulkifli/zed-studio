@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Serambi Coffee">
+  <circle cx="60" cy="60" r="60" fill="#3B2418"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#E3B04B" stroke-width="2"/>
+  <!-- veranda roof and posts -->
+  <path d="M28 52 L60 30 L92 52" fill="none" stroke="#E3B04B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 52 V84 M84 52 V84 M30 84 H90" stroke="#E3B04B" stroke-width="4" stroke-linecap="round"/>
+  <!-- cup -->
+  <path d="M48 62 H70 V70 a11 11 0 0 1 -22 0 Z" fill="#F6E7C1"/>
+  <path d="M70 64 h4 a4 4 0 0 1 0 8 h-4" fill="none" stroke="#F6E7C1" stroke-width="3"/>
+  <path d="M55 56 q-3 -4 0 -8 M62 56 q-3 -4 0 -8" fill="none" stroke="#F6E7C1" stroke-width="2" stroke-linecap="round"/>
+</svg>

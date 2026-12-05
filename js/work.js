@@ -29,23 +29,23 @@ window.ZED_WORK = [
   },
   {
     kind: 'demo',
-    name: 'Lorong Coffee',
+    name: 'Serambi Coffee',
     industry: { en: 'Café & F&B', ms: 'Kafe & F&B' },
     problem: { en: 'Multi-branch café needs one place for menu, rewards and outlets.', ms: 'Kafe berbilang cawangan perlukan satu tempat untuk menu, ganjaran dan cawangan.' },
     built: { en: 'Menu, store locator, customer rewards and a multi-branch admin panel.', ms: 'Menu, pencari kedai, ganjaran pelanggan dan panel admin berbilang cawangan.' },
-    url: 'demos/lorong-coffee/index.html',
-    admin: 'demos/lorong-coffee/pages/admin/login.html',
-    image: 'images/lorong-coffee.png'
+    url: 'demos/serambi-coffee/index.html',
+    admin: 'demos/serambi-coffee/pages/admin/login.html',
+    image: 'images/serambi-coffee.png'
   },
   {
     kind: 'demo',
-    name: 'Brek Laju',
+    name: 'Garing Express',
     industry: { en: 'Fast Food & Restaurant', ms: 'Makanan Segera & Restoran' },
     problem: { en: 'Promotions change weekly and every outlet needs its own page.', ms: 'Promosi bertukar setiap minggu dan setiap cawangan perlukan halaman sendiri.' },
     built: { en: 'Dynamic menu, outlet pages, promotions and a built-in analytics dashboard.', ms: 'Menu dinamik, halaman cawangan, promosi dan papan pemuka analitik.' },
-    url: 'demos/brek-laju/index.html',
-    admin: 'demos/brek-laju/admin/index.html',
-    image: 'images/brek-laju.png'
+    url: 'demos/garing-express/index.html',
+    admin: 'demos/garing-express/admin/index.html',
+    image: 'images/garing-express.png'
   }
 ];
 

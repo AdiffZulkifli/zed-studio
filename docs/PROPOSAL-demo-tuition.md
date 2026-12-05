@@ -15,7 +15,7 @@ Give Zed Studio a demo for its #1 target niche (tuition & lesson centres), so ou
 - (Name to be checked on SSM/Google before publishing so it does not match a real centre.)
 
 ## Unique identity (must differ from the other 3 demos)
-- **Palette:** warm paper white + deep ink blue + highlighter yellow accents (exercise-book feel). Light theme first — unlike Brek Laju/Lorong.
+- **Palette:** warm paper white + deep ink blue + highlighter yellow accents (exercise-book feel). Light theme first — unlike Garing Express/Serambi.
 - **Type:** rounded friendly sans for headings (e.g. "Nunito"/"Baloo 2") + clean body sans. Not serif (MedicMesir is serif).
 - **Motifs:** ruled-paper lines, hand-drawn underline/circle marks on key words, report-card style result tiles.
 - **Copy:** BM-first, parent-facing ("Anak anda layak kelas yang kecil dan guru yang kenal namanya").
@@ -26,7 +26,7 @@ Public: Hero (results + "Daftar kelas percubaan percuma" CTA) · Subjects & leve
 Admin (`123123`): edit timetable, fees, teachers, announcements; view trial-class registrations.
 
 ## Technical approach
-- `demos/pusat-cerdik/`, Supabase prefix `pc_`, single RPC `pc_get_all()`, pattern copied from `demos/brek-laju/js/db.js`.
+- `demos/pusat-cerdik/`, Supabase prefix `pc_`, single RPC `pc_get_all()`, pattern copied from `demos/garing-express/js/db.js`.
 - Demo ribbon on public pages; nightly reset via `demo_seed` (ADR-007).
 - Add to `js/work.js` (one object) — the new homepage renders it automatically.
 - Later (separate proposal): "Parent portal" link that hands off to the tuition app once it is hosted online.
