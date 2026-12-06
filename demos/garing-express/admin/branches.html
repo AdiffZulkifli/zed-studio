@@ -53,7 +53,7 @@
         <div class="search-bar">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" class="search-input" id="searchInput" placeholder="Cari cawangan..." />
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari cawangan..." aria-label="Cari cawangan..."/>
           </div>
           <select class="filter-select" id="stateFilter" aria-label="Tapis negeri">
             <option value="all">Semua Negeri</option>
@@ -84,7 +84,7 @@
       <input type="hidden" id="editId" />
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Nama Cawangan *</label>
+          <label class="form-label" for="fName">Nama Cawangan *</label>
           <input type="text" id="fName" class="form-control" placeholder="cth. Garing Express Cyberjaya" />
         </div>
         <div class="form-group">
@@ -93,33 +93,33 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Alamat Penuh *</label>
+        <label class="form-label" for="fAddress">Alamat Penuh *</label>
         <textarea id="fAddress" class="form-control" placeholder="No. 12, Jalan Teknokrat 7, Cyberjaya..." rows="2"></textarea>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Waktu Operasi</label>
+          <label class="form-label" for="fHours">Waktu Operasi</label>
           <input type="text" id="fHours" class="form-control" placeholder="10:00 pagi – 10:00 malam" />
         </div>
         <div class="form-group">
-          <label class="form-label">Nombor Telefon</label>
+          <label class="form-label" for="fPhone">Nombor Telefon</label>
           <input type="text" id="fPhone" class="form-control" placeholder="03-XXXX XXXX" />
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">URL Google Maps</label>
+        <label class="form-label" for="fMapsUrl">URL Google Maps</label>
         <input type="url" id="fMapsUrl" class="form-control" placeholder="https://maps.google.com/..." />
       </div>
       <div class="form-group">
-        <label class="form-label">URL Imej Cawangan</label>
+        <label class="form-label" for="fImageUrl">URL Imej Cawangan</label>
         <input type="url" id="fImageUrl" class="form-control" placeholder="https://..." />
         <div id="imgPreviewWrap">
           <div class="img-preview-placeholder" id="imgPlaceholder">🖼️ Tiada imej — masukkan URL di atas</div>
-          <img id="imgPreview" class="img-preview" style="display:none;" />
+          <img alt="" id="imgPreview" class="img-preview" style="display:none;" />
         </div>
       </div>
       <div class="toggle-wrap">
-        <label class="toggle">
+        <label class="toggle" for="fIsOpen">
           <input type="checkbox" id="fIsOpen" checked />
           <span class="toggle-slider"></span>
         </label>

@@ -92,7 +92,7 @@
           <div class="admin-panel__body">
             <div class="phone-search">
               <input class="form-input" type="tel" id="phoneInput" placeholder="Enter customer phone number (e.g. 0123456789)"
-                onkeydown="if(event.key==='Enter') searchCustomer()"/>
+                onkeydown="if(event.key==='Enter') searchCustomer()" aria-label="Enter customer phone number (e.g. 0123456789)"/>
               <button class="btn-admin btn-primary" onclick="searchCustomer()" id="searchBtn">Search</button>
             </div>
             <div id="searchError" style="display:none;color:#ff6b75;font-size:0.83rem;margin-top:0.75rem;"></div>

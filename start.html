@@ -83,13 +83,13 @@
         <!-- Step 5: details + contact -->
         <section class="wiz__step" data-step="4" hidden>
           <h2 class="wiz__q" data-i18n="w.detailsQ">Tell us a little about your business</h2>
-          <textarea class="wiz__textarea" id="fldDetails" rows="4" data-i18n-ph="w.detailsPh" placeholder="Business name, location, what makes you special… anything helps (optional)"></textarea>
+          <textarea class="wiz__textarea" id="fldDetails" rows="4" data-i18n-ph="w.detailsPh" placeholder="Business name, location, what makes you special… anything helps (optional)" aria-label="Business name, location, what makes you special… anything helps (optional)"></textarea>
 
           <h2 class="wiz__q" style="margin-top:2rem" data-i18n="w.contactQ">Where should we reach you?</h2>
           <div class="wiz__fields">
-            <label><span data-i18n="w.name">Name</span><input type="text" id="fldName" autocomplete="name" required/></label>
-            <label><span data-i18n="w.email">Email (optional)</span><input type="email" id="fldEmail" autocomplete="email"/></label>
-            <label><span data-i18n="w.phone">Phone (WhatsApp)</span><input type="tel" id="fldPhone" autocomplete="tel" placeholder="01X-XXX XXXX" required/></label>
+            <label for="fldName"><span data-i18n="w.name">Name</span><input type="text" id="fldName" autocomplete="name" required/></label>
+            <label for="fldEmail"><span data-i18n="w.email">Email (optional)</span><input type="email" id="fldEmail" autocomplete="email"/></label>
+            <label for="fldPhone"><span data-i18n="w.phone">Phone (WhatsApp)</span><input type="tel" id="fldPhone" autocomplete="tel" placeholder="01X-XXX XXXX" required/></label>
           </div>
           <p class="wiz__privacy" data-i18n="w.privacy">We only use these details to reply about your project. See our <a href="legal.html#privacy">privacy notice</a>.</p>
           <p class="wiz__error" id="wizError" hidden data-i18n="w.errContact">Please fill in your name and a phone number we can WhatsApp (and a valid email, if you add one).</p>

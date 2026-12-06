@@ -107,7 +107,7 @@
         <div class="admin-panel__body" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.5rem;">
           <div class="admin-search" style="flex:1;min-width:200px;">
             <span>🔍</span>
-            <input type="text" id="searchInput" placeholder="Search menu items…" oninput="renderTable()"/>
+            <input type="text" id="searchInput" placeholder="Search menu items…" oninput="renderTable()" aria-label="Search menu items…"/>
           </div>
           <select class="form-select" id="categoryFilter" aria-label="Filter by category" style="width:160px;" onchange="renderTable()">
             <option value="all">All Categories</option>
@@ -242,7 +242,7 @@
 
       <!-- Gradient picker -->
       <div class="form-group" id="gradientGroup">
-        <label class="form-label">Card Gradient <span style="color:rgba(255,255,255,0.3);font-weight:400;text-transform:none;letter-spacing:0;">(background when no image)</span></label>
+        <label class="form-label" for="fieldGradient">Card Gradient <span style="color:rgba(255,255,255,0.3);font-weight:400;text-transform:none;letter-spacing:0;">(background when no image)</span></label>
         <div class="gradient-picker" id="gradientPicker"></div>
         <input type="hidden" id="fieldGradient"/>
       </div>
@@ -256,14 +256,14 @@
       <!-- Toggles -->
       <div style="display:flex;gap:2rem;flex-wrap:wrap;">
         <div class="toggle-wrap">
-          <label class="toggle">
+          <label class="toggle" for="fieldAvailable">
             <input type="checkbox" id="fieldAvailable" checked/>
             <span class="toggle-slider"></span>
           </label>
           <span class="toggle-label">Available</span>
         </div>
         <div class="toggle-wrap">
-          <label class="toggle">
+          <label class="toggle" for="fieldFeatured">
             <input type="checkbox" id="fieldFeatured"/>
             <span class="toggle-slider"></span>
           </label>
@@ -393,7 +393,7 @@
             <div style="width:40px;height:40px;border-radius:8px;background:${item.gradient || '#5C3A24'};
               display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;overflow:hidden;">
               ${item.imageUrl
-                ? `<img src="${item.imageUrl}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`
+                ? `<img alt="" src="${item.imageUrl}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">`
                 : item.emoji || '☕'}
             </div>
             <div>

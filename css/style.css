@@ -519,7 +519,7 @@ html:not([lang="ms"]) [data-lang-block="ms"], html[lang="ms"] [data-lang-block="
 .legal h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.05; }
 .legal__meta { color: var(--muted); margin-top: 1rem; }
 .legal__toc { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 2rem 0 1rem; padding: 1rem 0; border-block: 1px solid var(--line); }
-.legal__toc a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.legal__toc a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .legal__toc a:hover { color: var(--text); }
 .legal section { padding-top: 3rem; scroll-margin-top: 5rem; }
 .legal h2 { font-size: 1.8rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: .5rem; }

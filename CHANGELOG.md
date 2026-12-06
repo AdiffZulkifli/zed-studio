@@ -9,6 +9,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
 
 ### Fixed
+- Whole-site check (all 39 pages):
+  - Every form field is now tied to its label, so screen readers read it and tapping the label focuses the field (Garing Express and Serambi Coffee admins, Pusat Cerdik admin, café sign-in and sign-up, start page).
+  - Demo inner pages and the café sign-in pages have a description and canonical tag.
+  - The café member dashboard is no longer indexed by search engines.
+  - Links on the legal page and the café admin login are now 44px tall; the admin login links are easier to read.
 - Start page (project wizard):
   - Once someone starts, the big heading steps aside, so each question and the WhatsApp button fit on a phone screen.
   - PDPA privacy line with a link to the privacy notice.

@@ -17,7 +17,7 @@
 <section class="login" id="login">
   <form class="login__card" id="loginForm">
     <p class="brand"><span class="brand__mark">C</span>Cerdik <small>Admin</small></p>
-    <label>Kata laluan<input type="password" id="pw" value="123123" autocomplete="off"/></label>
+    <label for="pw">Kata laluan<input type="password" id="pw" value="123123" autocomplete="off"/></label>
     <button class="btn" type="submit">Masuk</button>
     <p class="hint">Demo: kata laluan sudah diisi, tekan Masuk sahaja.</p>
     <p class="err" id="loginErr" role="alert"></p>
@@ -50,13 +50,13 @@
     <section class="panel" data-panel="classes" hidden>
       <h2>Jadual kelas</h2>
       <p class="sub">Kemas kini tempat yang diambil: laman web berubah serta-merta.</p>
-      <div class="toolbar"><select id="clsBranch"></select></div>
+      <div class="toolbar"><select id="clsBranch" aria-label="Branch"></select></div>
       <div class="table-wrap"><table class="table"><thead><tr><th>Hari</th><th>Masa</th><th>Subjek</th><th>Tahap</th><th>Guru</th><th>Tempat diambil</th><th></th></tr></thead><tbody id="clsBody"></tbody></table></div>
       <form class="add" id="clsAdd">
         <h3>Tambah kelas</h3>
         <div class="add__grid">
-          <select name="day"></select><input name="start_time" type="time" value="15:00" required/><input name="end_time" type="time" value="16:30" required/>
-          <select name="subject_id"></select><select name="level"></select><select name="teacher_id"></select>
+          <select name="day" aria-label="Day"></select><input name="start_time" type="time" value="15:00" required aria-label="Start time"/><input name="end_time" type="time" value="16:30" required aria-label="End time"/>
+          <select name="subject_id" aria-label="Subject"></select><select name="level" aria-label="Level"></select><select name="teacher_id" aria-label="Teacher"></select>
           <button class="btn" type="submit">Tambah</button>
         </div>
       </form>
@@ -73,10 +73,10 @@
       <p class="sub">Pengumuman yang disematkan (📌) dipaparkan di atas laman utama.</p>
       <form class="add" id="newsAdd">
         <div class="add__grid add__grid--news">
-          <input name="title_ms" placeholder="Tajuk (BM)" required maxlength="120"/>
-          <input name="title_en" placeholder="Title (English)" required maxlength="120"/>
-          <input name="body_ms" placeholder="Butiran (BM)" maxlength="300"/>
-          <input name="body_en" placeholder="Details (English)" maxlength="300"/>
+          <input name="title_ms" placeholder="Tajuk (BM)" required maxlength="120" aria-label="Tajuk (BM)"/>
+          <input name="title_en" placeholder="Title (English)" required maxlength="120" aria-label="Title (English)"/>
+          <input name="body_ms" placeholder="Butiran (BM)" maxlength="300" aria-label="Butiran (BM)"/>
+          <input name="body_en" placeholder="Details (English)" maxlength="300" aria-label="Details (English)"/>
           <button class="btn" type="submit">Terbitkan</button>
         </div>
       </form>
