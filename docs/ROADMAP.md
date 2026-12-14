@@ -11,7 +11,7 @@ Status: `todo` · `blocked` · `in-progress` · `done`.
 ### Milestone M1 — Go live (target: this week)
 | # | Issue | Status | Notes |
 |---|---|---|---|
-| A1 | Replace placeholder WhatsApp number | **done** | +60 11-6329 3004 live everywhere (2026-07-17). Business email still adiffhaizal1@gmail.com |
+| A1 | Replace placeholder WhatsApp number | **done** | +60 11-6329 3004 live everywhere (2026-07-17). Business email still zeddigitalenterprise@gmail.com |
 | A2 | Deploy to Vercel | **done** | Live: https://zed-studio-theta.vercel.app (2026-07-17); pushes to `main` auto-deploy |
 | A7 | Surface "first 10 businesses get launch pricing" offer on site | **done** | Pricing section copy, EN + BM (2026-07-17) |
 | A8 | Dark-first redesign + theme toggle | **done** | ADR-006; dark default, light preserved, persisted toggle (2026-07-17) |

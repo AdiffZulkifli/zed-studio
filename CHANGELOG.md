@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ### Added
 - Registered business details: Zed Studio is a business of Zed Digital Enterprise (SSM 202603328510 (003917073-V)), registered 12 December 2026. Shown in the footer of every main page (EN/BM) with a link to Terms and privacy, filled into the legal page (no placeholders left), and added to the homepage's search-engine data. Public pages show only "Kuala Lumpur" as the address.
+- Contact email is now the company address zeddigitalenterprise@gmail.com (homepage email button, legal page, search-engine data, pitch and agreement sources).
 
 ### Changed
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
