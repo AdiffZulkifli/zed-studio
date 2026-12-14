@@ -53,6 +53,7 @@ Target Malaysian SMEs. Premium quality at launch pricing. Recurring revenue from
 Unique branding · realistic content · Hero, About, Services, Gallery, FAQ, Contact · WhatsApp CTA · demo ribbon · data-driven architecture.
 
 ## Contact & deployment facts
+- Registered business: **Zed Digital Enterprise**, SSM **202603328510 (003917073-V)**, sole proprietorship registered 12 Dec 2026, renew by 11 Dec 2027. Zed Studio is its trading brand. Public pages show city only (Kuala Lumpur); the registered address is a home unit and stays off the website
 - WhatsApp (real, confirmed 2026-07-17): **+60 11-6329 3004** → `wa.me/601163293004`
 - Email: adiffhaizal1@gmail.com (business email TBD)
 - Hosting: **Vercel** (import of the public GitHub repo; auto-deploys `main`). GitHub is version control only — no GitHub Issues; roadmap lives in `docs/ROADMAP.md`

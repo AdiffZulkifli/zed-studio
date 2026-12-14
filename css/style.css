@@ -328,6 +328,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .footer .logo--light { color: var(--text); }
 .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .88rem; }
 .footer__copy { color: var(--muted); }
+.footer__copy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ── Project Wizard (start.html) ── */
 .wiz { padding: 9rem 0 6rem; min-height: 70vh; }

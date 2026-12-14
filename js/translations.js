@@ -261,6 +261,8 @@ window.ZED_I18N = {
     'contact.email': 'Email us',
 
     'footer.line': 'Premium websites for Malaysian businesses.',
+    'footer.legal': 'Terms and privacy',
+    'footer.of': 'a business of',
 
     'about.eyebrow': 'The person behind Zed Studio',
     'about.title': "You'll be working with me — directly.",
@@ -573,6 +575,8 @@ window.ZED_I18N = {
     'contact.email': 'E-mel kami',
 
     'footer.line': 'Laman web premium untuk perniagaan Malaysia.',
+    'footer.legal': 'Terma dan privasi',
+    'footer.of': 'milik',
 
     'about.eyebrow': 'Orang di sebalik Zed Studio',
     'about.title': 'Anda akan berurusan terus dengan saya.',

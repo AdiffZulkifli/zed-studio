@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/tokens.css?v=1"/>
-  <link rel="stylesheet" href="css/style.css?v=17"/>
+  <link rel="stylesheet" href="css/style.css?v=18"/>
 </head>
 <body>
 
@@ -389,11 +389,11 @@
     <div class="container footer__inner">
       <a href="#top" class="logo logo--light">ZED<em>STUDIO</em></a>
       <p data-i18n="footer.line">Premium websites for Malaysian businesses.</p>
-      <p class="footer__copy">© 2026 Zed Studio</p>
+      <p class="footer__copy">© 2026 Zed Studio, <span data-i18n="footer.of">a business of</span> Zed Digital Enterprise, SSM 202603328510 (003917073-V). <a href="legal.html" data-i18n="footer.legal">Terms and privacy</a></p>
     </div>
   </footer>
 
-  <script src="js/translations.js?v=14"></script>
+  <script src="js/translations.js?v=17"></script>
   <script src="js/studio.js?v=6"></script>
   <script src="js/work.js?v=9"></script>
   <script src="js/help-widget.js?v=1"></script>
@@ -405,6 +405,9 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Zed Studio",
+    "legalName": "Zed Digital Enterprise",
+    "identifier": { "@type": "PropertyValue", "propertyID": "SSM", "value": "202603328510 (003917073-V)" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Kuala Lumpur", "addressCountry": "MY" },
     "description": "Custom websites for Malaysian SMEs — bespoke design, bilingual (English/Bahasa Malaysia), with a self-service admin dashboard.",
     "url": "https://zed-studio-theta.vercel.app/",
     "image": "https://zed-studio-theta.vercel.app/images/og-cover.png",
