@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 ## [Unreleased]
 
 ### Added
+- Demo #5 **Gunting Lama Barbershop** (`demos/gunting-lama/`, tables `gl_`): a two-branch barbershop in Wangsa Maju and Setapak.
+  - Public site (BM/EN): live "next free chair" board per branch, price board, barbers by branch with who is on duty, branches with the Friday prayer break, FAQ, WhatsApp.
+  - Online booking in four steps (branch and service, barber or "whoever is free", day and time, details). It skips the Friday break and taken slots, and checks the slot again just before saving.
+  - Admin (BM, password 123123): today's chair board per barber with Start / Done / No-show, walk-ins placed in the next free slot, 7-day bookings with WhatsApp reminders, on-duty switches, price edits.
+  - Insights from two years of demo history: backtested forecast and a Raya planning estimate, a wait-time heatmap with the money lost to walk-aways, barber rebooking with a significance test, regulars who have stopped coming with WhatsApp win-back buttons, and the shift towards fades.
+  - Demo data resets every night (cron `gl-reset-daily`).
 - Registered business details: Zed Studio is a business of Zed Digital Enterprise (SSM 202603328510 (003917073-V)), registered 12 December 2026. Shown in the footer of every main page (EN/BM) with a link to Terms and privacy, filled into the legal page (no placeholders left), and added to the homepage's search-engine data. Public pages show only "Kuala Lumpur" as the address.
 - Contact email is now the company address zeddigitalenterprise@gmail.com (homepage email button, legal page, search-engine data, pitch and agreement sources).
 

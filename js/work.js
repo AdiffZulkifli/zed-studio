@@ -19,6 +19,16 @@ window.ZED_WORK = [
   // },
   {
     kind: 'demo',
+    name: 'Gunting Lama Barbershop',
+    industry: { en: 'Barbershop · 2 branches', ms: 'Kedai Gunting · 2 cawangan' },
+    problem: { en: 'Weekend queues send customers home, and regulars drift away without anyone noticing.', ms: 'Barisan hujung minggu membuat pelanggan pulang, dan pelanggan tetap hilang tanpa disedari.' },
+    built: { en: 'Live next-free-chair board, online booking by barber, a chair board for the shop counter, and insights that show lost walk-aways and which regulars to win back.', ms: 'Papan kerusi kosong secara langsung, tempahan dalam talian mengikut tukang gunting, papan kerusi untuk kaunter, dan analisis yang menunjukkan pelanggan yang pulang dan pelanggan tetap yang perlu dipanggil semula.' },
+    url: 'demos/gunting-lama/index.html',
+    admin: 'demos/gunting-lama/admin/index.html',
+    image: 'images/gunting-lama.webp'
+  },
+  {
+    kind: 'demo',
     name: 'Pusat Tuisyen Cerdik',
     industry: { en: 'Tuition Centre · 2 branches', ms: 'Pusat Tuisyen · 2 cawangan' },
     problem: { en: 'Parents keep asking on WhatsApp for the timetable, fees and free seats.', ms: 'Ibu bapa asyik bertanya jadual, yuran dan tempat kosong di WhatsApp.' },

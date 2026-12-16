@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gunting Lama Barbershop — Wangsa Maju & Setapak</title>
+  <meta name="description" content="Kedai gunting rambut lelaki di Wangsa Maju dan Setapak sejak 1998. Tempah kerusi dalam talian dengan tukang gunting pilihan anda."/>
+  <link rel="canonical" href="https://zed-studio-theta.vercel.app/demos/gunting-lama/index.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Gunting Lama Barbershop — Wangsa Maju & Setapak"/>
+  <meta property="og:description" content="Tempah kerusi dengan tukang gunting pilihan anda. Datang tepat masa, terus duduk."/>
+  <meta property="og:url" content="https://zed-studio-theta.vercel.app/demos/gunting-lama/index.html"/>
+  <meta property="og:image" content="https://zed-studio-theta.vercel.app/images/gunting-lama.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css?v=2"/>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a href="index.html" class="logo" aria-label="Gunting Lama Barbershop">
+      <img src="images/mark.svg" alt="" width="34" height="34"/>
+      <span class="logo__word">Gunting Lama<small>Barbershop · 1998</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#harga" data-i18n="nav.prices">Harga</a>
+      <a href="#tukang" data-i18n="nav.barbers">Tukang gunting</a>
+      <a href="#cawangan" data-i18n="nav.branches">Cawangan</a>
+      <a href="#soalan" data-i18n="nav.faq">Soalan</a>
+      <button type="button" class="lang" data-lang-toggle>EN</button>
+      <a href="#tempah" class="btn btn--red btn--sm" data-i18n="nav.book">Tempah kerusi</a>
+    </nav>
+    <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 data-i18n-html="hero.title">Potong kemas.<br/>Tak payah tunggu.</h1>
+        <p class="hero__sub" data-i18n="hero.sub">Kedai gunting dua cawangan di Wangsa Maju dan Setapak sejak 1998. Tempah kerusi dengan tukang gunting pilihan anda, datang tepat masa, terus duduk.</p>
+        <div class="hero__cta">
+          <a href="#tempah" class="btn btn--red" data-i18n="hero.book">Tempah kerusi</a>
+          <a href="#harga" class="btn btn--line" data-i18n="hero.prices">Lihat harga</a>
+        </div>
+      </div>
+
+      <aside class="board" aria-labelledby="boardTitle">
+        <div class="board__pole" aria-hidden="true"></div>
+        <div class="board__body">
+          <div class="board__head">
+            <h2 id="boardTitle" data-i18n="board.title">Kerusi kosong seterusnya</h2>
+            <span class="board__live"><i></i><span data-i18n="board.live">Dikemas kini masa nyata</span></span>
+          </div>
+          <div id="board" class="board__rows" aria-live="polite"><p class="board__loading" data-i18n="board.loading">Memuatkan…</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="prices" id="harga">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="prices.title">Senarai harga</h2>
+        <p data-i18n="prices.sub">Harga tetap, tiada caj tersembunyi. Semua potongan termasuk cuci dan gaya.</p>
+      </div>
+      <ul class="pricelist" id="pricelist"></ul>
+    </div>
+  </section>
+
+  <section class="barbers" id="tukang">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-i18n="barbers.title">Kenali tukang gunting kami</h2>
+        <p data-i18n="barbers.sub">Setiap seorang ada kepakaran sendiri. Pilih yang anda percaya, atau biar kami pilihkan.</p>
+      </div>
+      <div id="barberList"></div>
+    </div>
+  </section>
+
+  <section class="book" id="tempah">
+    <div class="wrap book__grid">
+      <div class="head head--book">
+        <h2 data-i18n="book.title">Tempah kerusi anda</h2>
+        <p data-i18n="book.sub">Empat langkah, kurang dari satu minit. Kami hantar pengesahan melalui WhatsApp.</p>
+        <ol class="steps" id="steps">
+          <li data-i18n="book.s1">Cawangan dan servis</li>
+          <li data-i18n="book.s2">Tukang gunting</li>
+          <li data-i18n="book.s3">Hari dan masa</li>
+          <li data-i18n="book.s4">Butiran anda</li>
+        </ol>
+      </div>
+
+      <form class="ticket" id="bookForm" novalidate>
+        <fieldset data-step="0">
+          <legend class="sr" data-i18n="book.s1">Cawangan dan servis</legend>
+          <p class="label" id="lblBranch" data-i18n="book.branch">Cawangan</p>
+          <div class="seg" id="optBranch" role="radiogroup" aria-labelledby="lblBranch"></div>
+          <p class="label" id="lblService" data-i18n="book.service">Servis</p>
+          <div class="choices" id="optService" role="radiogroup" aria-labelledby="lblService"></div>
+        </fieldset>
+
+        <fieldset data-step="1" hidden>
+          <legend class="sr" data-i18n="book.s2">Tukang gunting</legend>
+          <div class="choices choices--barbers" id="optBarber" role="radiogroup" aria-label="Barber"></div>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend class="sr" data-i18n="book.s3">Hari dan masa</legend>
+          <div class="days" id="optDay" role="radiogroup" aria-label="Day"></div>
+          <p class="note" id="friNote" hidden data-i18n="book.closedFri">Jumaat: tutup 12:30–2:30 petang untuk solat Jumaat.</p>
+          <div class="times" id="optTime" role="radiogroup" aria-label="Time"></div>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend class="sr" data-i18n="book.s4">Butiran anda</legend>
+          <div class="summary" id="summary"></div>
+          <label for="fName"><span data-i18n="book.name">Nama</span><input id="fName" autocomplete="name" maxlength="60"/></label>
+          <label for="fPhone"><span data-i18n="book.phone">No. telefon (WhatsApp)</span><input id="fPhone" type="tel" autocomplete="tel" placeholder="012-345 6789" maxlength="16"/></label>
+          <p class="note" data-i18n="book.demo">Ini laman demo: jangan masukkan maklumat sebenar. Tempahan demo dipadam setiap malam.</p>
+        </fieldset>
+
+        <div class="done" id="done" hidden tabindex="-1"></div>
+
+        <p class="err" id="bookErr" role="alert"></p>
+        <div class="ticket__nav" id="bookNav">
+          <button type="button" class="btn btn--line" id="btnBack" data-i18n="book.back" hidden>Kembali</button>
+          <button type="button" class="btn btn--red" id="btnNext" data-i18n="book.next">Seterusnya</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="branches" id="cawangan">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="br.title">Dua cawangan</h2><p id="fridayNote"></p></div>
+      <div class="branch-grid" id="branchList"></div>
+    </div>
+  </section>
+
+  <section class="faq" id="soalan">
+    <div class="wrap faq__grid">
+      <h2 data-i18n="faq.title">Soalan lazim</h2>
+      <div>
+        <details><summary data-i18n="faq.q1">Boleh walk-in?</summary><p data-i18n="faq.a1"></p></details>
+        <details><summary data-i18n="faq.q2">Kalau saya lewat?</summary><p data-i18n="faq.a2"></p></details>
+        <details><summary data-i18n="faq.q3">Boleh bayar dengan e-wallet?</summary><p data-i18n="faq.a3"></p></details>
+        <details><summary data-i18n="faq.q4">Ada servis untuk budak?</summary><p data-i18n="faq.a4"></p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="logo__word">Gunting Lama<small data-i18n="foot.line">Kedai gunting kejiranan sejak 1998.</small></span>
+    <a href="admin/index.html" data-i18n="foot.admin">Log masuk admin</a>
+  </div>
+</footer>
+
+<script src="js/i18n.js?v=1"></script>
+<script src="../_shared/demo-kit.js" data-industry="barber" data-lang="ms" data-lang-key="gl_lang" data-wa="601163293004"></script>
+<script src="js/db.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
