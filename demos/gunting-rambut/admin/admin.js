@@ -1,4 +1,4 @@
-// === GUNTING LAMA — admin: today's chairs, bookings, barbers, prices ===
+// === GUNTING RAMBUT — admin: today's chairs, bookings, barbers, prices ===
 const $ = (id) => document.getElementById(id);
 const KEY = 'gl_admin_pw';
 const HARI = ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'];
@@ -50,7 +50,7 @@ $('tabs').addEventListener('click', (e) => {
 
 // ── today ──
 const waLink = (bk, text) => `https://wa.me/${glWa(bk.phone)}?text=${encodeURIComponent(text)}`;
-const remindText = (bk) => `Salam ${bk.name.split(' ')[0]}, ini Gunting Lama ${data.branches.find((b) => b.id === bk.branch_id).area}. Peringatan: ${svcOf(bk.service_id).name_ms} anda ${dayName(bk.day)} pukul ${glTime12(bk.time)} dengan ${barberOf(bk.barber_id).name}. Balas 1 untuk sahkan, 2 untuk tukar masa.`;
+const remindText = (bk) => `Salam ${bk.name.split(' ')[0]}, ini Gunting Rambut ${data.branches.find((b) => b.id === bk.branch_id).area}. Peringatan: ${svcOf(bk.service_id).name_ms} anda ${dayName(bk.day)} pukul ${glTime12(bk.time)} dengan ${barberOf(bk.barber_id).name}. Balas 1 untuk sahkan, 2 untuk tukar masa.`;
 
 function renderToday() {
   const now = myNow();
@@ -83,7 +83,7 @@ function job(j, now) {
     <span class="job__who">${glEsc(j.name)} ${j.source !== 'online' ? `<span class="chip chip--${j.source}">${SOURCE[j.source]}</span>` : ''} ${j.status !== 'booked' ? `<span class="chip chip--${j.status}">${STATUS[j.status]}</span>` : late ? '<span class="chip chip--no_show">Lewat</span>' : ''}</span>
     <span class="job__what">${glEsc(s.name_ms)} · RM ${Number(s.price)} · ${glEsc(j.phone)}</span>
     <span class="job__acts">${j.status === 'booked'
-      ? `<button type="button" class="btn btn--sm" data-st="in_chair" data-id="${j.id}">Mula</button><button type="button" class="btn btn--sm btn--ghost" data-st="no_show" data-id="${j.id}">Tak datang</button><a class="btn btn--sm btn--wa" href="${waLink(j, `Salam ${j.name.split(' ')[0]}, kerusi anda di Gunting Lama sudah sedia untuk ${glTime12(j.time)}. Jumpa nanti!`)}" target="_blank" rel="noopener" aria-label="WhatsApp ${glEsc(j.name)}">WhatsApp</a>`
+      ? `<button type="button" class="btn btn--sm" data-st="in_chair" data-id="${j.id}">Mula</button><button type="button" class="btn btn--sm btn--ghost" data-st="no_show" data-id="${j.id}">Tak datang</button><a class="btn btn--sm btn--wa" href="${waLink(j, `Salam ${j.name.split(' ')[0]}, kerusi anda di Gunting Rambut sudah sedia untuk ${glTime12(j.time)}. Jumpa nanti!`)}" target="_blank" rel="noopener" aria-label="WhatsApp ${glEsc(j.name)}">WhatsApp</a>`
       : j.status === 'in_chair' ? `<button type="button" class="btn btn--sm btn--red" data-st="done" data-id="${j.id}">Siap · RM ${Number(s.price)}</button>` : ''}</span></li>`;
 }
 document.addEventListener('click', async (e) => {

@@ -1,4 +1,4 @@
-// === GUNTING LAMA BARBERSHOP — public site ===
+// === GUNTING RAMBUT BARBERSHOP — public site ===
 // Everything on the page comes from Supabase (gl_ tables), so changes in the admin show here straight away.
 const $ = (id) => document.getElementById(id);
 const t = (k, vars = {}) => Object.entries(vars).reduce((s, [a, b]) => s.replace(`{${a}}`, b), DemoKit.t(k));

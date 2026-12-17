@@ -1,0 +1,22 @@
+/* Dapur Mak Long admin: the kitchen's own colours on the shared admin kit. */
+:root {
+  --bg: #faf6ec; --card: #fff; --soft: #f2ead8; --brand: #2e5b3b; --brand-2: #1f4029; --on-brand: #faf6ec;
+  --accent: #a8321f; --accent-ink: #fff; --seg: #e1a73a; --seg-ink: #2a1d14; --ink: #1d1a15; --muted: #6a6152;
+  --line: #e2d8c3; --good: #2e7d4a; --bad: #a8321f; --focus: #e1a73a;
+  --display: 'Young Serif', Georgia, serif; --body: 'Instrument Sans', system-ui, sans-serif; --dw: 400;
+}
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 28px; }
+.dish { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+.dish b { font-weight: 600; }
+.dish .seg3 { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--soft); border-radius: 9px; padding: 3px; gap: 3px; }
+.dish .seg3 button { min-height: 38px; border: 0; border-radius: 7px; background: transparent; font: 600 .8rem var(--body); color: var(--muted); cursor: pointer; }
+.dish .seg3 button[aria-pressed="true"][data-s="ada"] { background: var(--good); color: #fff; }
+.dish .seg3 button[aria-pressed="true"][data-s="sikit"] { background: #e1a73a; color: #2a1d14; }
+.dish .seg3 button[aria-pressed="true"][data-s="habis"] { background: var(--bad); color: #fff; }
+.pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: start; }
+.lead { padding: 14px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.lead:last-child { border-bottom: 0; }
+.lead b { font-weight: 700; } .lead small { color: var(--muted); }
+.lead .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.lead input { min-height: 40px; }
+@media (max-width: 900px) { .pipe { grid-template-columns: 1fr; } }

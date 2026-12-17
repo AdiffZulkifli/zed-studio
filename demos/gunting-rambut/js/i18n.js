@@ -1,4 +1,4 @@
-// === GUNTING LAMA BARBERSHOP — words (read by ../_shared/demo-kit.js and js/app.js) ===
+// === GUNTING RAMBUT BARBERSHOP — words (read by ../_shared/demo-kit.js and js/app.js) ===
 // Add another language by adding another block with the same keys.
 window.DEMO_I18N = {
   ms: {
@@ -33,7 +33,7 @@ window.DEMO_I18N = {
     'faq.q3': 'Boleh bayar dengan e-wallet?', 'faq.a3': 'Boleh: tunai, kad, DuitNow QR, Touch ’n Go eWallet dan GrabPay.',
     'faq.q4': 'Ada servis untuk budak?', 'faq.a4': 'Ada. Daniel dan Syafiq paling sabar dengan budak, dan kami ada kerusi tinggi. Bawah 12 tahun RM 15.',
     'foot.line': 'Kedai gunting kejiranan sejak 1998.', 'foot.admin': 'Log masuk admin',
-    'wa.text': 'Hai Zed Studio, saya lihat demo Gunting Lama Barbershop dan nak laman web dengan sistem tempahan macam ini.',
+    'wa.text': 'Hai Zed Studio, saya lihat demo Gunting Rambut Barbershop dan nak laman web dengan sistem tempahan macam ini.',
     'days': 'Ahd,Isn,Sel,Rab,Kha,Jum,Sab', 'months': 'Jan,Feb,Mac,Apr,Mei,Jun,Jul,Ogo,Sep,Okt,Nov,Dis'
   },
   en: {
@@ -68,7 +68,7 @@ window.DEMO_I18N = {
     'faq.q3': 'Can I pay by e-wallet?', 'faq.a3': 'Yes: cash, card, DuitNow QR, Touch ’n Go eWallet and GrabPay.',
     'faq.q4': 'Do you cut kids’ hair?', 'faq.a4': 'Yes. Daniel and Syafiq are the most patient with kids, and we have a booster seat. Under 12 is RM 15.',
     'foot.line': 'A neighbourhood barbershop since 1998.', 'foot.admin': 'Admin login',
-    'wa.text': 'Hi Zed Studio, I saw the Gunting Lama Barbershop demo and want a website with a booking system like this.',
+    'wa.text': 'Hi Zed Studio, I saw the Gunting Rambut Barbershop demo and want a website with a booking system like this.',
     'days': 'Sun,Mon,Tue,Wed,Thu,Fri,Sat', 'months': 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec'
   }
 };

@@ -1,4 +1,4 @@
-// === GUNTING LAMA BARBERSHOP — data layer and chair-slot engine (Supabase, tables prefixed gl_) ===
+// === GUNTING RAMBUT BARBERSHOP — data layer and chair-slot engine (Supabase, tables prefixed gl_) ===
 // Used by the public site (js/app.js) and the admin (admin/admin.js), so both agree on what is free.
 const GL_URL = 'https://dlzvfbdolcnxxeavuuan.supabase.co';
 const GL_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRsenZmYmRvbGNueHhlYXZ1dWFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5OTIzODksImV4cCI6MjA5MjU2ODM4OX0.OYLIsUxoyADwO13JUh2SSynUmZzfm9rjQFTrXdofpPA';

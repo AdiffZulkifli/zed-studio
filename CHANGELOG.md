@@ -6,7 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 ## [Unreleased]
 
 ### Added
-- Demo #5 **Gunting Lama Barbershop** (`demos/gunting-lama/`, tables `gl_`): a two-branch barbershop in Wangsa Maju and Setapak.
+- Demo #5 **Gunting Rambut Barbershop** (`demos/gunting-rambut/`, tables `gl_`): a two-branch barbershop in Wangsa Maju and Setapak.
   - Public site (BM/EN): live "next free chair" board per branch, price board, barbers by branch with who is on duty, branches with the Friday prayer break, FAQ, WhatsApp.
   - Online booking in four steps (branch and service, barber or "whoever is free", day and time, details). It skips the Friday break and taken slots, and checks the slot again just before saving.
   - Admin (BM, password 123123): today's chair board per barber with Start / Done / No-show, walk-ins placed in the next free slot, 7-day bookings with WhatsApp reminders, on-duty switches, price edits.

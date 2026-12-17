@@ -1,4 +1,4 @@
-// === GUNTING LAMA — Analisis ===
+// === GUNTING RAMBUT — Analisis ===
 // Reads two years of shop history (gl_monthly, gl_hourly, gl_barber_month, gl_service_month) and the customer list,
 // then explains it: what happened, why, how sure we are, and what to do. Forecasts use the shared, backtested ZI.forecast.
 const L_MS = { what: 'Apa berlaku', why: 'Kenapa', sure: 'Sejauh mana pasti', advice: 'Apa patut dibuat' };
@@ -79,7 +79,7 @@ async function renderAnalytics() {
     .filter((c) => c.since > c.avg_gap * 1.6).sort((a, b) => b.value - a.value);
   const riskValue = atRisk.reduce((s, c) => s + c.value, 0);
   const riskRows = atRisk.slice(0, 8).map((c) => `<div class="risk__row"><div><b>${glEsc(c.name)}</b><small>${c.visits} lawatan · biasanya setiap ${c.avg_gap} hari · kali terakhir ${c.since} hari lalu · ${glEsc(barberOf(c.fav_barber).name)}</small></div>
-    <a class="btn btn--sm btn--wa" target="_blank" rel="noopener" href="https://wa.me/${glWa(c.phone)}?text=${encodeURIComponent(`Salam ${c.name.split(' ')[0]}! Dah lama tak jumpa di Gunting Lama ${brName}. ${barberOf(c.fav_barber).name} ada slot minggu ini. Tempah di sini dan dapat RM 5 off potongan seterusnya.`)}">Hantar WhatsApp</a></div>`).join('');
+    <a class="btn btn--sm btn--wa" target="_blank" rel="noopener" href="https://wa.me/${glWa(c.phone)}?text=${encodeURIComponent(`Salam ${c.name.split(' ')[0]}! Dah lama tak jumpa di Gunting Rambut ${brName}. ${barberOf(c.fav_barber).name} ada slot minggu ini. Tempah di sini dan dapat RM 5 off potongan seterusnya.`)}">Hantar WhatsApp</a></div>`).join('');
 
   // ── 5. Service mix: fades are taking over ──
   const share = (m, id) => { const rows = h.serviceM.filter((r) => r.month === m); const t = rows.reduce((s, r) => s + r.cuts, 0); return (rows.find((r) => r.service_id === id) || { cuts: 0 }).cuts / t; };
