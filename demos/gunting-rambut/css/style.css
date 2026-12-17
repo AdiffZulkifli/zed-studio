@@ -201,3 +201,7 @@ details p { padding: 0 0 18px; color: var(--muted); max-width: 60ch; }
   .board__when { font-size: 2.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .board__pole { animation: none; } * { transition: none !important; } }
+
+/* gallery theme (layout lives in ../_shared/gallery.css) */
+.galeri { padding: clamp(64px, 9vw, 110px) 0; background: var(--paper); }
+.zg.galeri { --zg-radius: var(--r); --zg-cap-bg: rgba(18, 59, 52, .82); }

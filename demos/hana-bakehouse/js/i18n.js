@@ -1,6 +1,16 @@
 // === HANA BAKEHOUSE — words (read by ../_shared/demo-kit.js and js/app.js) ===
+// Gallery photos (free Unsplash licence) for ../_shared/gallery.js
+window.DEMO_GALLERY = [
+  { src: 'images/gallery/01.webp', by: 'Richard Bell', ms: 'Croissant mentega, kelompok 8 pagi', en: 'Butter croissants, the 8 am batch' },
+  { src: 'images/gallery/02.webp', by: 'Diego Arenas de Rodrigo', ms: 'Sourdough kampung, peram 36 jam', en: 'Kampung sourdough, proofed 36 hours' },
+  { src: 'images/gallery/03.webp', by: 'Intrepid', ms: 'Roti baru keluar, masih hangat', en: 'Fresh loaves, still warm' },
+  { src: 'images/gallery/04.webp', by: 'Khanh Do', ms: 'Rak pastri pagi', en: 'The morning pastry case' },
+  { src: 'images/gallery/05.webp', by: 'Ulysse Pointcheval', ms: 'Tart buah dan kek potong', en: 'Fruit tarts and cake slices' },
+  { src: 'images/gallery/06.webp', by: 'Syed Maaz', ms: 'Kek coklat moist tempahan', en: 'Made-to-order moist chocolate cake' },
+];
 window.DEMO_I18N = {
   ms: {
+    'gal.title': 'Keluar dari oven kami', 'gal.sub': 'Semua di sini dibakar di Seksyen 7, setiap hari, dalam kelompok kecil.', 'gal.credit': 'Foto: Unsplash (lesen percuma). Gambar sebenar kedai anda akan menggantikannya.',
     'nav.oven': 'Keluar oven', 'nav.shelf': 'Menu', 'nav.cakes': 'Tempah kek', 'nav.visit': 'Kedai', 'nav.order': 'Tempah kek',
     'hero.title': 'Roti dibakar sepanjang hari, bukan sekali pagi.',
     'hero.sub': 'Kedai roti kecil di Seksyen 7, Shah Alam. Lihat apa yang baru keluar dari oven dan berapa yang tinggal, atau tempah kek untuk diambil.',
@@ -27,6 +37,7 @@ window.DEMO_I18N = {
     'wa.text': 'Hai Zed Studio, saya lihat demo Hana Bakehouse dan nak laman web dengan tempahan kek macam ini.',
   },
   en: {
+    'gal.title': 'Out of our oven', 'gal.sub': 'Everything here is baked in Seksyen 7, every day, in small batches.', 'gal.credit': 'Photos: Unsplash (free licence). Your own photos replace these.',
     'nav.oven': 'From the oven', 'nav.shelf': 'Menu', 'nav.cakes': 'Order a cake', 'nav.visit': 'Shop', 'nav.order': 'Order a cake',
     'hero.title': 'Bread baked all day, not once at dawn.',
     'hero.sub': 'A small bakery in Section 7, Shah Alam. See what has just come out of the oven and how much is left, or order a cake to collect.',

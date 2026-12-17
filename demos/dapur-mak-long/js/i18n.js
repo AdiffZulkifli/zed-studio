@@ -1,6 +1,16 @@
 // === DAPUR MAK LONG — words (read by ../_shared/demo-kit.js and js/app.js) ===
+// Gallery photos (free Unsplash licence) for ../_shared/gallery.js
+window.DEMO_GALLERY = [
+  { src: 'images/gallery/01.webp', by: 'Damia Mustafa', ms: 'Nasi campur tengah hari', en: 'Nasi campur at lunchtime' },
+  { src: 'images/gallery/02.webp', by: 'You Le', ms: 'Nasi lemak bungkus daun pisang', en: 'Nasi lemak wrapped in banana leaf' },
+  { src: 'images/gallery/03.webp', by: 'Ainur Iman', ms: 'Kerabu dan ulam segar', en: 'Fresh kerabu and ulam' },
+  { src: 'images/gallery/04.webp', by: 'K Azwan', ms: 'Sate ayam malam Jumaat', en: 'Chicken satay on Thursday nights' },
+  { src: 'images/gallery/05.webp', by: 'Aldrin Rachman Pradana', ms: 'Nasi berlauk dengan sambal', en: 'Rice with lauk and sambal' },
+  { src: 'images/gallery/06.webp', by: 'Mufid Majnun', ms: 'Hidangan kenduri atas daun pisang', en: 'Kenduri spread on banana leaf' },
+];
 window.DEMO_I18N = {
   ms: {
+    'gal.title': 'Dari dapur Mak Long', 'gal.sub': 'Lauk dimasak pagi, dihidang atas daun pisang, sama seperti di kampung.', 'gal.credit': 'Foto: Unsplash (lesen percuma). Gambar sebenar kedai anda akan menggantikannya.',
     'nav.today': 'Lauk hari ini', 'nav.menu': 'Menu', 'nav.kenduri': 'Kenduri', 'nav.visit': 'Lokasi', 'nav.book': 'Tempah meja',
     'hero.kicker': 'Kampung Baru, sejak 1987',
     'hero.title': 'Masakan rumah yang Mak Long masak setiap pagi.',
@@ -36,6 +46,7 @@ window.DEMO_I18N = {
     'wa.text': 'Hai Zed Studio, saya lihat demo Dapur Mak Long dan nak laman web dengan tempahan meja dan katering macam ini.',
   },
   en: {
+    'gal.title': "From Mak Long's kitchen", 'gal.sub': 'Cooked each morning and served on banana leaf, the way it is done back home.', 'gal.credit': 'Photos: Unsplash (free licence). Your own photos replace these.',
     'nav.today': "Today's dishes", 'nav.menu': 'Menu', 'nav.kenduri': 'Catering', 'nav.visit': 'Visit', 'nav.book': 'Book a table',
     'hero.kicker': 'Kampung Baru, since 1987',
     'hero.title': 'Home cooking, made by Mak Long every morning.',

@@ -136,3 +136,7 @@ input:focus, select:focus { outline: none; border-color: var(--crust); box-shado
   .order { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* gallery theme (layout lives in ../_shared/gallery.css) */
+.zg.galeri { --zg-radius: 22px; --zg-cap-bg: rgba(62, 36, 20, .82); }
+.galeri { background: var(--crumb); }

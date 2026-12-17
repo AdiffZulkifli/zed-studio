@@ -1,8 +1,18 @@
 // === SERI AYU — words (read by ../_shared/demo-kit.js and js/app.js) ===
 window.SA_RAYA = '2027-03-10';          // Hari Raya Aidilfitri 2027 (estimate); pre-Raya slots count down to it
 window.SA_RAYA_SLOTS = 120;             // pre-Raya package sessions the salon can take
+// Gallery photos (free Unsplash licence) for ../_shared/gallery.js
+window.DEMO_GALLERY = [
+  { src: 'images/gallery/01.webp', by: 'Rosa Rafael', ms: 'Facial dengan masker herba', en: 'Facial with a herbal mask' },
+  { src: 'images/gallery/02.webp', by: 'Dominique Rivas', ms: 'Urut muka selepas facial', en: 'Face massage after the facial' },
+  { src: 'images/gallery/03.webp', by: 'Areej Amin', ms: 'Inai jari untuk pengantin dan Raya', en: 'Finger henna for brides and Raya' },
+  { src: 'images/gallery/04.webp', by: 'Ed Parker', ms: 'Gaya tudung untuk majlis', en: 'Tudung styling for events' },
+  { src: 'images/gallery/05.webp', by: 'Raden Prasetya', ms: 'Solekan pengantin', en: 'Bridal make-up' },
+  { src: 'images/gallery/06.webp', by: 'Idam Luqmana', ms: 'Meja solek, bilik tertutup', en: 'Make-up table in a closed room' },
+];
 window.DEMO_I18N = {
   ms: {
+    'gal.title': 'Di sebalik tirai', 'gal.sub': 'Ruang wanita sahaja di mana anda boleh berehat tanpa tudung.', 'gal.credit': 'Foto: Unsplash (lesen percuma). Gambar sebenar kedai anda akan menggantikannya.',
     'nav.services': 'Rawatan', 'nav.team': 'Kami', 'nav.visit': 'Lokasi', 'nav.book': 'Tempah',
     'hero.kicker': 'Salon muslimah di Bandar Baru Bangi',
     'hero.title': 'Buka tudung dengan tenang.',
@@ -32,6 +42,7 @@ window.DEMO_I18N = {
     'wa.text': 'Hai Zed Studio, saya lihat demo Seri Ayu dan nak laman web dengan tempahan dalam talian macam ini.',
   },
   en: {
+    'gal.title': 'Behind the curtain', 'gal.sub': 'A women-only space where you can relax without your tudung.', 'gal.credit': 'Photos: Unsplash (free licence). Your own photos replace these.',
     'nav.services': 'Treatments', 'nav.team': 'About us', 'nav.visit': 'Location', 'nav.book': 'Book',
     'hero.kicker': 'Muslimah salon in Bandar Baru Bangi',
     'hero.title': 'Take off your tudung in peace.',

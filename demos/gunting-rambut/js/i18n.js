@@ -1,7 +1,17 @@
 // === GUNTING RAMBUT BARBERSHOP — words (read by ../_shared/demo-kit.js and js/app.js) ===
 // Add another language by adding another block with the same keys.
+// Gallery photos (free Unsplash licence) for ../_shared/gallery.js
+window.DEMO_GALLERY = [
+  { src: 'images/gallery/01.webp', by: 'Nate Johnston', ms: 'Potongan gunting, bukan mesin semata-mata', en: 'A scissor cut, not just clippers' },
+  { src: 'images/gallery/02.webp', by: 'Peter Vimalis', ms: 'Gunting dan sikat, kemas di tepi', en: 'Scissors and comb for clean sides' },
+  { src: 'images/gallery/03.webp', by: 'Andrea Donato', ms: 'Alat yang disteril setiap pelanggan', en: 'Tools sterilised for every customer' },
+  { src: 'images/gallery/04.webp', by: 'Nathon Oski', ms: 'Enam kerusi di Wangsa Maju', en: 'Six chairs in Wangsa Maju' },
+  { src: 'images/gallery/05.webp', by: 'Agustin Fernandez', ms: 'Garisan tepi dengan pisau cukur', en: 'Edges with a straight razor' },
+  { src: 'images/gallery/06.webp', by: 'delfina pan', ms: 'Siap dengan blow dan pomade', en: 'Finished with a blow-dry and pomade' },
+];
 window.DEMO_I18N = {
   ms: {
+    'gal.title': 'Dalam kedai', 'gal.sub': 'Kerusi kulit, pisau cukur dan bau minyak rambut yang sama sejak 1998.', 'gal.credit': 'Foto: Unsplash (lesen percuma). Gambar sebenar kedai anda akan menggantikannya.',
     'nav.prices': 'Harga', 'nav.barbers': 'Tukang gunting', 'nav.branches': 'Cawangan', 'nav.faq': 'Soalan', 'nav.book': 'Tempah kerusi',
     'hero.title': 'Potong kemas.<br/>Tak payah tunggu.',
     'hero.sub': 'Kedai gunting dua cawangan di Wangsa Maju dan Setapak sejak 1998. Tempah kerusi dengan tukang gunting pilihan anda, datang tepat masa, terus duduk.',
@@ -37,6 +47,7 @@ window.DEMO_I18N = {
     'days': 'Ahd,Isn,Sel,Rab,Kha,Jum,Sab', 'months': 'Jan,Feb,Mac,Apr,Mei,Jun,Jul,Ogo,Sep,Okt,Nov,Dis'
   },
   en: {
+    'gal.title': 'Inside the shop', 'gal.sub': 'Leather chairs, straight razors and the same pomade smell since 1998.', 'gal.credit': 'Photos: Unsplash (free licence). Your own photos replace these.',
     'nav.prices': 'Prices', 'nav.barbers': 'Barbers', 'nav.branches': 'Branches', 'nav.faq': 'FAQ', 'nav.book': 'Book a chair',
     'hero.title': 'A clean cut.<br/>No long wait.',
     'hero.sub': 'A two-branch neighbourhood barbershop in Wangsa Maju and Setapak since 1998. Book a chair with the barber you trust, arrive on time, sit straight down.',

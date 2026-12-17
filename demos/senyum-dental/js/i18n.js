@@ -1,6 +1,16 @@
 // === SENYUM DENTAL — words (read by ../_shared/demo-kit.js and js/app.js) ===
+// Gallery photos (free Unsplash licence) for ../_shared/gallery.js
+window.DEMO_GALLERY = [
+  { src: 'images/gallery/01.webp', by: 'Benyamin Bohlouli', ms: 'Bilik rawatan utama', en: 'Main treatment room' },
+  { src: 'images/gallery/02.webp', by: 'Amy Vosters', ms: 'Ruang menunggu, tanpa bau ubat', en: 'Waiting room, no clinic smell' },
+  { src: 'images/gallery/03.webp', by: 'Caroline LM', ms: 'Pemeriksaan teliti setiap gigi', en: 'A careful check of every tooth' },
+  { src: 'images/gallery/04.webp', by: 'TDG Philippines', ms: 'Kami terangkan dahulu, kemudian rawat', en: 'We explain first, then treat' },
+  { src: 'images/gallery/05.webp', by: 'Atikah Akhtar', ms: 'Kerusi dengan skrin X-ray', en: 'Chairs with X-ray screens' },
+  { src: 'images/gallery/06.webp', by: 'Lesly Juarez', ms: 'Senyuman yang anda mahu tunjuk', en: 'A smile you want to show' },
+];
 window.DEMO_I18N = {
   ms: {
+    'gal.title': 'Klinik kami', 'gal.sub': 'Terang, tenang, dan setiap alat disteril di depan anda.', 'gal.credit': 'Foto: Unsplash (lesen percuma). Gambar sebenar kedai anda akan menggantikannya.',
     'nav.prices': 'Harga', 'nav.team': 'Doktor', 'nav.visit': 'Klinik', 'nav.book': 'Buat temujanji',
     'hero.kicker': 'Klinik pergigian di Bangsar',
     'hero.title': 'Tahu harganya sebelum anda duduk.',
@@ -28,6 +38,7 @@ window.DEMO_I18N = {
     'wa.text': 'Hai Zed Studio, saya lihat demo Senyum Dental dan nak laman web dengan temujanji dalam talian macam ini.',
   },
   en: {
+    'gal.title': 'Our clinic', 'gal.sub': 'Bright, calm, and every instrument sterilised in front of you.', 'gal.credit': 'Photos: Unsplash (free licence). Your own photos replace these.',
     'nav.prices': 'Prices', 'nav.team': 'Dentists', 'nav.visit': 'Clinic', 'nav.book': 'Book an appointment',
     'hero.kicker': 'Dental clinic in Bangsar',
     'hero.title': 'Know the price before you sit down.',

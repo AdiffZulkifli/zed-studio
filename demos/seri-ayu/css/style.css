@@ -135,3 +135,7 @@ input:focus { outline: none; border-color: var(--plum); box-shadow: 0 0 0 3px rg
   .arch { padding: 90px 22px 28px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* gallery theme (layout lives in ../_shared/gallery.css) */
+.zg.galeri { --zg-radius: 26px 26px 10px 10px; --zg-cap-bg: rgba(52, 20, 42, .82); }
+.zg.galeri .zg__item:first-child { border-radius: 50% 50% 14px 14px / 30% 30% 14px 14px; }

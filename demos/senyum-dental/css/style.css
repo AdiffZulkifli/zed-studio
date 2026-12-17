@@ -136,3 +136,6 @@ input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rg
   .price { grid-template-columns: 1fr; } .price__meta { grid-column: 1; grid-row: auto; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* gallery theme (layout lives in ../_shared/gallery.css) */
+.zg.galeri { --zg-radius: 18px; --zg-cap-bg: rgba(15, 59, 63, .85); }
