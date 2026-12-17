@@ -45,7 +45,7 @@ Target Malaysian SMEs. Premium quality at launch pricing. Recurring revenue from
 
 ## This repo (zed-studio)
 - `index.html` + `css/style.css` + `js/` — the Zed Studio marketing site (bilingual EN/BM)
-- `demos/` — four live industry demos (serambi-coffee = café, garing-express = fast food, pusat-cerdik = tuition centre, gunting-rambut = barbershop), each a full working site backed by Supabase (project `dlzvfbdolcnxxeavuuan`; table prefixes `lc_`, `bl_`, `pc_`, `gl_`; all admin passwords `123123`). Next demos planned from the leads sheet: Malay family restaurant, bakery, dental clinic, muslimah beauty salon
+- `demos/` — eight live industry demos (serambi-coffee = café `lc_`, garing-express = fast food `bl_`, pusat-cerdik = tuition centre `pc_`, gunting-rambut = barbershop `gl_`, dapur-mak-long = Malay restaurant `dm_`, hana-bakehouse = bakery `hb_`, senyum-dental = dental clinic `sd_`, seri-ayu = muslimah salon `sa_`), each a full working site backed by Supabase (project `dlzvfbdolcnxxeavuuan`; all admin passwords `123123`; each has a `<prefix>_reset()` nightly cron that wipes and reseeds only its own demo bookings/orders table). Newer demos share `demos/_shared/demo-db.js`, `admin-kit.css/js` and `insights.js` — reuse them for the next demo
 - Public demo pages carry an injected Zed Studio ribbon (`zed-demo-ribbon`); admin pages do not
 - The sibling repo `zed-studio-system` is for internal systems — do not put website code there
 

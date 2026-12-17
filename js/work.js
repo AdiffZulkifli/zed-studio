@@ -29,6 +29,46 @@ window.ZED_WORK = [
   },
   {
     kind: 'demo',
+    name: 'Dapur Mak Long',
+    industry: { en: 'Malay family restaurant · Kampung Baru', ms: 'Restoran keluarga Melayu · Kampung Baru' },
+    problem: { en: 'Regulars call to ask what lauk is left, tables are double-booked, and kenduri enquiries get lost in WhatsApp.', ms: 'Pelanggan tetap menelefon bertanya lauk apa yang tinggal, meja ditempah dua kali, dan pertanyaan kenduri hilang dalam WhatsApp.' },
+    built: { en: 'Live "lauk hari ini" tray counter, table booking that knows the seats left, catering quotes with package minimums, and insights on dish waste, no-shows and the Ramadan dip.', ms: 'Kaunter dulang "lauk hari ini" secara langsung, tempahan meja yang tahu tempat yang tinggal, sebut harga katering dengan minimum pakej, dan analisis lauk terbuang, pelanggan tak datang dan penurunan Ramadan.' },
+    url: 'demos/dapur-mak-long/index.html',
+    admin: 'demos/dapur-mak-long/admin/index.html',
+    image: 'images/dapur-mak-long.webp'
+  },
+  {
+    kind: 'demo',
+    name: 'Hana Bakehouse',
+    industry: { en: 'Bakery · Shah Alam', ms: 'Kedai roti · Shah Alam' },
+    problem: { en: 'Croissants sell out by 10 am while sourdough is thrown away, and cake orders arrive on days that are already full.', ms: 'Croissant habis sebelum 10 pagi sementara sourdough dibuang, dan tempahan kek masuk pada hari yang sudah penuh.' },
+    built: { en: 'A live oven timeline showing what comes out next and what is left, cake pre-orders that respect daily capacity, and a bake-quantity table that tells the baker how many of each to make.', ms: 'Jadual oven langsung yang menunjukkan apa yang keluar seterusnya dan baki di rak, tempahan kek yang ikut kapasiti harian, dan jadual kuantiti bakar yang memberitahu berapa banyak setiap roti patut dibuat.' },
+    url: 'demos/hana-bakehouse/index.html',
+    admin: 'demos/hana-bakehouse/admin/index.html',
+    image: 'images/hana-bakehouse.webp'
+  },
+  {
+    kind: 'demo',
+    name: 'Senyum Dental',
+    industry: { en: 'Dental clinic · Bangsar', ms: 'Klinik pergigian · Bangsar' },
+    problem: { en: 'Patients avoid the dentist because they fear the bill, and half of them never come back for their 6-month check-up.', ms: 'Pesakit mengelak doktor gigi kerana takut bil, dan separuh tidak kembali untuk pemeriksaan 6 bulan.' },
+    built: { en: 'Every price on a printed-receipt list, booking by dentist with the next free slot up front, a recall list with ready WhatsApp messages, and insights on no-shows, plan acceptance and empty chair hours.', ms: 'Setiap harga dalam senarai gaya resit, tempahan mengikut doktor dengan slot terdekat di depan, senarai panggil semula dengan mesej WhatsApp sedia, dan analisis pesakit tak datang, penerimaan pelan rawatan dan jam kerusi kosong.' },
+    url: 'demos/senyum-dental/index.html',
+    admin: 'demos/senyum-dental/admin/index.html',
+    image: 'images/senyum-dental.webp'
+  },
+  {
+    kind: 'demo',
+    name: 'Seri Ayu',
+    industry: { en: 'Muslimah salon · Bangi', ms: 'Salon muslimah · Bangi' },
+    problem: { en: 'Everyone wants a slot in the last two weeks before Raya, and regulars drift away between visits.', ms: 'Semua mahu slot dalam dua minggu terakhir sebelum Raya, dan pelanggan tetap hilang antara lawatan.' },
+    built: { en: 'A Raya countdown with package slots left, booking by therapist and skill, a finish-and-rebook button that sends the next date on WhatsApp, and insights on the Raya rush, wedding season and lapsed regulars.', ms: 'Kiraan detik Raya dengan baki slot pakej, tempahan mengikut juruterapi dan kemahiran, butang selesai-dan-tempah-semula yang menghantar tarikh seterusnya di WhatsApp, dan analisis musim Raya, musim kahwin dan pelanggan tetap yang hilang.' },
+    url: 'demos/seri-ayu/index.html',
+    admin: 'demos/seri-ayu/admin/index.html',
+    image: 'images/seri-ayu.webp'
+  },
+  {
+    kind: 'demo',
     name: 'Pusat Tuisyen Cerdik',
     industry: { en: 'Tuition Centre · 2 branches', ms: 'Pusat Tuisyen · 2 cawangan' },
     problem: { en: 'Parents keep asking on WhatsApp for the timetable, fees and free seats.', ms: 'Ibu bapa asyik bertanya jadual, yuran dan tempat kosong di WhatsApp.' },

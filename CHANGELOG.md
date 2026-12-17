@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 ## [Unreleased]
 
 ### Added
+- Four more industry demos, built from the leads sheet, each with a public BM/EN site, WhatsApp, a BM admin (password 123123), two years of demo history, an Analysis tab and a nightly reset:
+  - **Dapur Mak Long** (`demos/dapur-mak-long/`, tables `dm_`): Malay family restaurant. Live "lauk hari ini" tray counter, table booking with seats left, kenduri catering quotes; admin dish switches, lunch/dinner boards, catering pipeline; insights on dish waste, busy hours, no-shows and Ramadan.
+  - **Hana Bakehouse** (`demos/hana-bakehouse/`, tables `hb_`): bakery. Live oven timeline, cake pre-orders within daily capacity; admin shelf counts, pickup board, bake list; insights on sell-outs, over-baking, bake quantities and Raya cookies.
+  - **Senyum Dental** (`demos/senyum-dental/`, tables `sd_`): dental clinic. Receipt-style price list, next free slot per dentist, 4-step booking; admin dentist boards, 6-month recall list; insights on recall value, reminders vs no-shows, treatment-plan acceptance and empty chair hours.
+  - **Seri Ayu** (`demos/seri-ayu/`, tables `sa_`): muslimah salon. Raya countdown with package slots left, booking by therapist skill; admin finish-and-rebook on WhatsApp, lapsed regulars; insights on the Raya rush, rebooking, wedding season and keratin growth.
+- Shared demo code: `demos/_shared/demo-db.js` (Supabase calls, time slots, WhatsApp links, dates) and `demos/_shared/admin-kit.css` / `admin-kit.js` (admin login, tabs, boards and tables, themed per demo with CSS variables).
 - Demo #5 **Gunting Rambut Barbershop** (`demos/gunting-rambut/`, tables `gl_`): a two-branch barbershop in Wangsa Maju and Setapak.
   - Public site (BM/EN): live "next free chair" board per branch, price board, barbers by branch with who is on duty, branches with the Friday prayer break, FAQ, WhatsApp.
   - Online booking in four steps (branch and service, barber or "whoever is free", day and time, details). It skips the Friday break and taken slots, and checks the slot again just before saving.
