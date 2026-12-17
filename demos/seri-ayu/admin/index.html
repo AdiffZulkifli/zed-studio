@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Admin · Seri Ayu</title>
+  <link rel="icon" href="../images/mark.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../_shared/admin-kit.css?v=1"/>
+  <link rel="stylesheet" href="../../_shared/insights.css?v=2"/>
+  <link rel="stylesheet" href="theme.css?v=1"/>
+</head>
+<body>
+
+<section class="login" id="login">
+  <form class="login__card" id="loginForm">
+    <p class="brand"><img src="../images/mark.svg" alt="" width="34" height="34"/>Seri Ayu <small>Admin</small></p>
+    <label for="pw">Kata laluan<input type="password" id="pw" value="123123" autocomplete="off"/></label>
+    <button class="btn" type="submit">Masuk</button>
+    <p class="hint">Demo: kata laluan sudah diisi, tekan Masuk sahaja.</p>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <p class="brand"><img src="../images/mark.svg" alt="" width="30" height="30"/>Seri Ayu <small>Admin</small></p>
+    <nav class="tabs" id="tabs" aria-label="Bahagian">
+      <button type="button" data-tab="today" aria-selected="true">Hari ini</button>
+      <button type="button" data-tab="appts">Tempahan</button>
+      <button type="button" data-tab="recall">Pelanggan hilang <span class="badge" id="recallCount">0</span></button>
+      <button type="button" data-tab="prices">Harga</button>
+      <button type="button" data-tab="ana">Analisis</button>
+    </nav>
+    <div class="bar__end">
+      <a href="../index.html" target="_blank" rel="noopener">Lihat laman ↗</a>
+      <button type="button" class="link" id="logout">Log keluar</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="panel" data-panel="today">
+      <div class="panel__head"><div><h1 id="todayTitle">Hari ini</h1><p class="sub">Satu lajur untuk setiap juruterapi. Selepas rawatan, tekan <b>Selesai + tempah semula</b> untuk terus hantar tarikh lawatan seterusnya melalui WhatsApp.</p></div></div>
+      <div class="kpis" id="todayKpis"></div>
+      <div class="cols" id="docCols"></div>
+    </section>
+
+    <section class="panel" data-panel="appts" hidden>
+      <div class="panel__head"><div><h1>Tempahan 7 hari</h1><p class="sub">Hantar peringatan sehari sebelum, terutamanya untuk pakej panjang.</p></div></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Masa</th><th>Pelanggan</th><th>Rawatan</th><th>Juruterapi</th><th class="num">Harga</th><th>Status</th><th></th></tr></thead><tbody id="apptBody"></tbody></table></div>
+    </section>
+
+    <section class="panel" data-panel="recall" hidden>
+      <div class="panel__head"><div><h1>Pelanggan hilang</h1><p class="sub">Pelanggan tetap yang sudah lama tidak datang. Mesej peribadi dari Kak Ros membawa ramai kembali.</p></div>
+        <div class="seg seg--light" id="recallSeg" role="radiogroup" aria-label="Tempoh"></div></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Pelanggan</th><th>Lawatan terakhir</th><th class="num">Lawatan</th><th class="num">Belanja</th><th>Kegemaran</th><th></th></tr></thead><tbody id="recallBody"></tbody></table></div>
+    </section>
+
+    <section class="panel" data-panel="prices" hidden>
+      <div class="panel__head"><div><h1>Rawatan dan harga</h1><p class="sub">Perubahan terus dipaparkan di laman web. Matikan rawatan yang tidak ditawarkan buat sementara.</p></div></div>
+      <div class="list" id="priceRows"></div>
+    </section>
+
+    <section class="panel" data-panel="ana" hidden>
+      <div class="panel__head"><div><h1>Analisis</h1><p class="sub">Dua tahun data salon dibaca untuk anda: apa yang berlaku, kenapa, dan apa yang patut dibuat.</p></div></div>
+      <div id="anaBody"><p class="empty">Memuatkan…</p></div>
+    </section>
+  </main>
+  <p class="toast" id="toast" role="status"></p>
+</div>
+
+<script src="../../_shared/demo-db.js?v=1"></script>
+<script src="../../_shared/insights.js"></script>
+<script src="../../_shared/admin-kit.js?v=1"></script>
+<script src="insights.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* Seri Ayu admin: plum, blush and gold on the shared admin kit. */
+:root {
+  --bg: #f6eeea; --card: #fffaf7; --soft: #f1e5df; --brand: #4a1f3d; --brand-2: #34142a; --on-brand: #fffaf7;
+  --accent: #b8893b; --accent-ink: #34142a; --seg: #4a1f3d; --seg-ink: #fff; --ink: #2b1b26; --muted: #6e5f68;
+  --line: #eadbd4; --good: #4f7a5c; --bad: #a3324e; --focus: #b8893b;
+  --display: 'Cormorant', Georgia, serif; --body: 'Figtree', system-ui, sans-serif; --dw: 700;
+}
+.seg--light { background: var(--soft); }
+.seg--light button { color: var(--muted); }
