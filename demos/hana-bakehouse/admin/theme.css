@@ -1,0 +1,15 @@
+/* Hana Bakehouse admin: crust and flour on the shared admin kit. */
+:root {
+  --bg: #fbf8f3; --card: #fff; --soft: #f3ebdf; --brand: #3e2414; --brand-2: #2a170c; --on-brand: #fbf8f3;
+  --accent: #8a4b22; --accent-ink: #fff; --seg: #f3d27a; --seg-ink: #3e2414; --ink: #241811; --muted: #6f5d50;
+  --line: #e8ddcd; --good: #4f7d3a; --bad: #b23a2e; --focus: #8a4b22;
+  --display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif; --body: 'Onest', system-ui, sans-serif; --dw: 800;
+}
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper b { min-width: 52px; text-align: center; font: 800 1.5rem var(--display); font-variant-numeric: tabular-nums; }
+.meter { width: 120px; height: 8px; border-radius: 99px; background: var(--soft); overflow: hidden; } .meter i { display: block; height: 100%; background: var(--accent); }
+.bakelist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.bakelist h3 { font: 800 1.05rem var(--display); margin-bottom: 6px; }
+.bakelist li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.bakelist ul { list-style: none; margin: 0; padding: 0; }
+@media (max-width: 900px) { .bakelist { grid-template-columns: 1fr; } }
