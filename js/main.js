@@ -15,6 +15,11 @@ function applyLanguage(lang) {
     const key = el.getAttribute('data-i18n-ph');
     if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
   });
+  // WhatsApp links open with a ready message in the visitor's language.
+  document.querySelectorAll('[data-wa-msg]').forEach(el => {
+    const key = el.getAttribute('data-wa-msg');
+    if (dict[key] !== undefined) el.href = 'https://wa.me/601163293004?text=' + encodeURIComponent(dict[key]);
+  });
   document.documentElement.lang = lang === 'ms' ? 'ms' : 'en';
   document.querySelectorAll('[data-lang-opt]').forEach(el => {
     el.classList.toggle('active', el.getAttribute('data-lang-opt') === lang);

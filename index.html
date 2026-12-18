@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/tokens.css?v=1"/>
-  <link rel="stylesheet" href="css/style.css?v=18"/>
+  <link rel="stylesheet" href="css/style.css?v=19"/>
 </head>
 <body>
 
@@ -46,7 +46,7 @@
           <span data-lang-opt="en">EN</span><span class="lang-toggle__sep">/</span><span data-lang-opt="ms">BM</span>
         </button>
         <button class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light theme">☀</button>
-        <a href="https://wa.me/601163293004" target="_blank" rel="noopener" class="btn btn--nav" data-i18n="nav.cta">WhatsApp Us</a>
+        <a href="https://wa.me/601163293004?text=Hi%20Zed%20Studio%21%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20a%20website%20for%20my%20business." data-wa-msg="wa.msg" target="_blank" rel="noopener" class="btn btn--nav" data-i18n="nav.cta">WhatsApp Us</a>
       </div>
       <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
@@ -221,35 +221,50 @@
         </div>
       </div>
 
-      <div class="pricing-grid">
+      <div class="pricing-grid pricing-grid--four">
         <div class="price-card">
-          <h3 data-i18n="pricing.p1.name">Landing Page</h3>
-          <p class="price-card__for" data-i18n="pricing.p1.for">One page that sells for you 24/7</p>
-          <div class="price-card__price"><s>RM 1,490</s> RM 990</div>
+          <h3 data-i18n="pricing.p0.name">Starter</h3>
+          <p class="price-card__for" data-i18n="pricing.p0.for">Get online fast, with your own photos</p>
+          <div class="price-card__price">RM 690</div>
           <ul>
-            <li data-i18n="pricing.p1.f1">Bespoke one-page design</li>
-            <li data-i18n="pricing.p1.f2">WhatsApp enquiry buttons</li>
-            <li data-i18n="pricing.p1.f3">Mobile-first &amp; fast loading</li>
-            <li data-i18n="pricing.p1.f4">Basic SEO setup</li>
-            <li data-i18n="pricing.p1.f5">Delivered in about 1 week</li>
+            <li data-i18n="pricing.p0.f1">Bespoke one-page design</li>
+            <li data-i18n="pricing.p0.f2">WhatsApp enquiry buttons</li>
+            <li data-i18n="pricing.p0.f3">Built with your own photos</li>
+            <li data-i18n="pricing.p0.f4">Free web address (add your domain later)</li>
+            <li data-i18n="pricing.p0.f5">Ready in 14 days</li>
           </ul>
-          <a href="start.html?package=landing" class="btn btn--outline btn--full" data-i18n="pricing.cta">Start with this</a>
+          <a href="start.html?package=starter" class="btn btn--outline btn--full" data-i18n="pricing.cta">Start with this</a>
         </div>
 
         <div class="price-card price-card--featured">
           <div class="price-card__badge" data-i18n="pricing.popular">MOST POPULAR</div>
+          <h3 data-i18n="pricing.p1.name">Landing Page</h3>
+          <p class="price-card__for" data-i18n="pricing.p1.for">One page that sells for you 24/7</p>
+          <div class="price-card__price"><s>RM 1,490</s> RM 990</div>
+          <ul>
+            <li data-i18n="pricing.p1.f1">Everything in Starter</li>
+            <li data-i18n="pricing.p1.f2">Photo &amp; video shoot at your shop</li>
+            <li data-i18n="pricing.p1.f3">A short video of your shop to use anywhere</li>
+            <li data-i18n="pricing.p1.f4">Your own domain (first year included)</li>
+            <li data-i18n="pricing.p1.f5">Google Business Profile set up</li>
+            <li data-i18n="pricing.p1.f6">Ready in 14 days</li>
+          </ul>
+          <a href="start.html?package=landing" class="btn btn--primary btn--full" data-i18n="pricing.cta">Start with this</a>
+        </div>
+
+        <div class="price-card">
           <h3 data-i18n="pricing.p2.name">Business Website</h3>
           <p class="price-card__for" data-i18n="pricing.p2.for">The complete online presence</p>
           <div class="price-card__price"><s>RM 2,990</s> RM 2,190</div>
           <ul>
             <li data-i18n="pricing.p2.f1">Up to 6 bespoke pages</li>
             <li data-i18n="pricing.p2.f2">English + Bahasa Malaysia option</li>
-            <li data-i18n="pricing.p2.f3">Gallery, FAQ &amp; contact pages</li>
-            <li data-i18n="pricing.p2.f4">Google Maps &amp; business profile</li>
-            <li data-i18n="pricing.p2.f5">SEO &amp; social media previews</li>
-            <li data-i18n="pricing.p2.f6">Delivered in 2–3 weeks</li>
+            <li data-i18n="pricing.p2.f3">Longer shoot: shop, team and your work</li>
+            <li data-i18n="pricing.p2.f4">Google Business Profile set up</li>
+            <li data-i18n="pricing.p2.f5">Business email on your domain</li>
+            <li data-i18n="pricing.p2.f6">Ready in 3–4 weeks</li>
           </ul>
-          <a href="start.html?package=business" class="btn btn--primary btn--full" data-i18n="pricing.cta">Start with this</a>
+          <a href="start.html?package=business" class="btn btn--outline btn--full" data-i18n="pricing.cta">Start with this</a>
         </div>
 
         <div class="price-card">
@@ -259,7 +274,7 @@
           <ul>
             <li data-i18n="pricing.p3.f1">Everything in Business Website</li>
             <li data-i18n="pricing.p3.f2">Cloud database &amp; admin dashboard</li>
-            <li data-i18n="pricing.p3.f3">Customer accounts or rewards</li>
+            <li data-i18n="pricing.p3.f3">Bookings, customer accounts or rewards</li>
             <li data-i18n="pricing.p3.f4">Built-in analytics</li>
             <li data-i18n="pricing.p3.f5">30 days post-launch support</li>
           </ul>
@@ -277,10 +292,12 @@
         <a href="start.html?package=redesign" class="btn btn--outline" data-i18n="pricing.redesign.cta">Get a redesign quote</a>
       </div>
 
-      <div class="addons">
+      <div class="addons addons--four">
+        <div class="addon"><span data-i18n="pricing.a4.name">Shop photo &amp; video shoot (for Starter)</span><strong>RM 300</strong></div>
+        <div class="addon"><span data-i18n="pricing.a5.name">Google Business Profile setup</span><strong>RM 150</strong></div>
         <div class="addon"><span data-i18n="pricing.a1.name">Domain &amp; DNS setup</span><strong>RM 150 <small data-i18n="pricing.oneTime">setup + RM 150/yr (domain included)</small></strong></div>
-        <div class="addon"><span data-i18n="pricing.a2.name">Care Plan — Essential</span><strong>RM 79<small>/<span data-i18n="pricing.month">month</span></small></strong></div>
-        <div class="addon"><span data-i18n="pricing.a3.name">Care Plan — Pro</span><strong>RM 149<small>/<span data-i18n="pricing.month">month</span></small></strong></div>
+        <div class="addon"><span data-i18n="pricing.a2.name">Care Plan — Essential / Pro</span><strong>RM 79 / 149<small>/<span data-i18n="pricing.month">month</span></small></strong></div>
+      </div>
       </div>
 
       <!-- CARE PLANS EXPLAINED -->
@@ -353,7 +370,7 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q3">Do you provide the domain and hosting?</summary>
-          <p data-i18n="faq.a3">Yes — setup is RM 150 one-time, then RM 150/year for domain management: that yearly fee includes your .com or .my domain cost, renewal and DNS care. The domain is registered under your name — you always own it, we just manage it so you never think about it.</p>
+          <p data-i18n="faq.a3">Yes. Landing Page and above include your own domain for the first year; Starter uses a free web address and you can add a domain any time. Otherwise setup is RM 150 one-time, then RM 150/year for domain management: that yearly fee includes your .com or .my domain cost, renewal and DNS care. The domain is registered under your name — you always own it, we just manage it so you never think about it.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q4">What happens after launch?</summary>
@@ -378,7 +395,7 @@
       <h2 data-i18n="contact.title">Let's build your website.</h2>
       <p data-i18n="contact.sub">Tell us about your business — we reply within working hours, usually much faster.</p>
       <div class="contact__buttons">
-        <a class="btn btn--light" href="https://wa.me/601163293004?text=Hi%20Zed%20Studio%2C%20I%27d%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener" data-i18n="contact.whatsapp">Chat on WhatsApp</a>
+        <a class="btn btn--light" href="https://wa.me/601163293004?text=Hi%20Zed%20Studio%21%20I%20saw%20your%20website%20and%20I%27m%20interested%20in%20a%20website%20for%20my%20business." data-wa-msg="wa.msg" target="_blank" rel="noopener" data-i18n="contact.whatsapp">Chat on WhatsApp</a>
         <a class="btn btn--outline-light" href="mailto:zeddigitalenterprise@gmail.com?subject=Website%20Enquiry" data-i18n="contact.email">Email us</a>
       </div>
     </div>
@@ -393,11 +410,11 @@
     </div>
   </footer>
 
-  <script src="js/translations.js?v=17"></script>
+  <script src="js/translations.js?v=19"></script>
   <script src="js/studio.js?v=6"></script>
   <script src="js/work.js?v=11"></script>
   <script src="js/help-widget.js?v=1"></script>
-  <script src="js/main.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
   <!-- Vercel Web Analytics (privacy-friendly, no cookies). Enable "Web Analytics" in the Vercel dashboard to start collecting. -->
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
@@ -413,7 +430,7 @@
     "image": "https://zed-studio-theta.vercel.app/images/og-cover.png",
     "founder": { "@type": "Person", "name": "Adiff Haizal" },
     "areaServed": { "@type": "Country", "name": "Malaysia" },
-    "priceRange": "RM 990 – RM 5,490",
+    "priceRange": "RM 690 – RM 5,490",
     "telephone": "+60 11-6329 3004",
     "email": "zeddigitalenterprise@gmail.com",
     "serviceType": ["Custom Website Development", "Website Redesign"],

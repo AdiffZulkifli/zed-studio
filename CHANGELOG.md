@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 ## [Unreleased]
 
 ### Added
+- New **Starter** package (RM 690: one page with the client's own photos on a free web address). Landing Page (RM 990) is now the most popular tier and includes a photo & video shoot at the shop, a short shop video, the client's own domain for year one and Google Business Profile setup. New add-ons: shop shoot RM 300, Google Business Profile setup RM 150. Pricing, FAQ, quote wizard, pitch, handbook and agreement (with PDFs) updated.
+- WhatsApp buttons on the marketing site open with a ready message ("I saw your website and I'm interested…") in the visitor's language.
 - Photo galleries on Gunting Rambut, Dapur Mak Long, Hana Bakehouse, Senyum Dental and Seri Ayu (the "Gallery" item of the demo checklist): six free-licence Unsplash photos each (WebP, about 150 KB), BM/EN captions, photographer credit and a keyboard-friendly lightbox. One shared component, `demos/_shared/gallery.js` + `gallery.css`, fed by `window.DEMO_GALLERY` in each demo and themed with CSS variables.
 - Four more industry demos, built from the leads sheet, each with a public BM/EN site, WhatsApp, a BM admin (password 123123), two years of demo history, an Analysis tab and a nightly reset:
   - **Dapur Mak Long** (`demos/dapur-mak-long/`, tables `dm_`): Malay family restaurant. Live "lauk hari ini" tray counter, table booking with seats left, kenduri catering quotes; admin dish switches, lunch/dinner boards, catering pipeline; insights on dish waste, busy hours, no-shows and Ramadan.
@@ -23,6 +25,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Contact email is now the company address zeddigitalenterprise@gmail.com (homepage email button, legal page, search-engine data, pitch and agreement sources).
 
 ### Changed
+- Delivery promises: 14 days for Starter and Landing Page, 3–4 weeks for Business Website. Business Website now lists a longer shoot and business email.
 - Seri Ayu demo history: the rebooking data no longer has every rebooked client returning (now 83% vs 22%), so the insight reads as a believable 3.8× instead of 620%.
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.
 

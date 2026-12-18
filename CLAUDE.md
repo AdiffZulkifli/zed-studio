@@ -20,13 +20,16 @@ Build premium websites for Malaysian SMEs. Never produce generic AI-looking desi
 1. Custom Website Development
 2. Website Redesign
 
+Add-ons: shop shoot for Starter RM 300 (deliberately = RM 990 total, steering to Landing Page), Google Business Profile setup RM 150. Business email only in Business Website and above. Delivery promise: 14 days (Starter/Landing), 3–4 weeks (Business). Never call the shoot "content" (Malaysians read that as social media management).
+
 Optional: Domain & DNS (RM 150 setup + RM 150/year management, domain cost included, registered in client name), Care Plans (Essential RM 79/mo, Pro RM 149/mo).
 
 ## Pricing (launch pricing — premium quality, never marketed as cheapest)
 | Package | Price |
 |---|---|
-| Landing Page | RM 990 |
-| Business Website | RM 2,190 |
+| Starter (own photos, free web address) | RM 690 |
+| Landing Page (+ shop photo/video shoot, own domain yr 1, Google Business Profile) — most popular | RM 990 |
+| Business Website (+ longer shoot, business email) | RM 2,190 |
 | Website Redesign | from RM 1,490 |
 | Custom Web System | from RM 3,990 |
 
