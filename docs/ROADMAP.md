@@ -12,7 +12,7 @@ Status: `todo` · `blocked` · `in-progress` · `done`.
 | # | Issue | Status | Notes |
 |---|---|---|---|
 | A1 | Replace placeholder WhatsApp number | **done** | +60 11-6329 3004 live everywhere (2026-07-17). Business email still zeddigitalenterprise@gmail.com |
-| A2 | Deploy to Vercel | **done** | Live: https://zed-studio-theta.vercel.app (2026-07-17); pushes to `main` auto-deploy |
+| A2 | Deploy to Vercel | **done** | Live: https://www.zed-digital-studio.com (2026-07-17); pushes to `main` auto-deploy |
 | A7 | Surface "first 10 businesses get launch pricing" offer on site | **done** | Pricing section copy, EN + BM (2026-07-17) |
 | A8 | Dark-first redesign + theme toggle | **done** | ADR-006; dark default, light preserved, persisted toggle (2026-07-17) |
 | A3 | Favicon + OG share image + meta polish | **done** | Branded 1200x630 OG card + absolute-URL OG/Twitter tags on home + wizard (2026-07-20) |

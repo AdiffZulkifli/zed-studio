@@ -25,6 +25,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Contact email is now the company address zeddigitalenterprise@gmail.com (homepage email button, legal page, search-engine data, pitch and agreement sources).
 
 ### Changed
+- Site moved to its own domain, **www.zed-digital-studio.com** (the old vercel.app address still works): canonical URLs, sitemap, robots, social previews, demo links and sales PDFs updated.
 - Delivery promises: 14 days for Starter and Landing Page, 3–4 weeks for Business Website. Business Website now lists a longer shoot and business email.
 - Seri Ayu demo history: the rebooking data no longer has every rebooked client returning (now 83% vs 22%), so the insight reads as a believable 3.8× instead of 620%.
 - Demos renamed so they no longer use real businesses' names: Lorong Coffee → **Serambi Coffee** (`demos/serambi-coffee`, original veranda SVG logo and illustration, teak and rattan palette, fictional Kuching story), Brek Laju → **Garing Express** (`demos/garing-express`). Supabase demo text and branch names updated; table prefixes `lc_`/`bl_` unchanged.

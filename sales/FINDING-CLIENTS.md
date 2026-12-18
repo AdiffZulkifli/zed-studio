@@ -7,7 +7,7 @@ Scripts live in `docs/SALES-PLAYBOOK.md`. Send prospects `Zed-Studio-Pitch.pdf`.
 
 ## Week 1 — Warm circle + setup (target: 2 serious conversations)
 - [ ] Install **WhatsApp Business** on +60 11-6329 3004: business profile, logo, packages in catalog, away message ("Terima kasih! Kami balas dalam 24 jam"), quick replies for the demo link and pricing
-- [ ] Post on WhatsApp Status + personal IG/FB: "Saya buat website untuk bisnes Malaysia. 10 client pertama dapat harga pelancaran. Cuba demo ni — boleh test admin dia sekali: zed-studio-theta.vercel.app"
+- [ ] Post on WhatsApp Status + personal IG/FB: "Saya buat website untuk bisnes Malaysia. 10 client pertama dapat harga pelancaran. Cuba demo ni — boleh test admin dia sekali: www.zed-digital-studio.com"
 - [ ] DM 10 people you know who run/whose family runs a business. Personal message each, never copy-paste blast
 - [ ] Grab @zedstudio (or nearest) on Instagram + TikTok — even before posting, own the name
 

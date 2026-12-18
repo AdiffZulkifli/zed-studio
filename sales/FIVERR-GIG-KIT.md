@@ -7,7 +7,7 @@ Your beatbox gig and this can live on the **same account** (Fiverr allows up to 
 - **Never share your WhatsApp number, email, or "contact me outside Fiverr" in the gig, images, or chat before an order.** Fiverr bans accounts for taking clients off-platform. All communication and payment stay on Fiverr. (That's why this kit has NO phone number in it — unlike your website.)
 - Keep **response time under 1 hour** and reply to every message — Fiverr ranks you on this.
 - Deliver on time, every time. Late delivery wrecks your ranking worse than anything.
-- Your website (zed-studio-theta.vercel.app) — you can show it as portfolio work in your gig images and profile, just don't frame it as "hire me off Fiverr."
+- Your website (www.zed-digital-studio.com) — you can show it as portfolio work in your gig images and profile, just don't frame it as "hire me off Fiverr."
 
 ---
 

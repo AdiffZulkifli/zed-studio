@@ -4,4 +4,4 @@ Disallow: /demos/*/admin/
 Disallow: /demos/*/pages/admin/
 Disallow: /demos/*/pages/customer/
 
-Sitemap: https://zed-studio-theta.vercel.app/sitemap.xml
+Sitemap: https://www.zed-digital-studio.com/sitemap.xml

@@ -59,6 +59,7 @@ Unique branding · realistic content · Hero, About, Services, Gallery, FAQ, Con
 - Registered business: **Zed Digital Enterprise**, SSM **202603328510 (003917073-V)**, sole proprietorship registered 12 Dec 2026, renew by 11 Dec 2027. Zed Studio is its trading brand. Public pages show city only (Kuala Lumpur); the registered address is a home unit and stays off the website
 - WhatsApp (real, confirmed 2026-07-17): **+60 11-6329 3004** → `wa.me/601163293004`
 - Email: zeddigitalenterprise@gmail.com (company Gmail; switch to a domain email later)
+- Domain: **www.zed-digital-studio.com** (bought Dec 2026; apex redirects to www). Stripe account active.
 - Hosting: **Vercel** (import of the public GitHub repo; auto-deploys `main`). GitHub is version control only — no GitHub Issues; roadmap lives in `docs/ROADMAP.md`
 - `zed-studio-system` (private repo at `C:\Projects\zed-studio-system`) holds business strategy docs — never deploy, never make public
 - Offer: first 10 businesses receive launch pricing (surface on site — roadmap A7)
