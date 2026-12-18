@@ -141,11 +141,12 @@ $('wizBack').addEventListener('click', () => goto(state.step - 1));
 // ── Recommendation ──
 function recommendPackage() {
   const d = dict();
-  const heavy = state.features.some(f => ['booking', 'rewards', 'accounts'].includes(f));
-  if (heavy || state.stage === 'chain') return d['pricing.p3.name'] + ' — RM 3,990+';
-  if (state.web === 'redesign') return d['w.pkg.redesign'] + ' — RM 1,490+';
-  if (state.stage === 'starting') return state.packageHint === 'starter' ? d['pricing.p0.name'] + ' — RM 690' : d['pricing.p1.name'] + ' — RM 990';
-  return d['pricing.p2.name'] + ' — RM 2,190';
+  const heavy = state.features.some(f => ['rewards', 'accounts'].includes(f));
+  if (heavy || state.stage === 'chain') return d['w.pkg.custom'] + ' — ' + d['pricing.quoteWord'];
+  if (state.web === 'redesign') return d['w.pkg.redesign'] + ' — ' + d['pricing.quoteWord'];
+  if (state.features.includes('booking')) return d['pricing.p2.name'] + ' — RM 1,890';
+  if (state.stage === 'starting') return state.packageHint === 'basic' ? d['pricing.p0.name'] + ' — RM 590' : d['pricing.p1.name'] + ' — RM 890';
+  return d['pricing.p2.name'] + ' — RM 1,890';
 }
 
 // ── Finish: summary + store + WhatsApp handoff ──

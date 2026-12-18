@@ -20,18 +20,17 @@ Build premium websites for Malaysian SMEs. Never produce generic AI-looking desi
 1. Custom Website Development
 2. Website Redesign
 
-Add-ons: shop shoot for Starter RM 300 (deliberately = RM 990 total, steering to Landing Page), Google Business Profile setup RM 150. Business email only in Business Website and above. Delivery promise: 14 days (Starter/Landing), 3–4 weeks (Business). Never call the shoot "content" (Malaysians read that as social media management).
+Three packages only (since 2026-12-18). The shoot (photo + video at the shop) is the headline differentiator, included from Popular up; never call it "content" (Malaysians read that as social media management). Business email only in Business. Simple analytics (visitors, WhatsApp taps, top pages) only in Business; advanced analytics / sales forecasting is a quoted add-on. Redesign and custom systems are quote-only, not cards. Delivery promise: 14 days (Basic/Popular), 3–4 weeks (Business).
 
 Optional: Domain & DNS (RM 150 setup + RM 150/year management, domain cost included, registered in client name), Care Plans (Essential RM 79/mo, Pro RM 149/mo).
 
-## Pricing (launch pricing — premium quality, never marketed as cheapest)
-| Package | Price |
-|---|---|
-| Starter (own photos, free web address) | RM 690 |
-| Landing Page (+ shop photo/video shoot, own domain yr 1, Google Business Profile) — most popular | RM 990 |
-| Business Website (+ longer shoot, business email) | RM 2,190 |
-| Website Redesign | from RM 1,490 |
-| Custom Web System | from RM 3,990 |
+## Pricing (Christmas & New Year promo until 31 Jan 2027 — first 10 clients; struck-through prices are the previous launch prices)
+| Package | Promo | Was |
+|---|---|---|
+| Basic (one page, own photos, free web address) | RM 590 | RM 690 |
+| Popular (+ shop photo/video shoot, own domain yr 1, Google Business Profile) — most popular | RM 890 | RM 990 |
+| Business (6 pages EN+BM, longer shoot, simple analytics dashboard, booking/order system, business email) | RM 1,890 | RM 2,190 |
+| Website Redesign / Custom Web System / Advanced analytics | quote | — |
 
 ## Principles
 - Mobile first, premium UI, fast loading, accessible

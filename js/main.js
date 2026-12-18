@@ -9,7 +9,7 @@ function applyLanguage(lang) {
   const dict = window.ZED_I18N[lang] || window.ZED_I18N.en;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (dict[key] !== undefined) el.innerHTML = dict[key];
+    if (dict[key] !== undefined) el.innerHTML = el.dataset.n ? dict[key].replace('{n}', el.dataset.n) : dict[key];
   });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.getAttribute('data-i18n-ph');

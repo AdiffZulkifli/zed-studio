@@ -5,7 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+### Changed
+- Pricing cut to **three packages** with a Christmas & New Year promo until 31 Jan 2027: Basic RM 590 (was 690), Popular RM 890 (was 990, includes the shop photo & video shoot), Business RM 1,890 (was 2,190, adds a simple analytics dashboard and booking/order system). Redesign, custom systems and advanced analytics/forecasting are now quote-only. Shoot and GBP add-ons removed. Quote wizard updated.
+
 ### Added
+- "What you get here" section on the homepage: photo & video shoot and analytics spotlights plus a comparison table against a typical freelancer and a DIY page builder.
+- SEO: keyword-led title and description, OfferCatalog (with promo end date) and FAQPage structured data, three new FAQs (shoot, analytics, promo dates).
+- Unlisted, noindex pitch demo `demos/illi-beauty-spa/` (reuses Seri Ayu's `sa_` tables).
 - New **Starter** package (RM 690: one page with the client's own photos on a free web address). Landing Page (RM 990) is now the most popular tier and includes a photo & video shoot at the shop, a short shop video, the client's own domain for year one and Google Business Profile setup. New add-ons: shop shoot RM 300, Google Business Profile setup RM 150. Pricing, FAQ, quote wizard, pitch, handbook and agreement (with PDFs) updated.
 - WhatsApp buttons on the marketing site open with a ready message ("I saw your website and I'm interested…") in the visitor's language.
 - Photo galleries on Gunting Rambut, Dapur Mak Long, Hana Bakehouse, Senyum Dental and Seri Ayu (the "Gallery" item of the demo checklist): six free-licence Unsplash photos each (WebP, about 150 KB), BM/EN captions, photographer credit and a keyboard-friendly lightbox. One shared component, `demos/_shared/gallery.js` + `gallery.css`, fed by `window.DEMO_GALLERY` in each demo and themed with CSS variables.

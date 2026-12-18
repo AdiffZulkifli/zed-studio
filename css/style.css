@@ -559,8 +559,54 @@ html:not([lang="ms"]) [data-lang-block="ms"], html[lang="ms"] [data-lang-block="
 @media (max-width: 600px) { .help-fab { right: 12px; bottom: 12px; } .help-panel { right: 12px; bottom: 66px; } }
 @media print { .help-fab, .help-panel { display: none !important; } }
 
-/* Four packages (Starter → Custom): 4 across on wide screens, 2×2 on tablets, 1 column on phones */
-.pricing-grid--four { grid-template-columns: repeat(4, 1fr); }
-.addons--four { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 1100px) { .pricing-grid--four, .addons--four { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .pricing-grid--four, .addons--four { grid-template-columns: 1fr; } }
+
+/* ── Year-end promo + packages ─────────────────────────────── */
+.promo-tag { display: inline-flex; align-items: center; gap: .6rem; margin: -2rem 0 1.6rem; padding: .5rem 1rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .9rem; }
+.price-card__price { margin-bottom: .8rem; }
+.price-card__save { font-size: .85rem; font-weight: 600; color: var(--accent); margin-bottom: 1.8rem; }
+.price-card--featured .price-card__save { color: var(--bg); }
+.price-card li b { color: var(--text); font-weight: 600; }
+.price-card--featured li b { color: var(--bg); }
+
+/* ── Why Zed: shoot + analytics spotlights ─────────────────── */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.why { border-radius: var(--radius); padding: 2.4rem; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); }
+.why--shoot { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.why h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.05; margin: .4rem 0 .9rem; }
+.why > p { color: var(--muted); max-width: 32rem; }
+.why--shoot > p { color: color-mix(in srgb, var(--on-accent) 75%, transparent); }
+.why__kicker { font-size: .85rem; font-weight: 600; }
+.why > p.why__kicker { color: inherit; opacity: .8; }
+.why ul { margin-top: 1.4rem; }
+.why li { padding: .55rem 0 .55rem 1.6rem; position: relative; border-top: 1px solid color-mix(in srgb, var(--on-accent) 18%, transparent); font-size: .95rem; }
+.why li::before { content: '✓'; position: absolute; left: 0; }
+.why__art { color: var(--on-accent); margin-bottom: 1.6rem; }
+.why__art svg { width: 100%; max-width: 300px; height: auto; }
+.why__dash { background: var(--bg); border: 1px solid var(--line); border-radius: calc(var(--radius) * .7); padding: 1.2rem; margin-bottom: 1.6rem; color: var(--accent); }
+.why__kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1rem; }
+.why__kpis div { display: flex; flex-direction: column; color: var(--text); }
+.why__kpis span { font-size: .78rem; color: var(--muted); }
+.why__kpis strong { font-family: var(--font-display); font-size: 1.8rem; letter-spacing: -0.03em; }
+.why__kpis em { font-style: normal; font-size: .8rem; color: var(--good); }
+.why__bars { width: 100%; height: 70px; }
+.why__top { font-size: .82rem; color: var(--muted); margin-top: .8rem; }
+.why__more { margin-top: auto; padding-top: 1.4rem; font-size: .9rem; }
+
+/* ── Comparison table ──────────────────────────────────────── */
+.cmp__title { font-family: var(--font-serif); font-weight: 400; font-size: 2.2rem; margin: 5rem 0 1.4rem; }
+.cmp__wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .95rem; }
+.cmp th, .cmp td { text-align: left; padding: 1rem 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-weight: 400; vertical-align: middle; }
+.cmp thead th { border-top: 0; font-size: .85rem; color: var(--text); font-weight: 600; }
+.cmp tbody th { color: var(--text); }
+.cmp .cmp__zed { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text); font-weight: 600; }
+.cmp td.cmp__zed { display: flex; align-items: center; gap: .5rem; }
+.cmp__ic { width: 16px; height: 16px; color: var(--accent); flex: none; }
+[data-theme="light"] .cmp .cmp__zed { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.cmp__note { font-size: .82rem; color: var(--faint); margin-top: .8rem; }
+.cmp__cta { margin-top: 2rem; }
+@media (max-width: 860px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .why { padding: 1.8rem; }
+  .promo-tag { margin-top: -2.5rem; }
+}
