@@ -4,9 +4,9 @@
 // ============================================================
 (function () {
   const WA = 'https://wa.me/601163293004?text=';
-  // On your own computer, use the local Studio (node server.js, port 3300) so the whole flow can be tried.
+  // On your own computer, use the local Studio (node server.js, port 3000, as start.bat opens) so the whole flow can be tried.
   const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-  const appUrl = (document.body.dataset.appUrl || (isLocal ? 'http://localhost:3300' : '')).replace(/\/$/, '');
+  const appUrl = (document.body.dataset.appUrl || (isLocal ? 'http://localhost:3000' : '')).replace(/\/$/, '');
   const tabs = [...document.querySelectorAll('.biz-tabs [role="tab"]')];
 
   // ── Tabs (WAI-ARIA pattern: arrows move between tabs) ──
@@ -45,10 +45,14 @@
     document.querySelectorAll('[data-studio]').forEach((a) => {
       const kind = a.dataset.studio;
       let href;
-      if (kind === 'signin') href = appUrl ? `${appUrl}/login` : WA + encodeURIComponent(msg.help[lang()]);
+      if (kind === 'signin') href = appUrl ? `${appUrl}/login` : '';
       else if (kind === 'demo') href = appUrl ? `${appUrl}/demo?type=${encodeURIComponent(a.dataset.type || currentType())}` : '';
       else if (kind === 'trial' && appUrl) href = `${appUrl}/signup?type=${encodeURIComponent(a.dataset.type || currentType())}`;
       else href = WA + encodeURIComponent(msg[kind === 'trial' ? 'trial' : 'help'][lang()]);
+      // Until Studio is online there is nothing to sign in to and no live demo to open.
+      // Checked on every run, because switching language re-creates translated links.
+      a.hidden = !href;
+      if (!href) return;
       a.href = href;
       if (href.startsWith(WA)) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); }
     });
@@ -61,6 +65,4 @@
   tabs.forEach((t) => t.addEventListener('click', setLinks));
   document.getElementById('langToggle')?.addEventListener('click', () => setTimeout(setLinks));
 
-  // Until Studio is online there is nothing to sign in to, and no live demo to open.
-  if (!appUrl) document.querySelectorAll('[data-studio="signin"], [data-studio="demo"]').forEach((el) => { el.hidden = true; });
 })();

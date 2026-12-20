@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 
 ## [Unreleased]
 
+### Fixed
+- Studio page: the "Something else, like a workshop…" line sat outside the page width, flush against the screen edge; it now lines up under the business-type panel.
+- Studio page: while Studio is not online, the workshop demo link left a stray "." behind, and switching to BM brought back a dead demo link. Sign-in and demo links are now hidden on every language switch until the app address is set.
+- Studio page: buttons in the business-type panels had no gap when they wrapped on phones; the sample numbers ("RM 43,920") broke over two lines on phones.
+- Local testing: the website pointed at Studio on port 3300, but Studio's `start.bat` runs it on port 3000, so Sign in and Start trial went nowhere on your own computer.
+
 ### Changed
 - Pricing cut to **three packages** with a Christmas & New Year promo until 31 Jan 2027: Basic RM 590 (was 690), Popular RM 890 (was 990, includes the shop photo & video shoot), Business RM 1,890 (was 2,190, adds a simple analytics dashboard and booking/order system). Redesign, custom systems and advanced analytics/forecasting are now quote-only. Shoot and GBP add-ons removed. Quote wizard updated.
 

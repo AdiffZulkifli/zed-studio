@@ -100,4 +100,4 @@ Impeccable detector on `/login`, `/signup` and the `public/` source, plus a visu
 
 After fixes the detector reports only brand choices: Geist as the main font, and the cream light theme. The frontend-design review lists that cream as one of the looks AI-made sites land on, so revisit it if the brand gets a refresh.
 
-The local website now links to the local Studio (`js/studio.js` uses `http://localhost:3300` when the site runs on localhost), so the whole flow can be tried before M5: website → Start free trial → Studio sign-up with the business type picked.
+The local website now links to the local Studio (`js/studio.js` uses `http://localhost:3000`, the port `start.bat` opens when the site runs on localhost), so the whole flow can be tried before M5: website → Start free trial → Studio sign-up with the business type picked.
