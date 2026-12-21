@@ -1,0 +1,15 @@
+/* Ali, Muthu & Ah Hock admin: kopitiam green, cream and signboard red on the shared admin kit. */
+:root {
+  --bg: #f4ecd9; --card: #fbf7ee; --soft: #ece2cb; --brand: #1f4d3c; --brand-2: #163a2d; --on-brand: #fbf7ee;
+  --accent: #e3a92c; --accent-ink: #1d1a15; --seg: #1f4d3c; --seg-ink: #fbf7ee; --ink: #1d1a15; --muted: #5d564b;
+  --line: #dccfb4; --good: #2c6a53; --bad: #b3302a; --focus: #e3a92c;
+  --display: 'Alfa Slab One', Georgia, serif; --body: 'Instrument Sans', system-ui, sans-serif; --dw: 400;
+  --zi-ink: #1d1a15; --zi-muted: #5d564b; --zi-accent: #b3302a; --zi-line: #dccfb4; --zi-card: #fbf7ee; --zi-good: #2c6a53; --zi-bad: #b3302a;
+}
+.job__what ul { margin: 4px 0 0; padding-left: 18px; }
+.job.is-late .job__time { color: var(--bad); }
+.k-ali { color: #1f4d3c; } .k-muthu { color: #b9661a; } .k-ahhock { color: #b3302a; } .k-minum { color: #5d564b; }
+.row .tag-out { font-size: .72rem; font-weight: 700; color: var(--bad); }
+.job { grid-template-columns: 1fr; }
+.job__time { grid-row: auto; font-size: 1rem; }
+.job__acts { grid-column: 1; }
