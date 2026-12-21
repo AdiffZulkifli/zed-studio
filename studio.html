@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/tokens.css?v=1"/>
-  <link rel="stylesheet" href="css/style.css?v=18"/>
+  <link rel="stylesheet" href="css/style.css?v=20"/>
 </head>
 <!-- data-app-url: where Studio runs. Empty until it's online (roadmap M5): trial buttons then open WhatsApp instead. -->
 <body data-app-url="">
@@ -50,7 +50,7 @@
       <div class="container">
         <h1 data-i18n="studio.title">Know where your money goes. Every month.</h1>
         <p class="studio-hero__sub" data-i18n="studio.sub">Studio keeps your sales, expenses and payroll in one place, and tells you in plain words why the numbers moved. Built in Malaysia, in English and Bahasa Melayu.</p>
-        <div class="studio-hero__ctas">
+        <div class="studio-ctas">
           <a href="#" class="btn btn--primary" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
           <a href="#" class="btn btn--outline" data-studio="help" data-i18n="studio.ctaHelp">Set it up with me on WhatsApp</a>
         </div>
@@ -77,8 +77,10 @@
               <li data-i18n="studio.tuition.f2">A list of who still owes, ready for a WhatsApp reminder</li>
               <li data-i18n="studio.tuition.f3">Teacher pay worked out from the classes they taught</li>
             </ul>
-            <a href="#" class="btn btn--primary" data-studio="trial" data-type="tuition" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
-            <a href="#" class="btn btn--outline" data-studio="demo" data-type="tuition" data-i18n="studio.ctaDemo">Try the live demo</a>
+            <div class="studio-ctas">
+              <a href="#" class="btn btn--primary" data-studio="trial" data-type="tuition" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+              <a href="#" class="btn btn--outline" data-studio="demo" data-type="tuition" data-i18n="studio.ctaDemo">Try the live demo</a>
+            </div>
           </div>
           <div class="standalone__mock" aria-hidden="true">
             <div class="mock__row">
@@ -97,9 +99,11 @@
               <li data-i18n="studio.retail.f2">Stock, rent and supplier costs sorted for you</li>
               <li data-i18n="studio.retail.f3">Profit per month, not just takings</li>
             </ul>
-            <a href="#" class="btn btn--primary" data-studio="trial" data-type="retail" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
-            <a href="#" class="btn btn--outline" data-studio="demo" data-type="fnb" data-i18n="studio.ctaDemoCafe">Café demo</a>
-            <a href="#" class="btn btn--outline" data-studio="demo" data-type="retail" data-i18n="studio.ctaDemoShop">Shop demo</a>
+            <div class="studio-ctas">
+              <a href="#" class="btn btn--primary" data-studio="trial" data-type="retail" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+              <a href="#" class="btn btn--outline" data-studio="demo" data-type="fnb" data-i18n="studio.ctaDemoCafe">Café demo</a>
+              <a href="#" class="btn btn--outline" data-studio="demo" data-type="retail" data-i18n="studio.ctaDemoShop">Shop demo</a>
+            </div>
           </div>
           <div class="standalone__mock" aria-hidden="true">
             <div class="mock__row">
@@ -118,8 +122,10 @@
               <li data-i18n="studio.services.f2">Clients sorted by how late they usually pay</li>
               <li data-i18n="studio.services.f3">Cash flow for the next 3 months</li>
             </ul>
-            <a href="#" class="btn btn--primary" data-studio="trial" data-type="services" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
-            <a href="#" class="btn btn--outline" data-studio="demo" data-type="services" data-i18n="studio.ctaDemo">Try the live demo</a>
+            <div class="studio-ctas">
+              <a href="#" class="btn btn--primary" data-studio="trial" data-type="services" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+              <a href="#" class="btn btn--outline" data-studio="demo" data-type="services" data-i18n="studio.ctaDemo">Try the live demo</a>
+            </div>
           </div>
           <div class="standalone__mock" aria-hidden="true">
             <div class="mock__row">
@@ -138,8 +144,10 @@
               <li data-i18n="studio.payroll.f2">KWSP and PERKESO files ready to upload</li>
               <li data-i18n="studio.payroll.f3">Payslips for every staff member</li>
             </ul>
-            <a href="#" class="btn btn--primary" data-studio="trial" data-type="payroll" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
-            <a href="#" class="btn btn--outline" data-studio="demo" data-type="payroll" data-i18n="studio.ctaDemo">Try the live demo</a>
+            <div class="studio-ctas">
+              <a href="#" class="btn btn--primary" data-studio="trial" data-type="payroll" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+              <a href="#" class="btn btn--outline" data-studio="demo" data-type="payroll" data-i18n="studio.ctaDemo">Try the live demo</a>
+            </div>
           </div>
           <div class="standalone__mock" aria-hidden="true">
             <div class="mock__row">
@@ -149,8 +157,8 @@
             <div class="mock__why"><strong data-i18n="studio.payroll.q">Why is payroll higher this month?</strong><p data-i18n="studio.payroll.a">Aina's raise moved her into the next EPF band, and two part-timers worked extra shifts in the holidays.</p></div>
           </div>
         </div>
+        <p class="biz-other"><span data-i18n="studio.other">Something else, like a workshop, salon, clinic or laundry? Start from a ready-made setup, then switch features on or off, use your own words and add your own fields.</span> <a href="#" data-studio="demo" data-type="workshop" data-i18n="studio.otherDemo">Try the car workshop demo</a></p>
       </div>
-      <p class="standalone__bundle" data-i18n="studio.other">Something else, like a workshop, salon, clinic or laundry? Start from a ready-made setup, then switch features on or off, use your own words and add your own fields. <a href="#" data-studio="demo" data-type="workshop">Try the car workshop demo</a>.</p>
     </section>
 
     <!-- HOW IT STARTS (a real sequence, so numbered) -->
@@ -182,7 +190,9 @@
               <li data-i18n="studio.basic.f4">Import from bank statements</li>
               <li data-i18n="studio.basic.f5">Email and WhatsApp support</li>
             </ul>
-            <a href="#" class="btn btn--outline btn--full" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+            <div class="studio-ctas">
+              <a href="#" class="btn btn--outline btn--full" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+            </div>
           </div>
           <div class="price-card price-card--featured">
             <div class="price-card__badge" data-i18n="studio.pro.badge">Several businesses</div>
@@ -196,7 +206,9 @@
               <li data-i18n="studio.pro.f4">Team logins for admins and teachers</li>
               <li data-i18n="studio.pro.f5">Priority support</li>
             </ul>
-            <a href="#" class="btn btn--primary btn--full" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+            <div class="studio-ctas">
+              <a href="#" class="btn btn--primary btn--full" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
+            </div>
           </div>
         </div>
         <p class="studio-fine" data-i18n="studio.price.fine">Prices in ringgit. Pay by card through Stripe; a receipt comes every month. Cancel any time and keep access until the end of the month you paid for.</p>
@@ -221,7 +233,7 @@
     <section class="section contact">
       <div class="container container--narrow">
         <h2 data-i18n="studio.end.title">Try it with your own numbers.</h2>
-        <div class="studio-hero__ctas">
+        <div class="studio-ctas">
           <a href="#" class="btn btn--primary" data-studio="trial" data-i18n="studio.ctaTrial">Start 14-day free trial</a>
           <a href="#" class="btn btn--outline" data-studio="help" data-i18n="studio.ctaHelp">Set it up with me on WhatsApp</a>
         </div>
@@ -237,10 +249,10 @@
     </div>
   </footer>
 
-  <script src="js/translations.js?v=20"></script>
+  <script src="js/translations.js?v=21"></script>
   <script src="js/help-widget.js?v=1"></script>
   <script src="js/main.js?v=10"></script>
-  <script src="js/studio.js?v=6"></script>
+  <script src="js/studio.js?v=7"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

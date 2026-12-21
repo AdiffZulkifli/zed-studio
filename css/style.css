@@ -416,7 +416,8 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .mock__row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .mock__kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; display: grid; gap: .15rem; }
 .mock__kpi span { font-size: .72rem; color: var(--muted); }
-.mock__kpi strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
+.mock__kpi strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; white-space: nowrap; }
+@media (max-width: 480px) { .mock__row { grid-template-columns: 1fr; } }
 .mock__kpi em { font-style: normal; font-size: .75rem; font-weight: 600; }
 .mock__kpi em.up { color: var(--accent); } .mock__kpi em.down { color: #f08a7e; }
 .mock__chart { width: 100%; height: auto; color: var(--text); }
@@ -481,7 +482,8 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .studio-hero { padding: 11rem 0 6rem; }
 .studio-hero h1 { max-width: 15ch; }
 .studio-hero__sub { color: var(--muted); font-size: 1.2rem; max-width: 40rem; margin-top: 1.6rem; }
-.studio-hero__ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.4rem; }
+.studio-ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.studio-hero .studio-ctas, .contact .studio-ctas { margin-top: 2.4rem; }
 .studio-hero__note { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
 .studio-h2 { margin-bottom: 2.5rem; max-width: 18ch; }
 .studio-lead { color: var(--muted); font-size: 1.1rem; max-width: 38rem; margin: -1.2rem 0 2.5rem; }
@@ -496,6 +498,8 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .biz-tabs [role="tab"]:hover { color: var(--text); border-color: var(--text); }
 .biz-tabs [role="tab"][aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .biz-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 3rem; }
+.biz-other { margin-top: 1.5rem; max-width: 46rem; font-size: .95rem; color: var(--muted); }
+.biz-other a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
 .biz-panel__copy h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; }
 
 .studio-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
