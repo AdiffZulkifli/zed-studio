@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Admin · Ali, Muthu & Ah Hock</title>
+  <link rel="icon" href="../images/mark.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../../_shared/admin-kit.css?v=1"/>
+  <link rel="stylesheet" href="../../_shared/insights.css?v=2"/>
+  <link rel="stylesheet" href="theme.css?v=1"/>
+</head>
+<body>
+
+<section class="login" id="login">
+  <form class="login__card" id="loginForm">
+    <p class="brand"><img src="../images/mark.svg" alt="" width="34" height="34"/>Ali, Muthu &amp; Ah Hock <small>Admin</small></p>
+    <label for="pw">Kata laluan<input type="password" id="pw" value="123123" autocomplete="off"/></label>
+    <button class="btn" type="submit">Masuk</button>
+    <p class="hint">Demo: kata laluan sudah diisi, tekan Masuk sahaja.</p>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <p class="brand"><img src="../images/mark.svg" alt="" width="30" height="30"/>Ali, Muthu &amp; Ah Hock <small>Admin</small></p>
+    <nav class="tabs" id="tabs" aria-label="Bahagian">
+      <button type="button" data-tab="kitchen" aria-selected="true">Dapur <span class="badge" id="newOrders">0</span></button>
+      <button type="button" data-tab="menu">Menu</button>
+      <button type="button" data-tab="ana">Analisis</button>
+    </nav>
+    <div class="bar__end">
+      <a href="../index.html" target="_blank" rel="noopener">Lihat laman ↗</a>
+      <button type="button" class="link" id="logout">Log keluar</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="panel" data-panel="kitchen">
+      <div class="panel__head"><div><h1 id="kTitle">Dapur hari ini</h1><p class="sub">Pesanan tapau dalam talian, ikut slot ambil. Tekan <b>Mula masak</b> bila tiket masuk dapur, dan <b>Siap</b> bila sudah dibungkus, kemudian <b>WhatsApp siap</b>: mesej untuk pelanggan sudah ditulis.</p></div>
+        <button type="button" class="btn btn--sm btn--ghost" id="refresh">Muat semula</button></div>
+      <div class="kpis" id="kKpis"></div>
+      <div class="cols" id="kCols"></div>
+      <h2 style="margin:28px 0 12px">Esok</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Slot</th><th>No.</th><th>Pelanggan</th><th>Pesanan</th><th class="num">Jumlah</th></tr></thead><tbody id="tmrBody"></tbody></table></div>
+    </section>
+
+    <section class="panel" data-panel="menu" hidden>
+      <div class="panel__head"><div><h1>Menu dan harga</h1><p class="sub">Harga baharu dan tanda <b>Habis</b> dipaparkan di laman web serta-merta, jadi pelanggan tidak pesan apa yang sudah tiada.</p></div></div>
+      <div class="list" id="menuRows"></div>
+    </section>
+
+    <section class="panel" data-panel="ana" hidden>
+      <div class="panel__head"><div><h1>Analisis</h1><p class="sub">Dua tahun jualan, 12 minggu rekod jam sibuk dan jualan setiap menu, dibaca untuk anda: apa berlaku, kenapa, sejauh mana pasti, dan apa patut dibuat. Semua kesimpulan dikira daripada data di bawah.</p></div></div>
+      <div id="anaBody"><p class="empty">Memuatkan…</p></div>
+    </section>
+  </main>
+  <p class="toast" id="toast" role="status"></p>
+</div>
+
+<script src="../js/i18n.js?v=1"></script>
+<script src="../../_shared/demo-db.js?v=1"></script>
+<script src="../../_shared/insights.js"></script>
+<script src="../../_shared/admin-kit.js?v=1"></script>
+<script src="insights.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
