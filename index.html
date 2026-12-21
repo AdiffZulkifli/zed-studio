@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/tokens.css?v=1"/>
-  <link rel="stylesheet" href="css/style.css?v=20"/>
+  <link rel="stylesheet" href="css/style.css?v=21"/>
 </head>
 <body>
 
@@ -39,7 +39,6 @@
       <div class="nav__links" id="navLinks">
         <a href="#work" data-i18n="nav.work">Work</a>
         <a href="#services" data-i18n="nav.services">Services</a>
-        <a href="studio.html" data-i18n="nav.studio">Studio</a>
         <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
@@ -58,10 +57,10 @@
     <div class="hero__bg" aria-hidden="true"><span class="orb orb--a"></span><span class="orb orb--b"></span><span class="orb orb--c"></span></div>
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="hero__status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Launch pricing · first 10 businesses</span></p>
+        <p class="hero__status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status" data-promo-days>Year-end promo · first 10 businesses</span></p>
         <h1 class="hero__title">
           <span class="line" data-i18n="hero.title1">Websites that bring in customers.</span>
-          <em class="line" data-i18n="hero.title2">Systems that run while you sleep.</em>
+          <em class="line" data-i18n="hero.title2">Shot at your shop. Live in 14 days.</em>
         </h1>
         <p class="hero__sub" data-i18n="hero.sub">We design custom websites for Malaysian businesses, plus the admin dashboards, bookings and WhatsApp follow-ups that do the repetitive work for you.</p>
         <div class="hero__cta">
@@ -163,7 +162,8 @@
           <p data-i18n="systems.report.desc"></p>
         </div>
       </div>
-      <div class="standalone" id="system">
+      <!-- Studio subscription: hidden until the app is hosted (parked 2026-12-21). Remove `hidden` to show it again. -->
+      <div class="standalone" id="system" hidden>
         <div class="standalone__copy">
           <span class="standalone__kicker" data-i18n="standalone.kicker">Works with any website</span>
           <h3 data-i18n="standalone.title"></h3>
@@ -279,7 +279,7 @@
         </div>
       </div>
 
-      <p class="promo-tag"><span class="dot" aria-hidden="true"></span><span data-i18n="pricing.promo">Christmas &amp; New Year promo · until 31 Jan 2027</span></p>
+      <p class="promo-tag"><span class="dot" aria-hidden="true"></span><span data-i18n="pricing.promo" data-promo-days>Christmas &amp; New Year promo · until 31 Jan 2027</span></p>
       <div class="pricing-grid">
         <div class="price-card">
           <h3 data-i18n="pricing.p0.name"></h3>
@@ -466,11 +466,11 @@
     </div>
   </footer>
 
-  <script src="js/translations.js?v=21"></script>
+  <script src="js/translations.js?v=22"></script>
   <script src="js/studio.js?v=7"></script>
   <script src="js/work.js?v=11"></script>
   <script src="js/help-widget.js?v=1"></script>
-  <script src="js/main.js?v=11"></script>
+  <script src="js/main.js?v=12"></script>
   <!-- Vercel Web Analytics (privacy-friendly, no cookies). Enable "Web Analytics" in the Vercel dashboard to start collecting. -->
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">

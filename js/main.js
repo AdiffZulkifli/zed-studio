@@ -5,6 +5,18 @@
 // ── i18n ─────────────────────────────────────────────────────
 const ZED_LANG_KEY = 'zed_lang';
 
+// ── Promo countdown: fills {n} in [data-promo-days]; after the promo ends the
+//    hero chip switches to an evergreen line and the pricing tag hides itself.
+const PROMO_END = new Date('2027-02-01T00:00:00+08:00'); // end of 31 Jan 2027, Malaysia time
+(function promoDays() {
+  const days = Math.ceil((PROMO_END - Date.now()) / 864e5);
+  document.querySelectorAll('[data-promo-days]').forEach(el => {
+    if (days > 0) { el.dataset.n = days; return; }
+    if (el.dataset.i18n === 'hero.status') el.dataset.i18n = 'hero.statusEnded';
+    else el.closest('.promo-tag')?.setAttribute('hidden', '');
+  });
+})();
+
 function applyLanguage(lang) {
   const dict = window.ZED_I18N[lang] || window.ZED_I18N.en;
   document.querySelectorAll('[data-i18n]').forEach(el => {

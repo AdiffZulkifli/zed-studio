@@ -111,6 +111,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 [data-theme="light"] .orb { opacity: .35; }
 @keyframes drift { to { transform: translate(60px, 40px) scale(1.12); } }
 .hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; }
+.hero__grid > * { min-width: 0; } /* let the slide track shrink on phones instead of widening the page */
 .hero__status {
   display: inline-flex; align-items: center; gap: .6rem;
   border: 1px solid var(--line-strong); border-radius: 99px; padding: .4rem .95rem .4rem .75rem;
@@ -565,6 +566,7 @@ html:not([lang="ms"]) [data-lang-block="ms"], html[lang="ms"] [data-lang-block="
 
 
 /* ── Year-end promo + packages ─────────────────────────────── */
+.standalone[hidden], .promo-tag[hidden] { display: none; }
 .promo-tag { display: inline-flex; align-items: center; gap: .6rem; margin: -2rem 0 1.6rem; padding: .5rem 1rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .9rem; }
 .price-card__price { margin-bottom: .8rem; }
 .price-card__save { font-size: .85rem; font-weight: 600; color: var(--accent); margin-bottom: 1.8rem; }
@@ -613,4 +615,23 @@ html:not([lang="ms"]) [data-lang-block="ms"], html[lang="ms"] [data-lang-block="
   .why-grid { grid-template-columns: 1fr; }
   .why { padding: 1.8rem; }
   .promo-tag { margin-top: -2.5rem; }
+}
+
+/* Phones: keep the hero slider controls and the comparison table inside the screen */
+@media (max-width: 640px) {
+  .hero__ctrl { grid-template-columns: 1fr auto; grid-template-areas: "label open" "nav nav"; row-gap: .9rem; }
+  .hero__label { grid-area: label; }
+  .hero__open { grid-area: open; }
+  .hero__nav { grid-area: nav; justify-content: center; }
+  .hero__dots button { width: 10px; }
+  .hero__dots button.on { width: 22px; }
+  .cmp { min-width: 0; font-size: .8rem; }
+  .cmp th, .cmp td { padding: .75rem .5rem; }
+  .cmp thead th { font-size: .74rem; }
+  .cmp td.cmp__zed { display: table-cell; }
+  .cmp__ic { display: none; } /* the tinted column already marks Zed Studio */
+}
+@media (max-width: 640px) {
+  .addon { flex-wrap: wrap; gap: .3rem 1rem; }
+  .addon strong { white-space: normal; }
 }
